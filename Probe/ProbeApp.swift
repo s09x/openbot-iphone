@@ -12,7 +12,7 @@ struct ProbeApp: App {
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
   private let swipedKey = "ended-by-swipe"
-  private let launchDecisionSeconds = 4.0
+  private let launchDecisionSeconds = 12.0
   private var opened = false
 
   func application(
@@ -39,7 +39,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
   private func watchLaunch(_ application: UIApplication, byLocation: Bool) {
     NotificationCenter.default.addObserver(
       forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
-    ) { [weak self] _ in self?.opened = true }
+    ) { [weak self] _ in
+      guard let self, !self.opened else { return }
+      self.opened = true
+      EventLog.shared.add("active")
+    }
     let lockedAtLaunch = DeviceState.shared.locked
     let task = application.beginBackgroundTask(withName: "launch")
     DispatchQueue.main.asyncAfter(deadline: .now() + launchDecisionSeconds) {

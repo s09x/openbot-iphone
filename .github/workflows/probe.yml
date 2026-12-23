@@ -70,7 +70,7 @@ jobs:
           for right in location-always calendar reminders contacts motion; do xcrun simctl privacy "$device" grant $right run.openbot.probe; done
           xcrun simctl location "$device" set 48.8584,2.2945
           xcrun simctl launch "$device" run.openbot.probe -AppleLanguages "(de)" -AppleLocale de_DE -tracking YES
-          sleep 12
+          sleep 25
           xcrun simctl io "$device" screenshot screen.png
           xcrun simctl location "$device" set 48.8700,2.3100
           sleep 12
