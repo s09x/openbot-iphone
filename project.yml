@@ -1,0 +1,50 @@
+name: Probe
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGNING_ALLOWED: "NO"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+targets:
+  Probe:
+    type: application
+    platform: iOS
+    sources: [Probe]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: run.openbot.probe
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: Generated/Probe.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
+        com.apple.developer.usernotifications.time-sensitive: true
+    info:
+      path: Generated/Probe-Info.plist
+      properties:
+        CFBundleDisplayName: iPhone Test
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, de]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [location, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [run.openbot.probe.refresh]
+        NSLocationWhenInUseUsageDescription: Tests whether the location works all day.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Tests whether the location works all day, also while the iPhone is locked.
+        NSMotionUsageDescription: Tests whether the app sees motion.
+        NSHealthShareUsageDescription: Tests whether the app can read Health data. Nothing leaves the iPhone.
+        NSHealthUpdateUsageDescription: The test does not write Health data.
+        NSCalendarsFullAccessUsageDescription: Tests whether the app can read and write the calendar.
+        NSRemindersFullAccessUsageDescription: Tests whether the app can read reminders.
+        NSContactsUsageDescription: Tests whether the app can read contacts. It only counts them.
+        NSAlarmKitUsageDescription: Tests whether the app can set alarms.

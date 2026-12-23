@@ -1,0 +1,576 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "iPhone test": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone-Test"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert"
+          }
+        }
+      }
+    },
+    "Copy report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht kopieren"
+          }
+        }
+      }
+    },
+    "1. Allow access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Zugriff erlauben"
+          }
+        }
+      }
+    },
+    "Allow everything one after another": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles nacheinander erlauben"
+          }
+        }
+      }
+    },
+    "Choose “Always” and “Precise” for the location.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Standort „Immer“ und „Genau“ wählen."
+          }
+        }
+      }
+    },
+    "Location all day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort dauerhaft"
+          }
+        }
+      }
+    },
+    "2. Try alarm and question": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Wecker und Frage ausprobieren"
+          }
+        }
+      }
+    },
+    "Alarm in 2 minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker in 2 Minuten"
+          }
+        }
+      }
+    },
+    "Alarm after locking": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker nach dem Sperren"
+          }
+        }
+      }
+    },
+    "Tap, then lock the iPhone. It rings about 1 minute later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antippen, dann das iPhone sperren. Es klingelt etwa 1 Minute später."
+          }
+        }
+      }
+    },
+    "Question in 30 seconds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage in 30 Sekunden"
+          }
+        }
+      }
+    },
+    "Write a test entry into the calendar and delete it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testeintrag in den Kalender schreiben und wieder löschen"
+          }
+        }
+      }
+    },
+    "3. Then just use the iPhone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Danach das iPhone normal benutzen"
+          }
+        }
+      }
+    },
+    "Leave it locked for 15 minutes once, leave the house once, and swipe the app away once before you go out.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal 15 Minuten gesperrt liegen lassen, einmal das Haus verlassen und die App einmal wegwischen, bevor du rausgehst."
+          }
+        }
+      }
+    },
+    "Results": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse"
+          }
+        }
+      }
+    },
+    "Did you hear it?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hast du ihn gehört?"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        }
+      }
+    },
+    "Certificate found in the app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zertifikat in der App gefunden"
+          }
+        }
+      }
+    },
+    "Groups for widgets usable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppen für Widgets nutzbar"
+          }
+        }
+      }
+    },
+    "Safe storage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherer Speicher"
+          }
+        }
+      }
+    },
+    "Signing key": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel"
+          }
+        }
+      }
+    },
+    "Signing key while locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel bei gesperrtem iPhone"
+          }
+        }
+      }
+    },
+    "Location always and precise": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort immer und genau"
+          }
+        }
+      }
+    },
+    "Leaving noticed by the running location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losgehen erkannt (Dauerstandort)"
+          }
+        }
+      }
+    },
+    "Leaving noticed by the system": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losgehen erkannt (durch iOS)"
+          }
+        }
+      }
+    },
+    "App stays awake in the background": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App bleibt im Hintergrund wach"
+          }
+        }
+      }
+    },
+    "Comes back after swiping away": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt nach dem Wegwischen zurück"
+          }
+        }
+      }
+    },
+    "Comes back after a restart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt nach einem Neustart zurück"
+          }
+        }
+      }
+    },
+    "Notices unlocking": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkt das Entsperren"
+          }
+        }
+      }
+    },
+    "Alarm can be set": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker lässt sich stellen"
+          }
+        }
+      }
+    },
+    "Alarm heard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker gehört"
+          }
+        }
+      }
+    },
+    "Alarm set in the background": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker im Hintergrund gestellt"
+          }
+        }
+      }
+    },
+    "Alarm from the background heard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wecker aus dem Hintergrund gehört"
+          }
+        }
+      }
+    },
+    "Read Health": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health lesen"
+          }
+        }
+      }
+    },
+    "Read Health while locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health bei gesperrtem iPhone lesen"
+          }
+        }
+      }
+    },
+    "Health in the background allowed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health im Hintergrund erlaubt"
+          }
+        }
+      }
+    },
+    "Health wakes the app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health weckt die App"
+          }
+        }
+      }
+    },
+    "Read calendar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender lesen"
+          }
+        }
+      }
+    },
+    "Write calendar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender schreiben"
+          }
+        }
+      }
+    },
+    "Read calendar while locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender bei gesperrtem iPhone lesen"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen"
+          }
+        }
+      }
+    },
+    "Contacts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakte"
+          }
+        }
+      }
+    },
+    "Contacts while locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakte bei gesperrtem iPhone"
+          }
+        }
+      }
+    },
+    "Motion": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegung"
+          }
+        }
+      }
+    },
+    "Internet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet"
+          }
+        }
+      }
+    },
+    "Internet while locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet bei gesperrtem iPhone"
+          }
+        }
+      }
+    },
+    "Background refresh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrundaktualisierung"
+          }
+        }
+      }
+    },
+    "Urgent messages allowed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dringende Mitteilungen erlaubt"
+          }
+        }
+      }
+    },
+    "Reply from the lock screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort vom Sperrbildschirm"
+          }
+        }
+      }
+    },
+    "Reply": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antworten"
+          }
+        }
+      }
+    },
+    "Test question": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testfrage"
+          }
+        }
+      }
+    },
+    "Hold this message and answer with one word.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte diese Mitteilung gedrückt und antworte mit einem Wort."
+          }
+        }
+      }
+    },
+    "Test alarm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testwecker"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        }
+      }
+    },
+    "Stop the test alarm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testwecker stoppen"
+          }
+        }
+      }
+    }
+  }
+}
