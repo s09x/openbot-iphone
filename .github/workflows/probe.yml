@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-26-intel]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -57,12 +57,20 @@ jobs:
           xcodebuild build -project Probe.xcodeproj -scheme Probe -sdk iphonesimulator -destination "id=$device" -derivedDataPath build | tee build.log | grep -E "error:|BUILD" || { grep -E "error|FAILED" build.log | head -40; exit 1; }
           xcrun simctl bootstatus "$device"
           xcrun simctl install "$device" build/Build/Products/Debug-iphonesimulator/Probe.app
-          xcrun simctl launch "$device" run.openbot.probe -AppleLanguages "(de)" -AppleLocale de_DE
-          sleep 15
+          for right in location-always calendar reminders contacts motion; do xcrun simctl privacy "$device" grant $right run.openbot.probe; done
+          xcrun simctl location "$device" set 48.8584,2.2945
+          xcrun simctl launch "$device" run.openbot.probe -AppleLanguages "(de)" -AppleLocale de_DE -tracking YES
+          sleep 12
           xcrun simctl io "$device" screenshot screen.png
+          xcrun simctl location "$device" set 48.8700,2.3100
+          sleep 12
           xcrun simctl spawn "$device" launchctl list | grep run.openbot.probe
           folder=$(xcrun simctl get_app_container "$device" run.openbot.probe data)
-          cat "$folder/Library/Application Support/events.jsonl"
+          log="$folder/Library/Application Support/events.jsonl"
+          cat "$log"
+          grep -q '"detail":"opened, location false"' "$log"
+          grep -q '"kind":"place-set"' "$log"
+          grep -q 'leaveByUpdates passed' "$log"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

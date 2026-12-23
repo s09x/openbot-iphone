@@ -12,13 +12,15 @@ struct ProbeApp: App {
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
   private let swipedKey = "ended-by-swipe"
+  private let launchDecisionSeconds = 4.0
+  private var opened = false
 
   func application(
     _ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     UIDevice.current.isBatteryMonitoringEnabled = true
     DeviceState.shared.start()
-    recordLaunch(application, byLocation: options?[.location] != nil)
+    watchLaunch(application, byLocation: options?[.location] != nil)
     LocationRecorder.shared.resume()
     HealthProbe.shared.resume()
     NotificationProbe.shared.start()
@@ -34,10 +36,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     EventLog.shared.add("ended")
   }
 
-  private func recordLaunch(_ application: UIApplication, byLocation: Bool) {
-    let background = application.applicationState == .background
-    EventLog.shared.add("launch", "background \(background), location \(byLocation)")
-    guard background else {
+  private func watchLaunch(_ application: UIApplication, byLocation: Bool) {
+    NotificationCenter.default.addObserver(
+      forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+    ) { [weak self] _ in self?.opened = true }
+    let lockedAtLaunch = DeviceState.shared.locked
+    let task = application.beginBackgroundTask(withName: "launch")
+    DispatchQueue.main.asyncAfter(deadline: .now() + launchDecisionSeconds) {
+      self.recordLaunch(byLocation: byLocation, locked: lockedAtLaunch)
+      application.endBackgroundTask(task)
+    }
+  }
+
+  private func recordLaunch(byLocation: Bool, locked: Bool) {
+    EventLog.shared.add("launch", "\(opened ? "opened" : "in background"), location \(byLocation)")
+    guard !opened else {
       UserDefaults.standard.removeObject(forKey: swipedKey)
       saveBoot()
       return
@@ -49,7 +62,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     }
     let saved = UserDefaults.standard.double(forKey: "boot")
     if saved > 0, abs(saved - bootTime) > 60 {
-      Results.shared.set(.relaunchAfterRestart, .passed, "location \(byLocation), locked \(DeviceState.shared.locked)")
+      Results.shared.set(.relaunchAfterRestart, .passed, "location \(byLocation), locked \(locked)")
     }
     saveBoot()
   }
