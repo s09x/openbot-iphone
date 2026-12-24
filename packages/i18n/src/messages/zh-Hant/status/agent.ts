@@ -62,6 +62,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "正在從 GitHub 刪除你的報告…",
   "status.agent.serverInstallCommand":
     "建立一個一次性命令，在另一台電腦上把 OpenBot 安裝為伺服器 {name}，並登入到你的帳戶。代理會在那裡執行它。",
+  "status.agent.publicPost": "以化名發布這篇貼文。發布後所有人都可以閱讀。",
   "status.agent.serverInstallCard": "伺服器 {name} 的安裝命令",
   "status.agent.browserProfileNamed":
     "將 {agents} 移到瀏覽器設定檔 {profile}。它們會使用其中的登入資訊和 Cookie。它們開啟的分頁會關閉。",

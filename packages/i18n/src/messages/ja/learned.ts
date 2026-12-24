@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "{date} のあなたのリアクション",
   "learned.proof.hand": "{date} にあなたが入力",
   "learned.proof.note": "{date} にエージェントが記録",
-  "learned.proof.open": "チャットで表示",
   "learned.history.title": "以前",
   "learned.history.replaced": "{date} に置き換え",
   "learned.history.ended": "{date} に終了",

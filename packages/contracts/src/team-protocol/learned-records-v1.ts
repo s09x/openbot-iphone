@@ -19,7 +19,6 @@ import {
   type OptionalRouteCodec,
   oneOf,
   string,
-  variant,
 } from "./admin-wire";
 
 export const LEARNED_RECORDS_CAPABILITY = "learned-records-v1";
@@ -52,11 +51,6 @@ const entry = fields({
   version: count,
 });
 
-const place = variant({
-  agent: fields({ kind: oneOf("agent"), agentId: identifier, taskId: nullable(identifier), messageId: identifier }),
-  channel: fields({ kind: oneOf("channel"), channelId: identifier, messageId: identifier }),
-});
-
 export const LEARNED_RECORDS_CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   [
     LEARNED_RECORDS_ROUTES.list,
@@ -82,7 +76,6 @@ export const LEARNED_RECORDS_CODECS: ReadonlyMap<string, OptionalRouteCodec> = n
             source: openKind,
             quote: string(LEARNED_RECORD_TEXT_LIMIT),
             saidAt: string(64),
-            place: nullable(place),
           }),
           LEARNED_PROOF_LIMIT,
         ),

@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "{date}에 남긴 반응이에요",
   "learned.proof.hand": "{date}에 직접 입력했어요",
   "learned.proof.note": "{date}에 에이전트가 적었어요",
-  "learned.proof.open": "채팅에서 보기",
   "learned.history.title": "이전 내용",
   "learned.history.replaced": "{date}에 바뀜",
   "learned.history.ended": "{date}에 끝남",

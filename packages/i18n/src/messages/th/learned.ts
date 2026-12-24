@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "คุณแสดงความรู้สึกเมื่อ {date}",
   "learned.proof.hand": "คุณเพิ่มเองเมื่อ {date}",
   "learned.proof.note": "เอเจนต์จดไว้เมื่อ {date}",
-  "learned.proof.open": "แสดงในแชท",
   "learned.history.title": "ก่อนหน้านี้",
   "learned.history.replaced": "ถูกแทนที่เมื่อ {date}",
   "learned.history.ended": "สิ้นสุดเมื่อ {date}",

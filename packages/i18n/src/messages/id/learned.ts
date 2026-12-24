@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "Anda memberi reaksi pada {date}",
   "learned.proof.hand": "Anda memasukkan ini pada {date}",
   "learned.proof.note": "Agen mencatat ini pada {date}",
-  "learned.proof.open": "Tampilkan di obrolan",
   "learned.history.title": "Sebelumnya",
   "learned.history.replaced": "Diganti pada {date}",
   "learned.history.ended": "Berakhir pada {date}",

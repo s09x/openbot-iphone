@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "你在 {date} 的回应",
   "learned.proof.hand": "你在 {date} 自己添加",
   "learned.proof.note": "智能体在 {date} 记下",
-  "learned.proof.open": "在对话中显示",
   "learned.history.title": "之前",
   "learned.history.replaced": "于 {date} 被替换",
   "learned.history.ended": "于 {date} 结束",

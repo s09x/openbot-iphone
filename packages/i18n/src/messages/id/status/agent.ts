@@ -95,6 +95,8 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "Menghapus laporan Anda dari GitHub…",
   "status.agent.serverInstallCommand":
     "Buat perintah sekali pakai untuk menginstal OpenBot di komputer lain sebagai server {name} dan menghubungkannya ke akun Anda. Agen menjalankannya di sana.",
+  "status.agent.publicPost":
+    "Publikasikan postingan ini dengan nama samaran. Setelah itu semua orang dapat membacanya.",
   "status.agent.serverInstallCard": "Perintah instalasi untuk server {name}",
   "status.agent.browserProfileNamed":
     "Pindahkan {agents} ke profil browser {profile}. Mereka akan mendapatkan data masuk dan cookie profil itu. Tab mereka yang terbuka akan ditutup.",

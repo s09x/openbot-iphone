@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "{date} tarihinde tepki verdiniz",
   "learned.proof.hand": "Bunu {date} tarihinde siz eklediniz",
   "learned.proof.note": "Bunu {date} tarihinde bir ajan not etti",
-  "learned.proof.open": "Sohbette göster",
   "learned.history.title": "Daha önce",
   "learned.history.replaced": "{date} tarihinde değiştirildi",
   "learned.history.ended": "{date} tarihinde sona erdi",

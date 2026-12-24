@@ -67,6 +67,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "Dein Bericht wird von GitHub entfernt…",
   "status.agent.serverInstallCommand":
     "Einen einmaligen Befehl erstellen, der OpenBot auf einem anderen Computer als Server {name} installiert und bei deinem Konto anmeldet. Der Agent führt ihn dort aus.",
+  "status.agent.publicPost": "Diesen Beitrag unter dem Pseudonym veröffentlichen. Dann kann ihn jeder lesen.",
   "status.agent.serverInstallCard": "Installationsbefehl für den Server {name}",
   "status.agent.browserProfileNamed":
     "{agents} in das Browser-Profil {profile} verschieben. Sie erhalten seine Anmeldungen und Cookies. Ihre offenen Tabs werden geschlossen.",

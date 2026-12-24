@@ -35,7 +35,6 @@ export const messages = {
   "learned.proof.reaction": "你在 {date} 的回應",
   "learned.proof.hand": "你在 {date} 自己新增",
   "learned.proof.note": "智慧體在 {date} 記下",
-  "learned.proof.open": "在對話中顯示",
   "learned.history.title": "之前",
   "learned.history.replaced": "於 {date} 被替換",
   "learned.history.ended": "於 {date} 結束",

@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "הגבת ב-{date}",
   "learned.proof.hand": "הוספת את זה ב-{date}",
   "learned.proof.note": "סוכן רשם את זה ב-{date}",
-  "learned.proof.open": "הצגה בצ'אט",
   "learned.history.title": "קודם לכן",
   "learned.history.replaced": "הוחלף ב-{date}",
   "learned.history.ended": "הסתיים ב-{date}",

@@ -54,7 +54,7 @@ export function permissionOfRecordId(recordId: string): string | null {
   return recordId.startsWith(LEARNED_PERMISSION_PREFIX) ? recordId.slice(LEARNED_PERMISSION_PREFIX.length) : null;
 }
 
-const LIST_NUMBER_DIGITS = String(Number.MAX_SAFE_INTEGER).length;
+const LIST_NUMBER_DIGITS = 16;
 
 export function learnedListPosition(recordId: string): string | null {
   const number = learnedRecordId(recordId);
@@ -77,15 +77,10 @@ export interface LearnedRecordEntry {
   version: number;
 }
 
-export type LearnedProofPlace =
-  | { kind: "agent"; agentId: string; taskId: string | null; messageId: string }
-  | { kind: "channel"; channelId: string; messageId: string };
-
 export interface LearnedProof {
   source: LearnedProofSource;
   quote: string;
   saidAt: string;
-  place: LearnedProofPlace | null;
 }
 
 export interface LearnedChange {
@@ -181,23 +176,12 @@ export function decodeLearnedRecordEntry(value: unknown): LearnedRecordEntry {
   };
 }
 
-function decodeProofPlace(value: unknown): LearnedProofPlace | null {
-  if (value === null) return null;
-  if (!isDynamicRecord(value) || !isIdentifier(value.messageId)) return invalid();
-  const { kind, messageId, agentId, taskId, channelId } = value;
-  if (kind === "channel" && isIdentifier(channelId)) return { kind, channelId, messageId };
-  if (kind === "agent" && isIdentifier(agentId) && (taskId === null || isIdentifier(taskId)))
-    return { kind, agentId, taskId, messageId };
-  return invalid();
-}
-
 function decodeProof(value: unknown): LearnedProof {
   if (!isDynamicRecord(value) || !isString(value.quote) || !isString(value.saidAt)) return invalid();
   return {
     source: knownOr(LEARNED_PROOF_SOURCES, value.source, "note"),
     quote: value.quote,
     saidAt: value.saidAt,
-    place: decodeProofPlace(value.place),
   };
 }
 

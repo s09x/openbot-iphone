@@ -64,6 +64,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "GitHub에서 보고서를 삭제하는 중…",
   "status.agent.serverInstallCommand":
     "다른 컴퓨터에 OpenBot을 서버 {name}(으)로 설치하고 계정에 로그인하는 일회용 명령을 만듭니다. 에이전트가 그곳에서 실행합니다.",
+  "status.agent.publicPost": "이 게시물을 가명으로 게시합니다. 그러면 누구나 읽을 수 있습니다.",
   "status.agent.serverInstallCard": "서버 {name}의 설치 명령",
   "status.agent.browserProfileNamed":
     "{agents}을(를) 브라우저 프로필 {profile}(으)로 옮깁니다. 그 프로필의 로그인 정보와 쿠키를 사용하게 됩니다. 열린 탭은 닫힙니다.",

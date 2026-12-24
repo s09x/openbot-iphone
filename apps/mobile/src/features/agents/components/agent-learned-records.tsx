@@ -2,7 +2,6 @@ import {
   type CorrectionDraft,
   correctionVersion,
   LEARNED_RECORD_TEXT_LIMIT,
-  type LearnedProofPlace,
   type LearnedRecordDetails,
   type LearnedRecordEntry,
   type LearnedRecordTarget,
@@ -91,39 +90,23 @@ export function LearnedRecordSections({
   ));
 }
 
-function openPlace(place: LearnedProofPlace, serverId: string): void {
-  const { messageId } = place;
-  const focusAt = String(Date.now());
-  if (place.kind === "channel")
-    router.dismissTo({ pathname: "/channel/[channelId]", params: { channelId: place.channelId, serverId } });
-  else if (place.taskId === null)
-    router.dismissTo({
-      pathname: "/chat/[agentId]",
-      params: { agentId: place.agentId, serverId, messageId, focusAt },
-    });
-  else
-    router.dismissTo({
-      pathname: "/task/[taskId]",
-      params: { taskId: place.taskId, agentId: place.agentId, serverId, messageId, focusAt },
-    });
-}
-
 export function LearnedRecordView({
   agent,
   details,
   available,
+  reload,
 }: {
   agent: LearnedAgent;
   details: LearnedRecordDetails;
   available: boolean;
+  reload: () => Promise<LearnedRecordDetails | undefined>;
 }) {
   const { t, sourceText } = useText();
   const { theme } = useUniwind();
   const workspace = useMobileWorkspaceActions();
   const correct = useRecordAction();
   const change = useRecordAction();
-  const [draft, setDraft] = useState<CorrectionDraft>();
-  const [wasRefused, setWasRefused] = useState(false);
+  const [draft, setDraft] = useState<CorrectionDraft & { seen?: LearnedRecordEntry }>();
   const [finished, setFinished] = useState(false);
   const { record } = details;
   const viewOnly = useAgentViewOnly(agent.serverId, agent.id);
@@ -160,7 +143,7 @@ export function LearnedRecordView({
           editable={!disabled}
           maxLength={LEARNED_RECORD_TEXT_LIMIT}
           onChangeText={(value) =>
-            setDraft((current) => (value === record.text ? undefined : { text: value, base: current?.base ?? record }))
+            setDraft((current) => (value === record.text ? undefined : { base: record, ...current, text: value }))
           }
         />
       )}
@@ -173,11 +156,15 @@ export function LearnedRecordView({
         pending={correct.pending}
         onSave={() =>
           void correct.run(async () => {
-            const typed = { text: text.trim(), base: draft?.base ?? record };
-            const version = wasRefused ? record.version : correctionVersion(typed, record);
-            setWasRefused(true);
-            await workspace.correctLearnedRecord({ ...target, text: typed.text, version }, agent.serverId);
-            setWasRefused(false);
+            const typed = { text: text.trim(), base: draft?.seen ?? draft?.base ?? record };
+            const version = correctionVersion(typed, record);
+            try {
+              await workspace.correctLearnedRecord({ ...target, text: typed.text, version }, agent.serverId);
+            } catch (error) {
+              const shown = await reload();
+              if (shown) setDraft((current) => current && { ...current, seen: shown.record });
+              throw error;
+            }
             setDraft(undefined);
           })
         }
@@ -242,7 +229,7 @@ export function LearnedRecordView({
         )}
       </SettingsSection>
       <SaveError error={change.error} cause={change.cause} />
-      <LearnedNotes agent={agent} details={details} />
+      <LearnedNotes details={details} />
     </View>
   );
 }
@@ -278,19 +265,17 @@ function LearnedFacts({ agent, details }: { agent: LearnedAgent; details: Learne
   );
 }
 
-function LearnedNotes({ agent, details }: { agent: LearnedAgent; details: LearnedRecordDetails }) {
+function LearnedNotes({ details }: { details: LearnedRecordDetails }) {
   const { t, format } = useText();
   const date = (value: string) => format.date(new Date(value), { dateStyle: "medium" });
   return (
     <>
       {details.proofs.length > 0 ? (
         <SettingsSection title={t("learned.proof.title")}>
-          {details.proofs.map(({ source, quote, saidAt, place }) => (
+          {details.proofs.map(({ source, quote, saidAt }) => (
             <SettingsRow
               key={`${saidAt}:${quote}`}
               supportingText={t(LEARNED_PROOF_TEXT[source], { date: date(saidAt) })}
-              accessibilityLabel={place ? `${quote}. ${t("learned.proof.open")}` : undefined}
-              onPress={place ? () => openPlace(place, agent.serverId) : undefined}
             >
               <Typography.Paragraph>{quote}</Typography.Paragraph>
             </SettingsRow>

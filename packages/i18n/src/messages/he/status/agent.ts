@@ -61,6 +61,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "מסיר את הדיווח שלך מ-GitHub…",
   "status.agent.serverInstallCommand":
     "ליצור פקודה חד־פעמית שמתקינה את OpenBot במחשב אחר כשרת {name} ומחברת אותו לחשבון שלך. הסוכן מריץ אותה שם.",
+  "status.agent.publicPost": "פרסם את הפוסט הזה תחת שם העט. לאחר מכן כל אחד יוכל לקרוא אותו.",
   "status.agent.serverInstallCard": "פקודת התקנה לשרת {name}",
   "status.agent.browserProfileNamed":
     "העבר את {agents} לפרופיל הדפדפן {profile}. הם יקבלו את ההתחברויות והעוגיות שלו. הכרטיסיות הפתוחות שלהם ייסגרו.",

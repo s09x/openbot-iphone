@@ -5,7 +5,7 @@ import {
   type LearnedRecordEntry,
   type LearnedRecordKind,
   permissionOfRecordId,
-} from "@openbot/contracts/ipc";
+} from "@openbot/contracts/ipc-learned-records";
 import type { Translate } from "./message";
 import type { messages } from "./messages/en/learned";
 

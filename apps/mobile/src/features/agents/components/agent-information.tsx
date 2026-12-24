@@ -180,25 +180,26 @@ export function AgentInformation({
   });
   const listedArchive = (archivedMemories.data ?? []).filter(isListed);
   const archivedMemory = archivedMemories.data?.find((item) => item.id === recordId);
+  const learnedLoad = section === "memories" || section === "archived-memories" ? learned : null;
   const archivedLoad = {
-    pending: archivedMemories.isPending || learned.isLoading,
-    failed: archivedMemories.isError || learned.isError,
-    error: archivedMemories.error ?? learned.error,
-    retrying: archivedMemories.isFetching || learned.isFetching,
+    pending: archivedMemories.isPending || learnedLoad?.isLoading === true,
+    failed: archivedMemories.isError || learnedLoad?.isError === true,
+    error: archivedMemories.error ?? learnedLoad?.error,
+    retrying: archivedMemories.isFetching || learnedLoad?.isFetching === true,
     retry: () => {
       void archivedMemories.refetch();
-      void learned.refetch();
+      void learnedLoad?.refetch();
     },
   };
   const selectionById = new Map(memorySelection.data?.selections.map((entry) => [entry.memoryId, entry]));
   const memoryLoad = {
-    pending: memories.isPending || (readsSelection && memorySelection.isPending) || learned.isLoading,
-    failed: memories.isError || memorySelection.isError || learned.isError,
-    error: memories.error ?? memorySelection.error ?? learned.error,
-    retrying: memories.isFetching || memorySelection.isFetching || learned.isFetching,
+    pending: memories.isPending || (readsSelection && memorySelection.isPending) || learnedLoad?.isLoading === true,
+    failed: memories.isError || (readsSelection && memorySelection.isError) || learnedLoad?.isError === true,
+    error: memories.error ?? (readsSelection ? memorySelection.error : null) ?? learnedLoad?.error,
+    retrying: memories.isFetching || (readsSelection && memorySelection.isFetching) || learnedLoad?.isFetching === true,
     retry: () => {
       void memories.refetch();
-      if (section === "memories") void learned.refetch();
+      void learnedLoad?.refetch();
       if (readsSelection) void memorySelection.refetch();
     },
   };
@@ -533,6 +534,7 @@ export function AgentInformation({
               agent={agent}
               details={learnedRecord.data}
               available={available && !learnedRecord.isError}
+              reload={async () => (await learnedRecord.refetch({ cancelRefetch: false })).data}
             />
           ) : null}
         </RecordSection>

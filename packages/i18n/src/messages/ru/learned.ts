@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "Ваша реакция {date}",
   "learned.proof.hand": "Вы записали это {date}",
   "learned.proof.note": "Агент записал это {date}",
-  "learned.proof.open": "Показать в чате",
   "learned.history.title": "Раньше",
   "learned.history.replaced": "Заменено {date}",
   "learned.history.ended": "Закончилось {date}",

@@ -65,6 +65,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "Suppression de votre rapport de GitHub…",
   "status.agent.serverInstallCommand":
     "Créer une commande à usage unique qui installe OpenBot sur un autre ordinateur comme serveur {name} et le connecte à ton compte. L'agent l'exécute là-bas.",
+  "status.agent.publicPost": "Publier ce message sous le pseudonyme. Tout le monde pourra alors le lire.",
   "status.agent.serverInstallCard": "Commande d'installation pour le serveur {name}",
   "status.agent.browserProfileNamed":
     "Déplacer {agents} vers le profil de navigateur {profile}. Ils reçoivent ses connexions et ses cookies. Leurs onglets ouverts se ferment.",

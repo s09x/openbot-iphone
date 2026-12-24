@@ -33,7 +33,6 @@ export const messages = defineMessages("learned", {
   "learned.proof.reaction": "You reacted on {date}",
   "learned.proof.hand": "You entered this on {date}",
   "learned.proof.note": "An agent noted this on {date}",
-  "learned.proof.open": "Show in chat",
   "learned.history.title": "Earlier",
   "learned.history.replaced": "Replaced on {date}",
   "learned.history.ended": "Ended on {date}",

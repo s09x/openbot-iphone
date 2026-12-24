@@ -34,7 +34,6 @@ export const messages = {
   "learned.proof.reaction": "تفاعلت في {date}",
   "learned.proof.hand": "أضفت هذا بنفسك في {date}",
   "learned.proof.note": "دوّنه وكيل في {date}",
-  "learned.proof.open": "إظهار في الدردشة",
   "learned.history.title": "سابقًا",
   "learned.history.replaced": "استُبدل في {date}",
   "learned.history.ended": "انتهى في {date}",

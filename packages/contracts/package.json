@@ -79,6 +79,7 @@
     "./plugin-catalog": "./src/plugin-catalog.ts",
     "./ipc-events": "./src/ipc-events.ts",
     "./ipc-skills": "./src/ipc-skills.ts",
+    "./ipc-learned-records": "./src/ipc-learned-records.ts",
     "./ipc-host-signal-home": "./src/ipc-host-signal-home.ts",
     "./mobile-app-links": "./src/mobile-app-links.ts",
     "./mobile-connect": "./src/mobile-connect.ts",

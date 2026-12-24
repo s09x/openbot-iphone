@@ -75,6 +75,7 @@ export const messages = {
   "status.agent.feedbackWithdrawing": "กำลังนำรายงานของคุณออกจาก GitHub…",
   "status.agent.serverInstallCommand":
     "สร้างคำสั่งแบบใช้ครั้งเดียวที่ติดตั้ง OpenBot บนคอมพิวเตอร์อีกเครื่องเป็นเซิร์ฟเวอร์ {name} และลงชื่อเข้าใช้บัญชีของคุณ เอเจนต์จะรันคำสั่งนั้นบนเครื่องนั้น",
+  "status.agent.publicPost": "เผยแพร่โพสต์นี้ในชื่อนามแฝง หลังจากนั้นทุกคนจะอ่านได้",
   "status.agent.serverInstallCard": "คำสั่งติดตั้งสำหรับเซิร์ฟเวอร์ {name}",
   "status.agent.browserProfileNamed":
     "ย้าย {agents} ไปยังโปรไฟล์เบราว์เซอร์ {profile} เอเจนต์จะได้รับการลงชื่อเข้าใช้และคุกกี้ของโปรไฟล์นั้น แท็บที่เปิดอยู่จะปิด",
