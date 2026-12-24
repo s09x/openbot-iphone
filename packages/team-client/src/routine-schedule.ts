@@ -12,7 +12,7 @@ const formatterCache = new Map<string, Intl.DateTimeFormat>();
 const ZONED_PARTS_LIMIT = 20_000;
 const zonedPartsCache = new Map<string, Map<number, Readonly<CalendarParts>>>();
 
-interface CalendarParts {
+export interface CalendarParts {
   year: number;
   month: number;
   day: number;
@@ -275,7 +275,7 @@ function occurrenceOnDay(
   return Number.isFinite(secondPass) ? new Date(secondPass) : undefined;
 }
 
-function zonedDateTimeCandidates(parts: CalendarParts, timezone: string): Date[] {
+export function zonedDateTimeCandidates(parts: CalendarParts, timezone: string): Date[] {
   const approximate = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
   const offsets = new Set(
     [-18, 0, 18].map((hours) => {
@@ -301,7 +301,7 @@ function zonedDateTimeCandidates(parts: CalendarParts, timezone: string): Date[]
   return result.sort((left, right) => left.getTime() - right.getTime());
 }
 
-function zonedParts(date: Date, timezone: string): Readonly<CalendarParts> {
+export function zonedParts(date: Date, timezone: string): Readonly<CalendarParts> {
   const instant = date.getTime();
   let known = zonedPartsCache.get(timezone);
   const cached = known?.get(instant);

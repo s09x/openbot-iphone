@@ -101,11 +101,11 @@ export async function saveRoutineActive(
   else await workspace.updateAgentRoutine({ agentId: owner.id, routineId: routine.id, active }, serverId);
 }
 
-function useRecordDraftGuard(dirty: boolean, pending: boolean) {
+export function useRecordDraftGuard(dirty: boolean, pending: boolean) {
   useDiscardGuard(dirty || pending, { busy: () => pending });
 }
 
-function useRecordAction(
+export function useRecordAction(
   invalidate: QueryKey = queryKeys.agentInfo(),
   failureKey: MobileTextKey = "mobile.agent.record.saveFailed",
 ) {
@@ -451,15 +451,54 @@ function RoutineCheckScriptSection({
 
 const NEW_ROUTINE_END = { active: true } as const;
 
+export interface NewRoutineStart {
+  name: string;
+  instruction: string;
+  choice: RoutineTriggerChoice;
+}
+
+interface RoutineTriggerEdits {
+  schedule?: RoutineScheduleDraft;
+  trigger?: "schedule" | "webhook";
+  missedPolicy?: RoutineMissedPolicy;
+}
+
+function triggerEdits(
+  draft: RoutineScheduleDraft,
+  choice: Exclude<RoutineTriggerChoice, "event">,
+): RoutineTriggerEdits {
+  if (choice === "webhook") return { trigger: "webhook" };
+  if (choice === draft.kind) return { trigger: "schedule" };
+  return {
+    trigger: "schedule",
+    schedule: switchDraftKind(draft, choice, new Date()),
+    ...(choice === "once" ? { missedPolicy: "run-once" } : {}),
+  };
+}
+
+function startEdits(start: NewRoutineStart | undefined) {
+  if (!start) return {};
+  const { name, instruction, choice } = start;
+  return {
+    name,
+    instruction,
+    ...(choice === "event" ? {} : triggerEdits(routineScheduleToDraft(DEFAULT_SCHEDULE), choice)),
+  };
+}
+
 export function RoutineEditor({
   agent,
   routine,
   available,
+  start,
+  onChooseEvent,
   port,
 }: {
   agent: Pick<MobileAgent, "id" | "serverId"> & Partial<Pick<MobileAgent, "name">>;
   routine?: RoutineRecord;
   available: boolean;
+  start?: NewRoutineStart;
+  onChooseEvent?: (typed: Pick<NewRoutineStart, "name" | "instruction">) => void;
   port?: {
     create(input: Omit<CreateRoutineInput, "agentId">): Promise<void>;
     update(input: Omit<UpdateRoutineInput, "agentId">): Promise<void>;
@@ -505,16 +544,15 @@ export function RoutineEditor({
   const accent = String(useCSSVariable("--openbot-accent"));
   const [finished, setFinished] = useState(false);
   const [savedDraft, setSavedDraft] = useState<string | null>(null);
-  const [edits, setEdits] = useState<{
-    name?: string;
-    instruction?: string;
-    schedule?: RoutineScheduleDraft;
-    trigger?: "schedule" | "webhook";
-    eventType?: string;
-    filters?: FilterDraft[];
-    missedPolicy?: RoutineMissedPolicy;
-    endsAt?: string | null;
-  }>({});
+  const [edits, setEdits] = useState<
+    RoutineTriggerEdits & {
+      name?: string;
+      instruction?: string;
+      eventType?: string;
+      filters?: FilterDraft[];
+      endsAt?: string | null;
+    }
+  >(() => startEdits(start));
   const name = edits.name ?? routine?.name ?? "";
   const instruction = edits.instruction ?? routine?.instruction ?? "";
   const savedSchedule = routine && "schedule" in routine.trigger ? routine.trigger.schedule : DEFAULT_SCHEDULE;
@@ -545,19 +583,10 @@ export function RoutineEditor({
   const setName = (name: string) => setEdits((current) => ({ ...current, name }));
   const setInstruction = (instruction: string) => setEdits((current) => ({ ...current, instruction }));
   const setSchedule = (schedule: RoutineScheduleDraft) => setEdits((current) => ({ ...current, schedule }));
-  const selectTrigger = (choice: RoutineTriggerChoice) =>
-    setEdits((current) =>
-      choice === "webhook"
-        ? { ...current, trigger: "webhook" }
-        : choice === scheduleDraft.kind
-          ? { ...current, trigger: "schedule" }
-          : {
-              ...current,
-              trigger: "schedule",
-              schedule: switchDraftKind(scheduleDraft, choice, new Date()),
-              ...(choice === "once" ? { missedPolicy: "run-once" as const } : {}),
-            },
-    );
+  const selectTrigger = (choice: RoutineTriggerChoice) => {
+    if (choice === "event") onChooseEvent?.({ name, instruction });
+    else setEdits((current) => ({ ...current, ...triggerEdits(scheduleDraft, choice) }));
+  };
   const setEndsAt = (endsAt: string | null) => setEdits((current) => ({ ...current, endsAt }));
   const setEventType = (eventType: string) => setEdits((current) => ({ ...current, eventType }));
   const setFilters = (filters: FilterDraft[]) => setEdits((current) => ({ ...current, filters }));
@@ -738,6 +767,7 @@ export function RoutineEditor({
     <RoutineTriggerPicker
       value={trigger === "webhook" ? "webhook" : scheduleDraft.kind}
       webhook={Boolean(webhookRoutine || eventsSupported)}
+      event={onChooseEvent !== undefined}
       once={onceSupported || savedSchedule.kind === "once"}
       disabled={disabled}
       onSelect={selectTrigger}

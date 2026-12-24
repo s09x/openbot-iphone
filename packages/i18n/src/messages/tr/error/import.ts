@@ -77,6 +77,14 @@ export const messages = {
     one: "{count} üyenin seçimleri kaydedilemedi.",
     other: "{count} üyenin seçimleri kaydedilemedi.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "Unutulan {count} parola dosyada yok, bu yüzden bu sunucu onu gizlemez. Bu parolayı değiştirin.",
+    other: "Unutulan {count} parola dosyada yok, bu yüzden bu sunucu onları gizlemez. Bu parolaları değiştirin.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot unutulan bir parolayı okuyamıyor, bu yüzden onu dosyanın dışında tutamaz. OpenBot’u yeniden başlatıp tekrar deneyin.",
+  "error.import.transferLearnedLater":
+    "Öğrenilenler henüz tamamlanmadı. OpenBot kalanını kendisi ekler, bu yüzden dosyayı yeniden içe aktarmayın.",
   "error.import.transferSharedSkillExists":
     "Bu sunucuda bu ada ve farklı dosyalara sahip paylaşılan bir beceri zaten var.",
   "error.import.transferServerPreferencesSkipped": {

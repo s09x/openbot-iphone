@@ -43,6 +43,7 @@ import { isTurnRetryOffer, isTurnRetryWait, type TurnRetryOffer, type TurnRetryW
 import { isBoolean, isDynamicRecord, isNumber, isString } from "./runtime-values";
 import { isAgentThreadRequestsWithinLimits } from "./team-protocol/agent-thread-requests-events-v1";
 import type { AgentThreadRequests } from "./team-protocol/agent-thread-requests-v1";
+import { isMessagePostedEvent, type MessagePostedEvent } from "./team-protocol/daily-message-event";
 import type { FollowUpsEvent } from "./team-protocol/follow-ups-v1";
 import { isModelSwitchErrorEvent, type ModelSwitchErrorEvent } from "./team-protocol/model-switch-error-v1";
 import { isProviderAccountsReload, type ProviderAccountsReload } from "./team-protocol/provider-accounts-events-v1";
@@ -133,6 +134,7 @@ export type AgentEvent =
       agents: AgentNotificationLevelEntry[];
     }
   | FollowUpsEvent
+  | MessagePostedEvent
   | { type: "notification-rules-changed"; rules: NotificationRules }
   | { type: "sidebar-pins-changed"; items: SidebarPin[]; folderItems?: SidebarPin[]; updatedAt: string | null }
   | { type: "agent-access-changed"; revision: number }
@@ -311,6 +313,8 @@ export function isAgentEvent(value: unknown): value is AgentEvent {
       return isAgentVoices({ agents: value.agents });
     case "agent-notification-levels-changed":
       return isAgentNotificationLevelsSnapshot({ server: value.server, agents: value.agents });
+    case "message-posted":
+      return isMessagePostedEvent(value);
     case "follow-ups-changed":
       return isBoolean(value.ready) && isBoolean(value.alert);
     case "notification-rules-changed":

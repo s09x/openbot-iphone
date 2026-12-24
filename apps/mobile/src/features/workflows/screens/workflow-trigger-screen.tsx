@@ -261,7 +261,8 @@ export function WorkflowTriggerScreen() {
                 webhook={false}
                 disabled={!editable}
                 onSelect={(choice) => {
-                  if (choice !== "webhook") changeSchedule(switchDraftKind(schedule, choice, new Date()));
+                  if (choice !== "webhook" && choice !== "event")
+                    changeSchedule(switchDraftKind(schedule, choice, new Date()));
                 }}
               />
             }

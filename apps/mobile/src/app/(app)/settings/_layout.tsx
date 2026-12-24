@@ -19,6 +19,16 @@ export default function SettingsLayout() {
       <Stack.Screen name="proactivity-primary" options={{ title: t("followUps.primary") }} />
       <Stack.Screen name="proactivity-sources" options={{ title: t("followUps.sources") }} />
       <Stack.Screen name="proactivity-edit" options={{ title: t("common.edit") }} />
+      <Stack.Screen name="daily-life" options={{ title: t("daily.title") }} />
+      <Stack.Screen name="daily-life-address" options={{ title: t("mobile.dailyLife.address.title") }} />
+      <Stack.Screen name="daily-life-choice" />
+      <Stack.Screen name="daily-life-access" options={{ title: t("mobile.dailyLife.access.title") }} />
+      <Stack.Screen name="daily-life-agent" options={{ title: t("mobile.dailyLife.access.title") }} />
+      <Stack.Screen name="daily-life-places" options={{ title: t("mobile.dailyLife.places.title") }} />
+      <Stack.Screen name="daily-life-place" options={{ title: t("mobile.dailyLife.places.place") }} />
+      <Stack.Screen name="daily-life-bark" options={{ title: t("mobile.dailyLife.bark.title") }} />
+      <Stack.Screen name="daily-life-bark-target" options={{ title: t("mobile.dailyLife.bark.target") }} />
+      <Stack.Screen name="daily-life-activity" options={{ title: t("mobile.dailyLife.activity.title") }} />
       <Stack.Screen name="profile" options={{ title: t("mobile.app.route.profile") }} />
       <Stack.Screen name="appearance" options={{ title: t("mobile.settings.appearance.title") }} />
       <Stack.Screen name="app-icon" options={{ title: t("mobile.settings.appearance.appIcon") }} />

@@ -7,6 +7,7 @@ import {
 } from "@openbot/contracts/watch-protocol";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { useSyncExternalStore } from "react";
+import { ownBuild } from "@/shared/lib/own-build";
 import { endWatchWake, startWatchWake } from "./model/watch-awake";
 import { revokeWatchSession, type WatchAccountCredential } from "./model/watch-pairing";
 import { resetWatchServerPictures } from "./model/watch-pictures";
@@ -28,7 +29,7 @@ declare class WatchModule extends NativeModule<{
   respond(id: string, result: string): void;
 }
 
-const native = requireOptionalNativeModule<WatchModule>("OpenBotWatch");
+const native = ownBuild ? null : requireOptionalNativeModule<WatchModule>("OpenBotWatch");
 
 export const watchSupported = native?.supported === true;
 

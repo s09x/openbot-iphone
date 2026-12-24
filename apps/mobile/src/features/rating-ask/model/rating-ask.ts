@@ -6,6 +6,7 @@ import { create } from "zustand";
 import { openStorePage } from "@/features/app-update/model/app-update";
 import { devShowRatingAsk } from "@/shared/lib/dev-feature-overrides";
 import { localDay } from "@/shared/lib/local-day";
+import { ownBuild } from "@/shared/lib/own-build";
 
 const key = "openbot.mobile.ratingAsk.v1";
 const MIN_USE_DAYS = 5;
@@ -71,6 +72,7 @@ export function recordRatingAskUse(now = Date.now()): void {
 
 export function ratingAskDue(now = Date.now()): boolean {
   if (devShowRatingAsk()) return true;
+  if (ownBuild) return false;
   const { ready, done, days, firstUse, lastAsked } = useRatingAsk.getState();
   if (!ready || done || days.length < MIN_USE_DAYS || firstUse === null) return false;
   if (now - firstUse < MIN_AGE_MS) return false;

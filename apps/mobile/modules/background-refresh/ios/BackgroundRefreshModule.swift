@@ -9,6 +9,7 @@ private let refreshEvent = "onRefresh"
 private let expireEvent = "onExpire"
 private let intervalKey = "run.openbot.mobile.backgroundRefreshMinutes"
 private let listenerWaitSeconds: TimeInterval = 10
+private let refreshStarted = Notification.Name("run.openbot.mobile.background-refresh")
 
 final class BackgroundRefreshNotScheduled: GenericException<String>, @unchecked Sendable {
   override var reason: String { "Background refresh is not scheduled: \(param)" }
@@ -67,6 +68,8 @@ final class BackgroundRefreshRuns {
     task.expirationHandler = {
       DispatchQueue.main.async { BackgroundRefreshRuns.shared.expireRun(id) }
     }
+    _ = try? schedule()
+    NotificationCenter.default.post(name: refreshStarted, object: nil)
     if listening {
       start(id, task)
       return
@@ -78,7 +81,6 @@ final class BackgroundRefreshRuns {
   }
 
   private func start(_ id: String, _ task: BGTask) {
-    _ = try? schedule()
     runs[id] = task
     refreshLog.notice("Background refresh sent to JavaScript")
     deliver?(id)

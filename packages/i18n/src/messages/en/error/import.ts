@@ -88,6 +88,15 @@ export const messages = defineMessages("error.import", {
     one: "The choices of {count} member could not be saved.",
     other: "The choices of {count} members could not be saved.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "{count} forgotten password is not in the file, so this server does not hide it. Change this password.",
+    other:
+      "{count} forgotten passwords are not in the file, so this server does not hide them. Change these passwords.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot cannot read a forgotten password, so it cannot keep it out of the file. Restart OpenBot and try again.",
+  "error.import.transferLearnedLater":
+    "What was learned is not complete yet. OpenBot adds the rest by itself, so do not import the file again.",
   "error.import.transferSharedSkillExists": "A shared skill with this name and other files is already on this server.",
   "error.import.transferServerPreferencesSkipped": {
     one: "{count} server preference in the file is not valid here, so it is not imported.",

@@ -1,6 +1,7 @@
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { useSyncExternalStore } from "react";
 import { AppRegistry } from "react-native";
+import { ownBuild } from "@/shared/lib/own-build";
 import { isAndroid } from "@/shared/lib/platform";
 import { resetCarPictures } from "./model/car-pictures";
 import {
@@ -32,7 +33,9 @@ export const CAR_NAME_KEY = isAndroid
   ? "mobile.settings.voice.carPlay.androidTitle"
   : "mobile.settings.voice.carPlay.title";
 
-const native = requireOptionalNativeModule<CarPlayModule>(isAndroid ? "OpenBotAndroidAuto" : "OpenBotCarPlay");
+const native = ownBuild
+  ? null
+  : requireOptionalNativeModule<CarPlayModule>(isAndroid ? "OpenBotAndroidAuto" : "OpenBotCarPlay");
 
 export const carPlaySupported = native !== null && (native.available?.() ?? true);
 

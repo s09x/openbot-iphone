@@ -43,6 +43,7 @@ import { deleteSavedComposerDrafts, openAccountComposerDrafts } from "@/features
 import { deleteHealthAlwaysAllowed } from "@/features/chat/model/health-always-allowed";
 import { deleteLocationAlwaysAllowed } from "@/features/chat/model/location-always-allowed";
 import { deleteSideQuestions } from "@/features/chat/model/side-questions";
+import { type DailyLifeEnd, endDailyLife } from "@/features/daily-life/model/phone-status";
 import { clearPushNotificationInbox } from "@/features/push-notifications/push-notification-inbox";
 import { perfMarks } from "@/features/screen-metrics/perf-marks";
 import { deleteMcpSignInReturns } from "@/features/servers/model/mcp-sign-in-returns";
@@ -104,7 +105,7 @@ function workspaceCacheReady(session: MobileSession): Promise<void> {
   });
 }
 
-function deletePhoneCopy() {
+function deletePhoneCopy(end: DailyLifeEnd) {
   void deleteWorkspaceCaches();
   for (const clear of [
     clearPushNotificationInbox,
@@ -117,6 +118,7 @@ function deletePhoneCopy() {
     deleteMcpSignInReturns,
   ])
     clear();
+  void endDailyLife(end);
   clearStateLayer();
   deleteSavedComposerDrafts();
 }
@@ -166,7 +168,7 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
     for (const listener of accountLiveListeners.current) listener(event);
   }, []);
 
-  const setCurrentSession = useCallback((session: MobileSession | null) => {
+  const setCurrentSession = useCallback((session: MobileSession | null, end: DailyLifeEnd = "sessionExpired") => {
     if (sessionRef.current?.sessionToken !== session?.sessionToken || sessionRef.current?.apiUrl !== session?.apiUrl) {
       sessionScope.current += 1;
       queryClient.removeQueries({ queryKey: queryKeys.accountSessions() });
@@ -180,7 +182,7 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       openAccountComposerDrafts(session ? `${session.apiUrl}:${session.user.id}` : null);
       deleteSideQuestions();
     }
-    if (sessionRef.current && !session) deletePhoneCopy();
+    if (sessionRef.current && !session) deletePhoneCopy(end);
     mobileAnalytics.setUser(session?.user ?? null);
     sessionRef.current = session;
     setSessionState(session);
@@ -207,7 +209,7 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
     const read = () =>
       readMobileSession().then(async (stored) => {
         if (!active || scope !== sessionScope.current) return;
-        if (!stored) deletePhoneCopy();
+        if (!stored) deletePhoneCopy("sessionExpired");
         else {
           perfMarks.cacheStage("session");
           await workspaceCacheReady(stored);
@@ -305,7 +307,7 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
     const current = sessionRef.current;
     if (!current) return;
     await mobileAnalytics.operation("account_sign_out", {}, () => logoutMobileSession(current));
-    if (sessionRef.current && sameCredential(sessionRef.current, current)) setCurrentSession(null);
+    if (sessionRef.current && sameCredential(sessionRef.current, current)) setCurrentSession(null, "signedOut");
     else deleteAgentAvatars();
   }, [setCurrentSession]);
 

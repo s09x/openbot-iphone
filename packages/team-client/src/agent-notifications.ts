@@ -2,11 +2,13 @@ import { type AgentProviderId, agentProviderName } from "@openbot/contracts/agen
 import type {
   AgentEvent,
   AgentRuntimeSnapshot,
+  AgentTurnCompletedEvent,
   ClientAgentSummary,
   ServerNotificationLevel,
   TeamRealtimeEvent,
 } from "@openbot/contracts/ipc";
 import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import type { MessagePostedEvent } from "@openbot/contracts/team-protocol/daily-message-event";
 import type { AppFormat, AppTranslate } from "@openbot/i18n";
 import { htmlReplyText } from "./html-reply-text";
 import { hideRedactionMarks, messageSummary } from "./message-summary";
@@ -156,6 +158,10 @@ export function settledRequestKeys(
   ]);
   const serverPrefix = `${serverId}:`;
   return [...shownKeys].filter((key) => key.startsWith(serverPrefix) && !pending.has(key));
+}
+
+export function postedMessageNotice({ agentId, threadId, messageId }: MessagePostedEvent): AgentTurnCompletedEvent {
+  return { type: "turn-completed", agentId, threadId, turnId: messageId, status: "completed" };
 }
 
 export function teammateTurnCompleted(event: AgentEvent): boolean {

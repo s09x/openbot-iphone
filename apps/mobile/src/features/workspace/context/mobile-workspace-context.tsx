@@ -254,6 +254,7 @@ import {
   retainLocationAlwaysAllowed,
 } from "@/features/chat/model/location-always-allowed";
 import { deleteServerSideQuestions } from "@/features/chat/model/side-questions";
+import { endDailyLifeOf, retainDailyLifeServers } from "@/features/daily-life/model/phone-status";
 import { publishEmailEvent } from "@/features/email/model/email-events";
 import { useLiveActivity } from "@/features/live-activity/use-live-activity";
 import { AppBadgeSync } from "@/features/push-notifications/app-badge-sync";
@@ -442,6 +443,7 @@ import {
   type WorkspaceSyncHandlers,
 } from "@/features/workspace/sync/workspace-sync";
 import * as LockedKeychain from "@/shared/lib/locked-keychain";
+import { ownBuild } from "@/shared/lib/own-build";
 import { isAndroid } from "@/shared/lib/platform";
 import { currentText } from "@/shared/lib/text";
 import { untilActive } from "@/shared/lib/until-foreground";
@@ -874,7 +876,12 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
         removedServers.current.add(serverId);
         clearTimeout(firstConnectionTimers.current.get(serverId));
         firstConnectionTimers.current.delete(serverId);
-        for (const purge of [deleteServerAvatars, deleteServerChatMedia, removePushNotificationInboxForServer])
+        for (const purge of [
+          deleteServerAvatars,
+          deleteServerChatMedia,
+          removePushNotificationInboxForServer,
+          endDailyLifeOf,
+        ])
           purge(serverId);
         connectionWaits.drop(
           serverId,
@@ -897,6 +904,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
           queryKeys.serverMembers(queryScope, serverId),
           queryKeys.agentVoices(queryScope, serverId),
           queryKeys.serverInvites(queryScope, serverId),
+          queryKeys.dailyLife(queryScope, serverId),
           queryKeys.agentAvatar(queryScope, serverId),
           queryKeys.channelImage(queryScope, serverId),
           queryKeys.serverLogo(queryScope, serverId),
@@ -954,6 +962,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
           retainHealthAlwaysAllowed,
           retainSignalHomes,
           retainMcpSignInReturns,
+          retainDailyLifeServers,
         ])
           retain(ids);
         for (const host of hosts) removedServers.current.delete(host.hostId);
@@ -1096,6 +1105,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
   );
   const supportsLiveActivityPush = useCallback(
     (serverId: string) =>
+      !ownBuild &&
       hasCapability(
         serverCapabilities.current,
         serverId,
@@ -1122,6 +1132,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
   });
   const supportsPushNotifications = useCallback(
     (serverId: string) =>
+      !ownBuild &&
       hasCapability(
         serverCapabilities.current,
         serverId,

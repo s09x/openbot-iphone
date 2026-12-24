@@ -29,13 +29,10 @@ enum ShareKeychain {
   }
 
   static func write(_ value: String?) throws {
-    // A build without the extension has no shared group, so there is nothing to give.
-    guard let accessGroup, !accessGroup.hasPrefix("$(") else { return }
     let query: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
       kSecAttrService as String: service,
       kSecAttrAccount as String: account,
-      kSecAttrAccessGroup as String: accessGroup,
     ]
     let deleted = SecItemDelete(query as CFDictionary)
     guard deleted == errSecSuccess || deleted == errSecItemNotFound else {
@@ -45,8 +42,11 @@ enum ShareKeychain {
     var item = query
     item[kSecValueData as String] = Data(value.utf8)
     item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-    let added = SecItemAdd(item as CFDictionary, nil)
-    guard added == errSecSuccess else { throw ShareKeychainException(added) }
+    var shared = item
+    shared[kSecAttrAccessGroup as String] = accessGroup
+    let added = SecItemAdd(shared as CFDictionary, nil)
+    let kept = added == errSecMissingEntitlement ? SecItemAdd(item as CFDictionary, nil) : added
+    guard kept == errSecSuccess else { throw ShareKeychainException(kept) }
   }
 }
 

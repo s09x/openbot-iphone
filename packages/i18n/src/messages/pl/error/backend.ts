@@ -495,6 +495,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "Pokierować można tylko wiadomościami w kolejce.",
   "error.backend.promptInactive": "Ten prompt nie jest już aktywny.",
   "error.backend.promptAnswerMismatch": "Odpowiedź na prompt nie pasuje do aktywnego pytania.",
+  "error.backend.dailyLifeNotAlone":
+    "Inne osoby mogą teraz czytać ten czat. Poproś agenta ponownie na czacie, który możesz czytać tylko ty.",
+  "error.backend.permissionNotYours": "Odpowiedzieć może tu tylko osoba, która zatwierdziła to działanie.",
   "error.backend.approvalInactive": "To zatwierdzenie nie jest już aktywne.",
   "error.backend.feedbackNeedsPhone":
     "To zgłoszenie może wysłać tylko aplikacja OpenBot na telefon, bo dodaje wersję i dziennik pomocy telefonu. Otwórz ten czat na telefonie. Jeśli zobaczysz tam ten komunikat, zaktualizuj aplikację na telefonie.",

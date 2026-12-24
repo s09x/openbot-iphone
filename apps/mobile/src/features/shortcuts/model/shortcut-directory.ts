@@ -1,6 +1,7 @@
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { File, Paths } from "expo-file-system";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
-import { appGroupFile, lockAppGroupFile } from "@/shared/lib/app-group";
+import { appGroupFile, lockSharedFile } from "@/shared/lib/app-group";
 
 export interface ShortcutDirectory {
   version: 2;
@@ -23,6 +24,15 @@ export interface ShortcutDirectoryAgent {
 
 const DIRECTORY_FILE = "shortcuts.json";
 
+function directoryFile(): File {
+  return new File(Paths.document, DIRECTORY_FILE);
+}
+
+function deleteSharedCopy(): void {
+  const file = appGroupFile(DIRECTORY_FILE);
+  if (file?.exists) file.delete();
+}
+
 function decodeAgent(value: unknown): ShortcutDirectoryAgent | null {
   if (!isDynamicRecord(value)) return null;
   const { serverId, id, name, server, avatar } = value;
@@ -35,8 +45,8 @@ export function readShortcutDirectory(
   userId: string,
 ): Pick<ShortcutDirectory, "agent" | "agents"> | null {
   try {
-    const file = appGroupFile(DIRECTORY_FILE);
-    if (!file?.exists) return null;
+    const file = directoryFile();
+    if (!file.exists) return null;
     const value = JSON.parse(file.textSync());
     if (!isDynamicRecord(value) || value.apiUrl !== apiUrl || value.userId !== userId) return null;
     if (!Array.isArray(value.agents)) return null;
@@ -55,10 +65,9 @@ export function writeShortcutDirectory(directory: ShortcutDirectory): void {
   const text = JSON.stringify(directory);
   if (text === written) return;
   try {
-    const file = appGroupFile(DIRECTORY_FILE);
-    if (!file) return;
-    file.writeSync(text);
+    directoryFile().writeSync(text);
     written = text;
+    deleteSharedCopy();
   } catch (error) {
     supportLog.add("warn", "app", `Shortcut data not saved: ${supportLogValue(error)}`);
   }
@@ -66,7 +75,7 @@ export function writeShortcutDirectory(directory: ShortcutDirectory): void {
 
 export function lockShortcutDirectory(): void {
   try {
-    if (lockAppGroupFile(DIRECTORY_FILE)) written = null;
+    if (lockSharedFile(directoryFile())) written = null;
   } catch (error) {
     supportLog.add("warn", "app", `Shortcut data not locked: ${supportLogValue(error)}`);
   }
@@ -75,8 +84,9 @@ export function lockShortcutDirectory(): void {
 export function resetShortcutDirectory(): void {
   written = null;
   try {
-    const file = appGroupFile(DIRECTORY_FILE);
-    if (file?.exists) file.delete();
+    const file = directoryFile();
+    if (file.exists) file.delete();
+    deleteSharedCopy();
   } catch (error) {
     supportLog.add("warn", "app", `Shortcut data not removed: ${supportLogValue(error)}`);
   }

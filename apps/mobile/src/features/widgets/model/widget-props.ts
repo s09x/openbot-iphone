@@ -1,9 +1,9 @@
 import type { RoutineCalendar, RoutineCalendarRoutine, RoutineCalendarRun } from "@openbot/contracts/ipc";
+import { mobileChatUrl } from "@openbot/contracts/mobile-app-links";
 import type { WatchAgent, WatchSnapshot, WatchWait } from "@openbot/contracts/watch-protocol";
 import type { MobileText } from "@/shared/lib/text";
 import {
   type WidgetComposeAction,
-  widgetChatUrl,
   widgetComposeUrl,
   widgetHomeUrl,
   widgetRoutinesUrl,
@@ -240,7 +240,7 @@ function widgetAgent(input: WidgetPropsInput, agent: WatchAgent, servers: number
     text,
     at,
     time: clock(at, input.text, input.now),
-    url: widgetChatUrl(agent.serverId, agent.id),
+    url: mobileChatUrl(agent.serverId, agent.id),
   };
 }
 
@@ -399,7 +399,7 @@ export function buildWidgetProps(input: WidgetPropsInput): WidgetPropsSet {
             names: input.text.format.list(waiting.slice(0, WIDGET_ATTENTION_NAMES).map((agent) => agent.name)),
           })
         : t("mobile.widget.needsYou.clear"),
-      attentionUrl: waiting[0] ? widgetChatUrl(waiting[0].serverId, waiting[0].id) : common.homeUrl,
+      attentionUrl: waiting[0] ? mobileChatUrl(waiting[0].serverId, waiting[0].id) : common.homeUrl,
       agents: favorites.slice(0, WIDGET_AGENT_LIMIT).map(toWidget),
     },
     recentChats: {

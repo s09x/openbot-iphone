@@ -41,17 +41,17 @@ export function sameRoutineEndTime(left: string | null, right: string | null): b
   return left === right || (left !== null && right !== null && Date.parse(left) === Date.parse(right));
 }
 
-function clockOf(value: Date): string {
+export function clockOf(value: Date): string {
   return `${String(value.getHours()).padStart(2, "0")}:${String(value.getMinutes()).padStart(2, "0")}`;
 }
 
-function endTimeAt(day: string, clock: string): string {
+export function localInstant(day: string, clock: string): string {
   const [year = 1970, month = 1, date = 1] = day.split("-").map(Number);
   const [hour = 0, minute = 0] = clock.split(":").map(Number);
   return new Date(year, month - 1, date, hour, minute).toISOString();
 }
 
-function nextDayEndTime(): string {
+export function sameHourTomorrow(): string {
   const next = new Date();
   next.setDate(next.getDate() + 1);
   next.setMinutes(0, 0, 0);
@@ -101,12 +101,12 @@ export function RoutineEndTimeSection({
           <RoutineDatePicker
             date={day}
             disabled={disabled}
-            onChange={(nextDay) => onChange(endTimeAt(nextDay, clock))}
+            onChange={(nextDay) => onChange(localInstant(nextDay, clock))}
           />
           <RoutineTimePicker
             time={clock}
             disabled={disabled}
-            onChange={(nextClock) => onChange(endTimeAt(day, nextClock))}
+            onChange={(nextClock) => onChange(localInstant(day, nextClock))}
           />
           <SettingsRow disclosure={false} disabled={disabled} onPress={() => onChange(null)}>
             <Typography.Paragraph className="text-danger-text">
@@ -116,7 +116,7 @@ export function RoutineEndTimeSection({
         </>
       ) : null}
       {!shown && editable ? (
-        <SettingsRow disclosure={false} disabled={disabled} onPress={() => onChange(nextDayEndTime())}>
+        <SettingsRow disclosure={false} disabled={disabled} onPress={() => onChange(sameHourTomorrow())}>
           <Typography.Paragraph className="text-accent">{t("mobile.agent.record.endTime.set")}</Typography.Paragraph>
         </SettingsRow>
       ) : null}

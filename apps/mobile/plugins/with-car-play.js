@@ -148,13 +148,17 @@ function removeAndroidAuto(manifest) {
 
 /** @type {import('expo/config-plugins').ConfigPlugin} */
 const withoutAndroidAuto = (config) =>
-  process.env.OPENBOT_ANDROID_AUTO === "0"
-    ? withAndroidManifest(config, (mod) => {
-        mod.modResults = removeAndroidAuto(mod.modResults);
-        return mod;
-      })
-    : config;
+  withAndroidManifest(config, (mod) => {
+    mod.modResults = removeAndroidAuto(mod.modResults);
+    return mod;
+  });
 
 /** @type {import('expo/config-plugins').ConfigPlugin} */
-module.exports = (config) => withoutAndroidAuto(withHeadlessReact(withCarPlayEntitlement(withCarPlayScene(config))));
+const withCarPlay = (config) => withHeadlessReact(withCarPlayEntitlement(withCarPlayScene(config)));
+
+/** @type {import('expo/config-plugins').ConfigPlugin<{ enabled?: boolean } | undefined>} */
+module.exports = (config, { enabled = true } = {}) => {
+  if (!enabled) return withoutAndroidAuto(config);
+  return process.env.OPENBOT_ANDROID_AUTO === "0" ? withoutAndroidAuto(withCarPlay(config)) : withCarPlay(config);
+};
 module.exports.patchSceneDelegate = patchSceneDelegate;

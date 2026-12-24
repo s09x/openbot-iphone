@@ -512,6 +512,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "ターンの方向を変えられるのはキュー内のメッセージだけです。",
   "error.backend.promptInactive": "この質問はもう有効ではありません。",
   "error.backend.promptAnswerMismatch": "回答が有効な質問と一致しません。",
+  "error.backend.dailyLifeNotAlone":
+    "現在、ほかの人もこのチャットを読めます。自分だけが読めるチャットで、もう一度エージェントに依頼してください。",
+  "error.backend.permissionNotYours": "ここで回答できるのは、この操作を承認した本人だけです。",
   "error.backend.approvalInactive": "この承認はもう有効ではありません。",
   "error.backend.feedbackNeedsPhone":
     "このレポートを送信できるのは OpenBot のスマートフォンアプリだけです。スマートフォンのバージョンとサポートログを追加するためです。スマートフォンでこのチャットを開いてください。そこでもこのメッセージが表示される場合は、スマートフォンアプリを更新してください。",

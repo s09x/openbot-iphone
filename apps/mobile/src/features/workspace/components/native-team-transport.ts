@@ -3,7 +3,6 @@ import { TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/curre
 import type { SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
 import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
 import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
 import type { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
 import {
   createRemoteTeamPeer,
@@ -26,6 +25,7 @@ import { supportLog } from "@/features/support/model/support-log";
 import { liveVoiceWebRtc } from "@/features/voice/model/live-voice-webrtc";
 import { referencedError } from "@/features/workspace/model/referenced-error";
 import { createReadScheduler } from "@/features/workspace/model/request-lanes";
+import { endServerSession } from "@/features/workspace/model/server-session";
 import { rememberSignalHome, signalHomeOf, signalHomesGeneration } from "@/features/workspace/model/signal-homes";
 import { StrictUtf8Decoder } from "@/features/workspace/model/strict-utf8-decoder";
 import { currentText } from "@/shared/lib/text";
@@ -126,8 +126,9 @@ export function createNativeTeamTransport(
         handlers.current.onPhase("ticket");
         return ticket;
       },
-      endSession: (sessionId) =>
-        options.endsSession ? runTeamEffect(directory.endSession(sessionId)) : Promise.resolve(),
+      endSession: async (sessionId, cause) => {
+        if (options.endsSession) await endServerSession(directory, hostId, sessionId, cause);
+      },
       onConnectionUpdate: async (update) => {
         if (update.state !== "online") {
           views.disconnect(update.message);

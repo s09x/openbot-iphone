@@ -32,6 +32,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: память занята на {percent}",
   "notification.machineAlert.cpu": "{server}: CPU загружен на {percent}",
   "notification.machineAlert.body": "Превышен порог оповещения {level}. См. «Настройки сервера» → «Хранилище».",
+  "notification.barkOutside": "В OpenBot новое сообщение.",
   "notification.test": "Уведомления работают исправно.",
   "notification.welcome": "Здесь OpenBot сообщит, когда вы понадобитесь агенту.",
   "notification.toast.region": "Уведомления",

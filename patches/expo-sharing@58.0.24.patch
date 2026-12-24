@@ -99,3 +99,22 @@ index 471b34050e7e6859cd2432b3d4cc4f21bc8fb8da..124e520f889d5dffde1cae8ba05dd7fa
    @Throws(InvalidArgumentException::class)
    private fun getLocalFileFoUrl(url: String?): File {
      if (url == null) {
+diff --git a/ios/SharingModule.swift b/ios/SharingModule.swift
+index f7bd1e1..8de56a1 100644
+--- a/ios/SharingModule.swift
++++ b/ios/SharingModule.swift
+@@ -7,7 +7,13 @@ public final class SharingModule: Module {
+ 
+   private var appGroupId: String {
+     get throws {
+-      guard let groupId = Bundle.main.object(forInfoDictionaryKey: "ExpoShareIntoAppGroupId") as? String else {
++      let group: String?
++      if let signed = NSClassFromString("OpenBotAppGroup") as? NSObject.Type {
++        group = signed.perform(NSSelectorFromString("identifier"))?.takeUnretainedValue() as? String
++      } else {
++        group = Bundle.main.object(forInfoDictionaryKey: "ExpoShareIntoAppGroupId") as? String
++      }
++      guard let groupId = group else {
+         throw FailedToResolveAppGroupIdException()
+       }
+       return groupId

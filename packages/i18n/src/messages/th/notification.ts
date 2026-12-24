@@ -26,6 +26,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: ใช้หน่วยความจำ {percent}",
   "notification.machineAlert.cpu": "{server}: CPU ทำงาน {percent}",
   "notification.machineAlert.body": "ค่าเกินระดับแจ้งเตือน {level} แล้ว ดูที่ การตั้งค่าเซิร์ฟเวอร์ > พื้นที่จัดเก็บ",
+  "notification.barkOutside": "OpenBot มีข้อความใหม่",
   "notification.test": "การแจ้งเตือนทำงานได้ปกติ",
   "notification.welcome": "OpenBot จะแจ้งคุณที่นี่เมื่อเอเจนต์ต้องการคุณ",
   "notification.toast.region": "การแจ้งเตือน",

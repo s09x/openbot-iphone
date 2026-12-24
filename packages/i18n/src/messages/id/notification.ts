@@ -23,6 +23,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: penggunaan CPU {percent}",
   "notification.machineAlert.body":
     "Penggunaan melebihi ambang peringatan {level}. Lihat Pengaturan server > Penyimpanan.",
+  "notification.barkOutside": "Ada pesan baru di OpenBot.",
   "notification.test": "Notifikasi berfungsi.",
   "notification.welcome": "OpenBot akan memberi tahu Anda di sini saat agen memerlukan bantuan Anda.",
   "notification.toast.region": "Notifikasi",

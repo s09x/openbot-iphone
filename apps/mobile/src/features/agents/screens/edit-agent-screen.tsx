@@ -120,6 +120,7 @@ type AgentPage =
   | "advanced"
   | "voice"
   | "memory"
+  | "learned-record"
   | "archived-memories"
   | "archived-memory"
   | "routine";
@@ -533,6 +534,7 @@ function AgentForm({
       page === "files" ||
       page === "routines" ||
       page === "memory" ||
+      page === "learned-record" ||
       page === "archived-memories" ||
       page === "archived-memory" ||
       page === "routine" ? (

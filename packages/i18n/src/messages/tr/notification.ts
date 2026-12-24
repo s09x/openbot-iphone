@@ -28,6 +28,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: bellek {percent} kullanımda",
   "notification.machineAlert.cpu": "{server}: CPU {percent} meşgul",
   "notification.machineAlert.body": "{level} uyarı seviyesi aşıldı. Sunucu ayarları > Depolama bölümüne bakın.",
+  "notification.barkOutside": "OpenBot'ta yeni bir mesaj var.",
   "notification.test": "Bildirimler sorunsuz çalışıyor.",
   "notification.welcome": "Bir ajanın size ihtiyacı olduğunda OpenBot bunu burada bildirir.",
   "notification.toast.region": "Bildirim alanı",

@@ -517,6 +517,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "Somente mensagens na fila podem orientar o turno ativo.",
   "error.backend.promptInactive": "Este prompt não está mais ativo.",
   "error.backend.promptAnswerMismatch": "Uma resposta do prompt não corresponde a uma pergunta ativa.",
+  "error.backend.dailyLifeNotAlone":
+    "Outras pessoas podem ler este chat agora. Peça de novo ao agente em um chat que só você possa ler.",
+  "error.backend.permissionNotYours": "Só quem aprovou esta ação pode responder aqui.",
   "error.backend.approvalInactive": "Esta aprovação deixou de estar ativa.",
   "error.backend.feedbackNeedsPhone":
     "Só o app do OpenBot para celular pode enviar este relato, porque ele adiciona a versão e o registro de suporte do celular. Abra este chat no celular. Se você vir esta mensagem lá, atualize o app do celular.",

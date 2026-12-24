@@ -7,7 +7,7 @@ import {
   agentAvatarFile,
   syncAvatarFolder,
 } from "@/features/workspace/model/agent-avatar-file";
-import { appGroupDirectory, appGroupFile, lockAppGroupFile } from "@/shared/lib/app-group";
+import { appGroupDirectory, appGroupFile, lockSharedFile } from "@/shared/lib/app-group";
 import type { ShareTarget } from "./last-share-target";
 
 export interface ShareExtensionDirectory {
@@ -177,7 +177,7 @@ export function resetShareExtension(): void {
 
 export function lockShareExtension(): void {
   try {
-    if (lockAppGroupFile(DIRECTORY_FILE)) writtenDirectory = null;
+    if (lockSharedFile(appGroupFile(DIRECTORY_FILE))) writtenDirectory = null;
   } catch (error) {
     supportLog.add("warn", "app", `Share extension data not locked: ${supportLogValue(error)}`);
   }

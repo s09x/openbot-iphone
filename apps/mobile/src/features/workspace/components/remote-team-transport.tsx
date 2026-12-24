@@ -2,7 +2,6 @@ import type { SyncClientMessage } from "@openbot/contracts/team-protocol/sync-v1
 import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
 import { sourceText } from "@openbot/i18n/source";
 import type { RemoteTeamDirectoryClient } from "@openbot/team-client";
-import { runTeamEffect } from "@openbot/team-client";
 import {
   createRemoteCommandMailbox,
   type RemoteDownloadWatch,
@@ -13,6 +12,7 @@ import {
   type RemoteTeamConnectionUpdate,
   type RemoteTeamDiagnostic,
   type RemoteTeamEvent,
+  type SessionEndCause,
 } from "@openbot/team-client/remote-peer";
 import type { DOMProps } from "expo/dom";
 import * as Crypto from "expo-crypto";
@@ -32,6 +32,7 @@ import type {
 import { supportLog } from "@/features/support/model/support-log";
 import { referencedError } from "@/features/workspace/model/referenced-error";
 import { createReadScheduler } from "@/features/workspace/model/request-lanes";
+import { endServerSession } from "@/features/workspace/model/server-session";
 import { rememberSignalHome, signalHomeOf, signalHomesGeneration } from "@/features/workspace/model/signal-homes";
 import { expoGoDomOptions } from "@/shared/lib/expo-go-dom";
 import type { NetworkChange } from "@/shared/lib/network-change";
@@ -316,7 +317,8 @@ export const RemoteTeamTransport = memo(
     }, [props.active, props.hostId, bootstrapTickets]);
     const [actions] = useState(() => ({
       ...fileTransfers.actions,
-      endSession: (sessionId: string) => runTeamEffect(latest.current.props.directory.endSession(sessionId)),
+      endSession: (sessionId: string, cause: SessionEndCause) =>
+        endServerSession(latest.current.props.directory, latest.current.props.hostId, sessionId, cause),
       getBootstrap: async (hostId: string, clientPublicKey: string, existingSessionId: string | null) => {
         const ticket = await bootstrapTickets.ticket(hostId, clientPublicKey, existingSessionId);
         latest.current.props.onPhase?.("ticket");

@@ -1,4 +1,5 @@
 import Foundation
+internal import OpenBotAppGroup
 import Security
 import UIKit
 
@@ -37,7 +38,6 @@ struct ShortcutDirectory: Decodable {
   /// The app's accent color, as `#rrggbb`.
   let accent: String
 
-  private static let appGroup = "group.run.openbot.mobile"
   private static let directoryFile = "shortcuts.json"
   /// `src/features/share/model/share-extension.ts` writes this file and this folder.
   private static let shareDirectoryFile = "share-extension.json"
@@ -50,13 +50,13 @@ struct ShortcutDirectory: Decodable {
     let servers: [Server]
   }
 
-  private static var container: URL? {
-    FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
+  private static var privateFolder: URL? {
+    FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
   }
 
   /// Nil when the app wrote no file: no session, or the app has not opened since it got shortcuts.
   static func read() -> ShortcutDirectory? {
-    guard let file = container?.appendingPathComponent(directoryFile),
+    guard let file = privateFolder?.appendingPathComponent(directoryFile),
       let data = try? Data(contentsOf: file),
       let directory = try? JSONDecoder().decode(ShortcutDirectory.self, from: data),
       directory.version == 2
@@ -67,7 +67,7 @@ struct ShortcutDirectory: Decodable {
   /// The server of an agent, with the key to connect with. Nil when the share extension file is
   /// missing or for another account, or it does not have the server.
   func server(of agent: Agent) -> Server? {
-    guard let file = Self.container?.appendingPathComponent(Self.shareDirectoryFile),
+    guard let file = AppGroup.container?.appendingPathComponent(Self.shareDirectoryFile),
       let data = try? Data(contentsOf: file),
       let share = try? JSONDecoder().decode(ShareFile.self, from: data),
       share.apiUrl == apiUrl, share.userId == userId
@@ -80,7 +80,7 @@ struct ShortcutDirectory: Decodable {
   }
 
   static func avatar(_ name: String?) -> UIImage? {
-    guard let name, !name.isEmpty, let folder = container?.appendingPathComponent(avatarFolder) else { return nil }
+    guard let name, !name.isEmpty, let folder = AppGroup.container?.appendingPathComponent(avatarFolder) else { return nil }
     return UIImage(contentsOfFile: folder.appendingPathComponent(name).path)
   }
 }
@@ -94,14 +94,10 @@ struct ShortcutSession: Decodable {
 
   /// Nil when there is no session, or it is for another account than the directory.
   static func read(for directory: ShortcutDirectory) -> ShortcutSession? {
-    guard let accessGroup = Bundle.main.object(forInfoDictionaryKey: "OpenBotShareKeychainGroup") as? String else {
-      return nil
-    }
     let query: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
       kSecAttrService as String: "openbot.share-extension",
       kSecAttrAccount as String: "session",
-      kSecAttrAccessGroup as String: accessGroup,
       kSecReturnData as String: true,
       kSecMatchLimit as String: kSecMatchLimitOne,
     ]

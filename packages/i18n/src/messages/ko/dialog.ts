@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "정적 사이트 폴더 선택",
   "dialog.chooseAgentFolder": "{agent}의 폴더 선택",
   "dialog.chooseChannelFolder": "{channel}의 폴더 선택",
+  "dialog.chooseComputerFolder": "이 컴퓨터에서 에이전트가 사용할 수 있는 폴더 선택",
   "dialog.chooseAgentExclusion": "{agent}이(가) 변경하면 안 되는 폴더 선택",
   "dialog.chooseSkill": "스킬 폴더 또는 ZIP 선택",
   "dialog.filter.skillPackages": "스킬 패키지",

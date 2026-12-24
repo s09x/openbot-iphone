@@ -7,6 +7,7 @@ import { messages as errorBilling } from "./error/billing";
 import { messages as errorComputerUse } from "./error/computerUse";
 import { messages as errorConnector } from "./error/connector";
 import { messages as errorCrm } from "./error/crm";
+import { messages as errorDaily } from "./error/daily";
 import { messages as errorEmail } from "./error/email";
 import { messages as errorHost } from "./error/host";
 import { messages as errorImport } from "./error/import";
@@ -26,6 +27,7 @@ import { messages as errorVault } from "./error/vault";
 import { messages as errorVoice } from "./error/voice";
 import { messages as errorWorkflow } from "./error/workflow";
 import { messages as statusAgent } from "./status/agent";
+import { messages as statusComputer } from "./status/computer";
 import { messages as statusComputerUse } from "./status/computerUse";
 import { messages as statusHost } from "./status/host";
 import { messages as statusMessaging } from "./status/messaging";
@@ -40,6 +42,7 @@ export const source = {
   ...errorApp,
   ...errorTeam,
   ...errorAuth,
+  ...errorDaily,
   ...errorHost,
   ...errorRemote,
   ...errorAgent,
@@ -67,6 +70,7 @@ export const source = {
   ...statusRemote,
   ...statusAgent,
   ...statusProvider,
+  ...statusComputer,
   ...statusComputerUse,
   ...statusUpdate,
   ...statusSite,

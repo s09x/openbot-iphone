@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "选择静态网站目录",
   "dialog.chooseAgentFolder": "为 {agent} 选择文件夹",
   "dialog.chooseChannelFolder": "为 {channel} 选择文件夹",
+  "dialog.chooseComputerFolder": "选择助手可以在这台电脑上使用的文件夹",
   "dialog.chooseAgentExclusion": "选择 {agent} 不得更改的文件夹",
   "dialog.chooseSkill": "请选择技能文件夹或 ZIP 文件",
   "dialog.filter.skillPackages": "技能安装包",

@@ -83,6 +83,15 @@ export const messages = {
     one: "Les choix de {count} membre n’ont pas pu être enregistrés.",
     other: "Les choix de {count} membres n’ont pas pu être enregistrés.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "{count} mot de passe oublié n’est pas dans le fichier, ce serveur ne le masque donc pas. Changez ce mot de passe.",
+    other:
+      "{count} mots de passe oubliés ne sont pas dans le fichier, ce serveur ne les masque donc pas. Changez ces mots de passe.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot ne peut pas lire un mot de passe oublié et ne peut donc pas l’exclure du fichier. Redémarrez OpenBot et réessayez.",
+  "error.import.transferLearnedLater":
+    "Ce qui a été appris n’est pas encore complet. OpenBot ajoute le reste tout seul, n’importez donc pas le fichier à nouveau.",
   "error.import.transferSharedSkillExists":
     "Une compétence partagée avec ce nom et d’autres fichiers existe déjà sur ce serveur.",
   "error.import.transferServerPreferencesSkipped": {

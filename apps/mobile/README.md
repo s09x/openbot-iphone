@@ -407,7 +407,7 @@ start, and iOS suspends the app soon after the intent returns.
   `plugins/with-shortcuts.js` adds them to the app target, because Xcode reads the shortcuts of an
   app from that target. iOS reads the names and the phrases of the shortcuts at build time, so they
   are English and not from the `@openbot/i18n` catalog. The text of the cards is from the catalog.
-- The app writes `shortcuts.json` to the App Group
+- The app writes `shortcuts.json` to its private documents folder
   (`src/features/shortcuts/model/shortcut-directory.ts`): the agents, the agent of Settings >
   Shortcuts, the app lock and the card text. Sign-out deletes it. The servers with their public
   keys and the agent pictures are the ones that the app writes for the share extension.
@@ -844,6 +844,28 @@ See [OpenPanel configuration](#openpanel-product-analytics) for the required ana
 To upload, open Apple's Transporter app, sign in, add the `.ipa`, and select **Deliver**.
 After Apple processes the build, select it in App Store Connect under **TestFlight** and assign
 it to a tester group. Upload is manual; the command does not run EAS Submit.
+
+### Own build
+
+`EXPO_PUBLIC_OPENBOT_OWN_BUILD=1` makes a build that its user signs with an own certificate and installs without the
+App Store. Set it for `expo prebuild` and for the build. Without it, the app is the store app.
+
+| Part | In an own build |
+| --- | --- |
+| Native project (`own-build.config.js`) | No over-the-air updates, no Watch app and complication, no CarPlay, no Android Auto and no Wear OS app. |
+| Extensions | No widgets, no Live Activities, no share sheet and no notification extension. |
+| Store version (`src/shared/lib/mobile-features.ts`) | No version list, store hint or minimum version. The browser, billing and cloud servers are on. |
+| Rating question | Off. |
+| Push of OpenBot | The app does not ask for notifications at the start, gives no push token to a server and writes no notification keys. |
+
+The extensions need an App Group, and other apps with the same certificate can read that group. So the app keeps the data of the
+extensions, which the shortcuts also use, in its private storage (`modules/app-group`). `OPENBOT_OWN_BUILD_EXTENSIONS=1` at
+`expo prebuild` puts the extensions in. Use it only when no other app has the certificate. Then the app uses the group
+`group.run.openbot.mobile`, or, when the signature does not permit it, the first group of the embedded provisioning
+profile that iOS opens. The extensions have a copy of the same file, so all parts find the same group. With no usable group the app uses
+its private storage, the share sheet closes and the widgets show no data.
+
+Settings > Daily life shows until when the certificate is valid.
 
 ### GitHub Actions TestFlight release
 

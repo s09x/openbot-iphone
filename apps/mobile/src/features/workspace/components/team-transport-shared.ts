@@ -29,6 +29,7 @@ import { File } from "expo-file-system";
 import { supportLog, supportLogUrl } from "@/features/support/model/support-log";
 import { InactiveRequestError } from "@/features/workspace/model/pending-approvals";
 import { referencedError } from "@/features/workspace/model/referenced-error";
+import { endServerSession } from "@/features/workspace/model/server-session";
 import { uploadCancelled } from "@/features/workspace/model/upload-cancels";
 import { readFileBase64Part } from "@/shared/lib/read-file-base64";
 import { currentText } from "@/shared/lib/text";
@@ -218,7 +219,7 @@ export function createBootstrapTickets(directory: () => RemoteTeamDirectoryClien
         return runTeamEffect(client.createBootstrap(hostId, clientPublicKey, existingSessionId));
       return runTeamEffect(client.createBootstrap(hostId, clientPublicKey, earlySessionId)).catch(
         async (error: unknown) => {
-          await runTeamEffect(client.endSession(earlySessionId)).catch(() => undefined);
+          await endServerSession(client, hostId, earlySessionId, "closed").catch(() => undefined);
           throw error;
         },
       );

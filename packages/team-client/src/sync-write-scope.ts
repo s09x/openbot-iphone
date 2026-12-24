@@ -57,6 +57,7 @@ import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
 import { CLAUDE_COMPACT_WINDOW_ROUTES } from "@openbot/contracts/team-protocol/claude-compact-window-v1";
 import { CLIENT_BROWSER_ROUTES } from "@openbot/contracts/team-protocol/client-browser-v1";
+import { CLIENT_COMPUTER_ROUTES } from "@openbot/contracts/team-protocol/client-computer-v1";
 import { COMPUTER_ACTIVITY_ROUTES } from "@openbot/contracts/team-protocol/computer-activity-v1";
 import { CONNECTORS_ROUTES } from "@openbot/contracts/team-protocol/connectors-v1";
 import { CONTEXT_COMPACTION_SIZES_ROUTES } from "@openbot/contracts/team-protocol/context-compaction-sizes-v1";
@@ -68,6 +69,7 @@ import { CUSTOM_PROVIDER_HARNESS_CHOICE_ROUTES } from "@openbot/contracts/team-p
 import { CUSTOM_PROVIDER_HARNESS_ROUTES } from "@openbot/contracts/team-protocol/custom-provider-harness-v1";
 import { CUSTOM_PROVIDER_MODEL_SETTINGS_ROUTES } from "@openbot/contracts/team-protocol/custom-provider-model-settings-v1";
 import { CUSTOM_WIDGETS_ROUTES } from "@openbot/contracts/team-protocol/custom-widgets-v1";
+import { DAILY_LIFE_ROUTES } from "@openbot/contracts/team-protocol/daily-life-v1";
 import { DASHBOARD_PAGES_ROUTES } from "@openbot/contracts/team-protocol/dashboard-pages-v1";
 import { DASHBOARD_ROUTES } from "@openbot/contracts/team-protocol/dashboard-v1";
 import { DISCORD_ACCESS_ROUTES } from "@openbot/contracts/team-protocol/discord-access-v1";
@@ -89,6 +91,7 @@ import { HOST_UPDATE_EARLY_ACCESS_ROUTES } from "@openbot/contracts/team-protoco
 import { HOST_UPDATE_ROUTES } from "@openbot/contracts/team-protocol/host-update-v1";
 import { HOST_VOICE_MODEL_ROUTES } from "@openbot/contracts/team-protocol/host-voice-model-v1";
 import { HOSTED_SITES_ROUTES } from "@openbot/contracts/team-protocol/hosted-sites-v1";
+import { LEARNED_RECORDS_ROUTES } from "@openbot/contracts/team-protocol/learned-records-v1";
 import { LIBRARY_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/library-folders-v1";
 import { LIVE_ACTIVITY_PUSH_ROUTES } from "@openbot/contracts/team-protocol/live-activity-push-v1";
 import { LIVE_VOICE_ACCOUNT_ROUTES } from "@openbot/contracts/team-protocol/live-voice-account-v1";
@@ -315,6 +318,13 @@ const PASSIVE_READ_POSTS: readonly string[] = [
   VAULT_V4_ROUTES.codes,
   AGENT_MEMORIES_PAGE_ROUTE,
   AGENT_MEMORY_SELECTION_PAGE_ROUTE,
+  LEARNED_RECORDS_ROUTES.list,
+  LEARNED_RECORDS_ROUTES.details,
+  DAILY_LIFE_ROUTES.state,
+  DAILY_LIFE_ROUTES.activity,
+  DAILY_LIFE_ROUTES.routines,
+  DAILY_LIFE_ROUTES.firings,
+  DAILY_LIFE_ROUTES.barkKey,
   SKILLS_ADMIN_ROUTES.list,
   SKILL_LIBRARY_ROUTES.list,
   AGENT_PUBLISH_ROUTES.preview,
@@ -406,8 +416,12 @@ export const READ_POSTS: ReadonlySet<string> = new Set([
 const UNSYNCED_POSTS: ReadonlySet<string> = new Set([
   FOCUS_USE_ROUTES.ping,
   COMPUTER_ACTIVITY_ROUTES.report,
+  DAILY_LIFE_ROUTES.report,
+  DAILY_LIFE_ROUTES.computerResult,
   CLIENT_BROWSER_ROUTES.presence,
   CLIENT_BROWSER_ROUTES.result,
+  CLIENT_COMPUTER_ROUTES.presence,
+  CLIENT_COMPUTER_ROUTES.result,
   LIVE_ACTIVITY_PUSH_ROUTES.register,
   LIVE_ACTIVITY_PUSH_ROUTES.remove,
   PUSH_NOTIFICATIONS_ROUTES.register,

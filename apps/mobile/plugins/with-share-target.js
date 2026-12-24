@@ -9,6 +9,7 @@ const {
   withPlugins,
   withXcodeProject,
 } = require("expo/config-plugins");
+const { copyAppGroup } = require("./app-group-source");
 const withAndroidFreshShareIntent = require("./with-android-fresh-share-intent");
 
 // Applies expo-sharing, which adds the iOS share extension and the Android share intents, with the
@@ -29,6 +30,7 @@ const SOURCE_DIRECTORY = path.join(__dirname, "share-extension");
 /** expo-sharing adds the controller to the target; this plugin replaces its content. */
 const CONTROLLER = "ShareIntoViewController.swift";
 const ADDED_SOURCES = ["ShareExtensionData.swift", "ShareInput.swift", "ShareSender.swift", "ShareView.swift"];
+const APP_GROUP = "ShareAppGroup.swift";
 const PAGE = "share-sender.html";
 const PAGE_BUILD = path.resolve(__dirname, "../../../scripts/mobile-share-sender.ts");
 const SEND_MESSAGE_INTENT = "INSendMessageIntent";
@@ -74,10 +76,10 @@ const withExtensionFiles = (config, keychainGroup) =>
       for (const file of [CONTROLLER, ...ADDED_SOURCES]) {
         fs.copyFileSync(path.join(SOURCE_DIRECTORY, file), path.join(directory, file));
       }
+      copyAppGroup(directory, APP_GROUP);
       buildPage(path.join(directory, PAGE));
       changePlist(path.join(directory, "Info.plist"), (info) => {
         info.CFBundleDisplayName = mod.name;
-        info.OpenBotShareKeychainGroup = keychainGroup;
         info.NSExtension.NSExtensionAttributes.IntentsSupported = [SEND_MESSAGE_INTENT];
       });
       changePlist(path.join(directory, `${TARGET_NAME}.entitlements`), (entitlements) => {
@@ -138,7 +140,7 @@ const withExtensionProject = (config) =>
     const sources = phaseOf("PBXSourcesBuildPhase", "Sources");
     const resources = phaseOf("PBXResourcesBuildPhase", "Resources");
     const files = [
-      ...ADDED_SOURCES.map((file) => ({ file, type: "sourcecode.swift", into: sources })),
+      ...[...ADDED_SOURCES, APP_GROUP].map((file) => ({ file, type: "sourcecode.swift", into: sources })),
       { file: PAGE, type: "text.html", into: resources },
     ];
     for (const { file, type, into } of files) {

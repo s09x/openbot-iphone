@@ -12,10 +12,17 @@ import { AppState } from "react-native";
 import { create } from "zustand";
 import { devFeatureOverride, devLatestAppVersion } from "@/shared/lib/dev-feature-overrides";
 import { nativeApplicationVersion } from "@/shared/lib/native-application";
+import { ownBuild } from "@/shared/lib/own-build";
 import { isAndroid, isIOS } from "@/shared/lib/platform";
 
 const FLAGS_TTL_MS = 10 * 60_000;
 const FLAGS_TIMEOUT_MS = 10_000;
+const OWN_BUILD_FLAGS: MobileFeatureFlags = {
+  cloudServers: true,
+  browser: true,
+  billing: true,
+  webViewTeamTransport: false,
+};
 
 const useMobileFeatures = create<{
   apiUrl: string | null;
@@ -32,6 +39,10 @@ const useMobileFeatures = create<{
 }));
 
 export async function refreshMobileFeatures(apiUrl: string, force = false): Promise<MobileFeatureFlags> {
+  if (ownBuild) {
+    useMobileFeatures.setState({ apiUrl, flags: OWN_BUILD_FLAGS, checkedAt: Date.now() });
+    return OWN_BUILD_FLAGS;
+  }
   const current = useMobileFeatures.getState();
   if (current.apiUrl !== apiUrl) {
     useMobileFeatures.setState({

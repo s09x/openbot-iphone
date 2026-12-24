@@ -26,6 +26,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}：内存已用 {percent}",
   "notification.machineAlert.cpu": "{server}：CPU 占用 {percent}",
   "notification.machineAlert.body": "已超过 {level} 的警报阈值。请查看“服务器设置 > 存储”。",
+  "notification.barkOutside": "OpenBot 有一条新消息。",
   "notification.test": "通知正常工作。",
   "notification.welcome": "助手需要你时，OpenBot 会在这里告诉你。",
   "notification.toast.region": "通知提醒",

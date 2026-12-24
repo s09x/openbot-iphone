@@ -86,6 +86,7 @@ import { CUSTOM_PROVIDER_HARNESS_CHOICE_CODECS } from "./custom-provider-harness
 import { CUSTOM_PROVIDER_HARNESS_CODECS } from "./custom-provider-harness-v1";
 import { CUSTOM_PROVIDER_MODEL_SETTINGS_CODECS } from "./custom-provider-model-settings-v1";
 import { CUSTOM_WIDGETS_CODECS } from "./custom-widgets-v1";
+import { DAILY_LIFE_CODECS } from "./daily-life-v1";
 import { DASHBOARD_PAGES_CODECS } from "./dashboard-pages-v1";
 import { DASHBOARD_CODECS } from "./dashboard-v1";
 import { DISCORD_ACCESS_CODECS } from "./discord-access-v1";
@@ -119,6 +120,7 @@ import { INSTANCE_TRANSFER_CHUNKS_CODECS } from "./instance-transfer-chunks-v1";
 import { INSTANCE_TRANSFER_FULL_COPY_CODECS } from "./instance-transfer-full-copy-v1";
 import { INSTANCE_TRANSFER_LARGE_CODECS } from "./instance-transfer-large-v1";
 import { INSTANCE_TRANSFER_CODECS } from "./instance-transfer-v1";
+import { LEARNED_RECORDS_CODECS } from "./learned-records-v1";
 import { LIBRARY_FOLDERS_CODECS } from "./library-folders-v1";
 import { ANDROID_LIVE_ACTIVITY_PUSH_CODECS } from "./live-activity-push-android-v1";
 import { LIVE_ACTIVITY_PUSH_CODECS } from "./live-activity-push-v1";
@@ -258,6 +260,8 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...AGENT_ADMIN_CODECS,
   ...AGENT_MEMORIES_CODECS,
   ...AGENT_MEMORY_ARCHIVE_CODECS,
+  ...LEARNED_RECORDS_CODECS,
+  ...DAILY_LIFE_CODECS,
   ...SKILLS_ADMIN_CODECS,
   ...SKILL_LIBRARY_CODECS,
   ...SHARED_TABLES_CODECS,

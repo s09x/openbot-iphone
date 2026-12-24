@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "เลือกไดเรกทอรีของเว็บไซต์แบบสแตติก",
   "dialog.chooseAgentFolder": "เลือกโฟลเดอร์สำหรับ {agent}",
   "dialog.chooseChannelFolder": "เลือกโฟลเดอร์สำหรับ {channel}",
+  "dialog.chooseComputerFolder": "เลือกโฟลเดอร์ที่เอเจนต์ใช้ได้บนคอมพิวเตอร์เครื่องนี้",
   "dialog.chooseAgentExclusion": "เลือกโฟลเดอร์ที่ {agent} ต้องไม่เปลี่ยนแปลง",
   "dialog.chooseSkill": "เลือกโฟลเดอร์สกิลหรือ ZIP",
   "dialog.filter.skillPackages": "แพ็กเกจสกิล",

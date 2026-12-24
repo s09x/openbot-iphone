@@ -81,6 +81,15 @@ export const messages = {
     two: "לא ניתן לשמור את הבחירות של שני חברים.",
     other: "לא ניתן לשמור את הבחירות של {count} חברים.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "סיסמה אחת שביקשתם לשכוח אינה בקובץ, ולכן השרת הזה לא מסתיר אותה. שנו את הסיסמה הזאת.",
+    two: "שתי סיסמאות שביקשתם לשכוח אינן בקובץ, ולכן השרת הזה לא מסתיר אותן. שנו את הסיסמאות האלה.",
+    other: "{count} סיסמאות שביקשתם לשכוח אינן בקובץ, ולכן השרת הזה לא מסתיר אותן. שנו את הסיסמאות האלה.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot לא מצליח לקרוא סיסמה שביקשתם לשכוח, ולכן לא יכול להשאיר אותה מחוץ לקובץ. הפעילו מחדש את OpenBot ונסו שוב.",
+  "error.import.transferLearnedLater":
+    "מה שנלמד עדיין לא הושלם. OpenBot יוסיף את השאר בעצמו, לכן אל תייבאו את הקובץ שוב.",
   "error.import.transferSharedSkillExists": "מיומנות משותפת בשם הזה ועם קבצים אחרים כבר קיימת בשרת הזה.",
   "error.import.transferServerPreferencesSkipped": {
     one: "העדפת שרת אחת בקובץ אינה תקפה כאן, ולכן היא לא מיובאת.",

@@ -465,6 +465,9 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "إحدى الإجابات لا تطابق سؤالًا نشطًا.",
   "error.backend.uiBlockAnswerInvalid": "هذه الإجابة لا تناسب كتلة الوكيل.",
   "error.backend.uiBlockActionNotAllowed": "يمكن لمالك الخادم أو المسؤول فقط اختيار هذا الإجراء.",
+  "error.backend.dailyLifeNotAlone":
+    "يمكن لأشخاص آخرين قراءة هذه الدردشة الآن. اسأل الوكيل مرة أخرى في دردشة لا يقرؤها غيرك.",
+  "error.backend.permissionNotYours": "يمكن فقط للشخص الذي وافق على هذا الإجراء الرد هنا.",
   "error.backend.approvalInactive": "هذه الموافقة لم تعد نشطة.",
   "error.backend.approvalOwnerOnly": "يمكن لمالك الخادم فقط الموافقة على هذا الإجراء.",
   "error.backend.feedbackNeedsPhone":

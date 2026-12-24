@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Pilih direktori situs statis",
   "dialog.chooseAgentFolder": "Pilih folder untuk {agent}",
   "dialog.chooseChannelFolder": "Pilih folder untuk {channel}",
+  "dialog.chooseComputerFolder": "Pilih folder yang boleh digunakan agen di komputer ini",
   "dialog.chooseAgentExclusion": "Pilih folder yang tidak boleh diubah {agent}",
   "dialog.chooseSkill": "Pilih folder keahlian atau ZIP",
   "dialog.filter.skillPackages": "Paket keahlian",

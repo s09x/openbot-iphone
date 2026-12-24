@@ -175,6 +175,7 @@ import {
   TEAM_ZIP_ATTACHMENTS_CAPABILITY,
 } from "@openbot/contracts/team-protocol/current";
 import { CUSTOM_WIDGETS_CAPABILITY, CUSTOM_WIDGETS_ROUTES } from "@openbot/contracts/team-protocol/custom-widgets-v1";
+import { DAILY_LIFE_CAPABILITY } from "@openbot/contracts/team-protocol/daily-life-v1";
 import {
   DASHBOARD_CAPABILITY,
   DASHBOARD_REFRESH_CAPABILITY,
@@ -215,6 +216,7 @@ import {
   INSTANCE_TRANSFER_CAPABILITY,
   INSTANCE_TRANSFER_REMOTE_BYTES,
 } from "@openbot/contracts/team-protocol/instance-transfer-v1";
+import { LEARNED_RECORDS_CAPABILITY } from "@openbot/contracts/team-protocol/learned-records-v1";
 import {
   LIBRARY_FOLDERS_CAPABILITY,
   LIBRARY_FOLDERS_ROUTES,
@@ -328,12 +330,22 @@ import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@openbot/contracts/team
 import type { MobileTextKey } from "@openbot/i18n/mobile";
 import { sourceText } from "@openbot/i18n/source";
 import { readHostAnalytics } from "@openbot/team-client";
+import { dailyLifeCalls } from "@openbot/team-client/daily-life-requests";
 import {
   requestAssistance,
   requestFollowUpServer,
   requestFollowUpStatus,
   requestFollowUps,
 } from "@openbot/team-client/follow-ups";
+import {
+  correctLearnedRecord,
+  forgetLearnedRecord,
+  type LearnedRecordsRequest,
+  readLearnedRecord,
+  readLearnedRecords,
+  setLearnedRecordQuiet,
+  setLearnedRecordState,
+} from "@openbot/team-client/learned-record-requests";
 import { readPlanLimits } from "@openbot/team-client/plan-limits";
 import {
   MOBILE_ATTACHMENT_BYTES,
@@ -632,6 +644,12 @@ type HostRequestActions = Pick<
   | "loadArchivedAgentMemories"
   | "archiveAgentMemory"
   | "restoreAgentMemory"
+  | "loadLearnedRecords"
+  | "loadLearnedRecord"
+  | "correctLearnedRecord"
+  | "setLearnedRecordState"
+  | "setLearnedRecordQuiet"
+  | "forgetLearnedRecord"
   | "loadAgentMemorySelection"
   | "setAgentMemoryInclusion"
   | "loadAgentRoutines"
@@ -660,6 +678,7 @@ type HostRequestActions = Pick<
   | "followUpStatus"
   | "proactiveAssistance"
   | "followUps"
+  | "dailyLife"
   | "loadArchivedRoutineTask"
   | "loadAttentionQueue"
   | "loadAgentTaskConversation"
@@ -1014,6 +1033,7 @@ export function createHostRequestChecks(capabilities: ServerCapabilities): HostR
     canUseDashboard: (serverId) => has(serverId, DASHBOARD_CAPABILITY),
     canRefreshDashboardCard: (serverId) => has(serverId, DASHBOARD_REFRESH_CAPABILITY),
     canUseCustomWidgets: (serverId) => has(serverId, CUSTOM_WIDGETS_CAPABILITY),
+    canUseDailyLife: (serverId) => has(serverId, DAILY_LIFE_CAPABILITY),
     canLoadRoutineCalendar: (serverId) =>
       has(serverId, ROUTINE_CALENDAR_PAGES_CAPABILITY) || has(serverId, ROUTINE_CALENDAR_CAPABILITY),
     canUseEmail: (serverId) => has(serverId, EMAIL_CAPABILITY),
@@ -1310,8 +1330,28 @@ export function createHostRequestActions({
     );
     return memoryRequest(serverId);
   }
+  function learnedRequest(serverId: string): LearnedRecordsRequest<TeamRequestError> {
+    return (path, decode, body) => memoryRequest(serverId)("POST", path, decode, body);
+  }
+  async function changeLearnedRecord(
+    serverId: string,
+    agentId: string,
+    change: (request: LearnedRecordsRequest<TeamRequestError>) => Effect.Effect<void, TeamRequestError>,
+  ): Promise<void> {
+    try {
+      await runTeamRequest(change(learnedRequest(serverId)));
+    } finally {
+      refreshAgentMemories(serverId, agentId);
+    }
+  }
   function refreshAgentMemories(serverId: string, agentId: string) {
-    for (const part of ["memories", "archived-memories", "memory-selection"] as const)
+    for (const part of [
+      "memories",
+      "archived-memories",
+      "memory-selection",
+      "learned-records",
+      "learned-record",
+    ] as const)
       void queryClient.invalidateQueries({ queryKey: queryKeys.agentRecord(queryScope, serverId, agentId, part) });
   }
   const checks = createHostRequestChecks(capabilities);
@@ -1883,6 +1923,19 @@ export function createHostRequestActions({
         refreshAgentMemories(serverId, input.agentId);
       }
     },
+    loadLearnedRecords: async (agentId, serverId) =>
+      has(serverId, LEARNED_RECORDS_CAPABILITY)
+        ? runTeamRequest(readLearnedRecords(learnedRequest(serverId), agentId))
+        : null,
+    loadLearnedRecord: (input, serverId) => runTeamRequest(readLearnedRecord(learnedRequest(serverId), input)),
+    correctLearnedRecord: (input, serverId) =>
+      changeLearnedRecord(serverId, input.agentId, (ask) => correctLearnedRecord(ask, input)),
+    setLearnedRecordState: (input, serverId) =>
+      changeLearnedRecord(serverId, input.agentId, (ask) => setLearnedRecordState(ask, input)),
+    setLearnedRecordQuiet: (input, serverId) =>
+      changeLearnedRecord(serverId, input.agentId, (ask) => setLearnedRecordQuiet(ask, input)),
+    forgetLearnedRecord: (input, serverId) =>
+      changeLearnedRecord(serverId, input.agentId, (ask) => forgetLearnedRecord(ask, input)),
     restoreAgentMemory: async (input, serverId) => {
       try {
         await runTeamRequest(restoreAgentMemory(memoryArchiveRequest(serverId), input));
@@ -1985,6 +2038,10 @@ export function createHostRequestActions({
       requestFollowUpServer(capabilityApi(serverId, FOLLOW_UPS_CAPABILITY, "error.agent.followUpsRead"), change),
     proactiveAssistance: (serverId, change) =>
       requestAssistance(capabilityApi(serverId, ASSISTANCE_CAPABILITY, "error.agent.followUpsRead"), change),
+    dailyLife: async (serverId, run) => {
+      requireCapability(capabilities, serverId, DAILY_LIFE_CAPABILITY, "mobile.dailyLife.unsupported");
+      return runTeamRequest(run(dailyLifeCalls(learnedRequest(serverId))));
+    },
     followUps: (serverId, change) =>
       requestFollowUps(capabilityApi(serverId, FOLLOW_UPS_CAPABILITY, "error.agent.followUpsRead"), change),
     loadArchivedRoutineTask: async (agentId, target, serverId) => {

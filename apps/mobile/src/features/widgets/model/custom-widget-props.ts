@@ -1,8 +1,9 @@
 import type { CustomWidget } from "@openbot/contracts/custom-widgets";
+import { mobileChatUrl } from "@openbot/contracts/mobile-app-links";
 import type { MobileText } from "@/shared/lib/text";
 import type { CustomWidgetDesignProps } from "./custom-widget-design";
 import { type CustomWidgetView, customWidgetView } from "./custom-widget-view";
-import { widgetChatUrl, widgetCustomWidgetsUrl, widgetHomeUrl, widgetRefreshUrl } from "./widget-links";
+import { widgetCustomWidgetsUrl, widgetHomeUrl, widgetRefreshUrl } from "./widget-links";
 
 type CustomWidgetStatus = "ready" | "locked" | "signedOut";
 
@@ -87,7 +88,7 @@ function card(
     at,
     created: Date.parse(widget.createdAt),
     updated: input.text.t("mobile.widget.updated", { time: time(at, input.text, input.now) }),
-    url: widgetChatUrl(server.serverId, widget.agentId, widget.threadId),
+    url: mobileChatUrl(server.serverId, widget.agentId, widget.threadId),
     refreshUrl: widget.refresh ? widgetRefreshUrl(server.serverId, widget.id) : "",
     design: widget.body.layout === "design" && input.design ? input.design(server.serverId, widget, chosen) : null,
   };

@@ -460,6 +460,9 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "תשובה להנחיה אינה תואמת לשאלה פעילה.",
   "error.backend.uiBlockAnswerInvalid": "התשובה הזו אינה מתאימה לבלוק של הסוכן.",
   "error.backend.uiBlockActionNotAllowed": "רק בעל השרת או מנהל יכולים לבחור בפעולה הזו.",
+  "error.backend.dailyLifeNotAlone":
+    "אנשים אחרים יכולים לקרוא עכשיו את הצ'אט הזה. יש לבקש שוב מהסוכן בצ'אט שרק לך יש אפשרות לקרוא.",
+  "error.backend.permissionNotYours": "רק מי שאישר את הפעולה הזו יכול לענות כאן.",
   "error.backend.approvalInactive": "האישור הזה אינו פעיל עוד.",
   "error.backend.approvalOwnerOnly": "רק בעל השרת יכול לאשר את הפעולה הזו.",
   "error.backend.feedbackNeedsPhone":

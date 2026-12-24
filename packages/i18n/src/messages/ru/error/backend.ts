@@ -499,6 +499,9 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Ответ на запрос не соответствует активному вопросу.",
   "error.backend.uiBlockAnswerInvalid": "Этот ответ не подходит для блока агента.",
   "error.backend.uiBlockActionNotAllowed": "Выбрать это действие может только владелец или администратор сервера.",
+  "error.backend.dailyLifeNotAlone":
+    "Теперь этот чат могут читать другие люди. Попросите агента ещё раз в чате, который можете читать только вы.",
+  "error.backend.permissionNotYours": "Ответить здесь может только тот, кто одобрил это действие.",
   "error.backend.approvalInactive": "Это разрешение больше не активно.",
   "error.backend.feedbackNeedsPhone":
     "Этот отчёт может отправить только приложение OpenBot на телефоне: оно добавляет версию и журнал поддержки телефона. Откройте этот чат на телефоне. Если вы видите это сообщение там, обновите приложение на телефоне.",

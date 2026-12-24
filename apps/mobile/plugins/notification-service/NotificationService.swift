@@ -116,8 +116,7 @@ enum AgentSender {
 
   private static func picture(serverId: String, agentId: String) -> INImage? {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
-      let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group),
+      let container = AppGroup.container,
       let data = try? Data(contentsOf: container.appendingPathComponent(directoryFile)),
       let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       json["version"] as? Int == 1,
@@ -264,11 +263,7 @@ struct NotificationKeys {
   let failure: UnopenedReason?
 
   static func appGroupFile(_ name: String) -> URL? {
-    guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
-      let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
-    else { return nil }
-    return container.appendingPathComponent(name)
+    AppGroup.container?.appendingPathComponent(name)
   }
 
   static func load() -> NotificationKeys {

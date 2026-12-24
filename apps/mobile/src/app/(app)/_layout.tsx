@@ -22,6 +22,7 @@ import {
   requestComposerFocus,
   requestComposerText,
 } from "@/features/chat/model/composer-requests";
+import { DailyLifeSync } from "@/features/daily-life/daily-life-sync";
 import { setLiveActivityNavigator } from "@/features/live-activity/model/live-activity-link";
 import { HomeOnboardingProvider, useHomeOnboarding } from "@/features/onboarding/context/home-onboarding-context";
 import type { NotificationTarget, WorkflowTarget } from "@/features/push-notifications/push-notifications-native.types";
@@ -401,6 +402,32 @@ function AuthenticatedStack() {
     [targetSources, openFromOutside, showChat, showThread, showsChat, closeDrawer],
   );
   useEffect(() => setLiveActivityNavigator(openTarget), [openTarget]);
+  const onScreen = useCallback(
+    (target: NotificationTarget) => {
+      const current = shown.current;
+      if (!current || !showsAgent(target.agentId, target.serverId)) return false;
+      return current.taskId === (knownSideThread(target, targetSources)?.taskId ?? null);
+    },
+    [targetSources, showsAgent],
+  );
+  const openWorkflow = useCallback(
+    ({ serverId, workflowId }: WorkflowTarget) =>
+      whenUnlocked(() => {
+        closeDrawer();
+        if (router.canDismiss()) router.dismissAll();
+        router.push({ pathname: "/server-workflows/workflow", params: { serverId, workflowId } });
+      }),
+    [closeDrawer],
+  );
+  const openFollowUps = useCallback(
+    (serverId: string) =>
+      whenUnlocked(() => {
+        closeDrawer();
+        if (router.canDismiss()) router.dismissAll();
+        router.push({ pathname: "/settings/proactivity", params: { serverId } });
+      }),
+    [closeDrawer],
+  );
   const openWidgetTarget = useCallback(
     (target: WidgetTarget) => {
       if (target.type === "routines") {
@@ -409,6 +436,14 @@ function AuthenticatedStack() {
       }
       if (target.type === "shortcutSettings") {
         openShortcutTarget({ screen: "settings" });
+        return;
+      }
+      if (target.type === "workflow") {
+        openWorkflow(target);
+        return;
+      }
+      if (target.type === "followUps") {
+        openFollowUps(target.serverId);
         return;
       }
       if (target.type === "customWidgets" || target.type === "refreshWidget") {
@@ -440,35 +475,9 @@ function AuthenticatedStack() {
       }
       openFromOutside(agentId, serverId);
     },
-    [closeDrawer, openFromOutside, openQuickAction, openShortcutTarget, openTarget],
+    [closeDrawer, openFollowUps, openFromOutside, openQuickAction, openShortcutTarget, openTarget, openWorkflow],
   );
   useEffect(() => setWidgetNavigator(openWidgetTarget), [openWidgetTarget]);
-  const onScreen = useCallback(
-    (target: NotificationTarget) => {
-      const current = shown.current;
-      if (!current || !showsAgent(target.agentId, target.serverId)) return false;
-      return current.taskId === (knownSideThread(target, targetSources)?.taskId ?? null);
-    },
-    [targetSources, showsAgent],
-  );
-  const openWorkflow = useCallback(
-    ({ serverId, workflowId }: WorkflowTarget) =>
-      whenUnlocked(() => {
-        closeDrawer();
-        if (router.canDismiss()) router.dismissAll();
-        router.push({ pathname: "/server-workflows/workflow", params: { serverId, workflowId } });
-      }),
-    [closeDrawer],
-  );
-  const openFollowUps = useCallback(
-    (serverId: string) =>
-      whenUnlocked(() => {
-        closeDrawer();
-        if (router.canDismiss()) router.dismissAll();
-        router.push({ pathname: "/settings/proactivity", params: { serverId } });
-      }),
-    [closeDrawer],
-  );
   useNotificationTaps(openTarget, onScreen, openWorkflow, openFollowUps);
 
   return (
@@ -666,6 +675,7 @@ export default function AuthenticatedLayout() {
   return (
     <MobileWorkspaceProvider key={workspaceKey}>
       <FollowUpSync />
+      <DailyLifeSync />
       <HomeOnboardingProvider>
         <OutboxProvider>
           {isAndroid ? <AssistantPanelHost /> : null}

@@ -505,6 +505,9 @@ export const messages = defineMessages("error.backend", {
   "error.backend.promptAnswerMismatch": "A prompt answer does not match an active question.",
   "error.backend.uiBlockAnswerInvalid": "This answer does not fit the agent's block.",
   "error.backend.uiBlockActionNotAllowed": "Only the server owner or an admin can choose this action.",
+  "error.backend.dailyLifeNotAlone":
+    "Other people can read this chat now. Ask the agent again in a chat that only you can read.",
+  "error.backend.permissionNotYours": "Only the person who approved this action can answer here.",
   "error.backend.approvalInactive": "This approval is no longer active.",
   "error.backend.approvalOwnerOnly": "Only the server owner can approve this action.",
   "error.backend.feedbackNeedsPhone":

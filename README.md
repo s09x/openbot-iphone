@@ -11,7 +11,8 @@ packages that it needs. Server, desktop app and website are not part of it.
 | `scripts` | steps that the app build calls |
 
 Builds are published under [Releases](https://github.com/s09x/openbot-iphone/releases) without a signature. To install one, sign it with your own
-certificate.
+certificate. A tag `v…` starts the build, which puts `OpenBot.ipa` into the release of that tag. What such a build contains is in
+[the README of the app](apps/mobile/README.md).
 
 ## Check
 

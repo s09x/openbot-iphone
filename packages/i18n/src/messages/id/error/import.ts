@@ -90,6 +90,14 @@ export const messages = {
   "error.import.transferSharedSkillsSkipped": "Keahlian bersama gagal dibaca sehingga tidak disertakan dalam file.",
   "error.import.transferSharedSkillsNotAdded": "Gagal menambahkan keahlian bersama dalam file ke server ini.",
   "error.import.transferMemberPreferencesSkipped": { other: "Gagal menyimpan pilihan {count} anggota." },
+  "error.import.transferForgottenPasswords": {
+    other:
+      "{count} kata sandi yang dilupakan tidak ada dalam file, jadi server ini tidak menyembunyikannya. Ganti kata sandi tersebut.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot tidak dapat membaca kata sandi yang dilupakan, jadi tidak dapat mengeluarkannya dari file. Mulai ulang OpenBot dan coba lagi.",
+  "error.import.transferLearnedLater":
+    "Hal yang dipelajari belum lengkap. OpenBot menambahkan sisanya sendiri, jadi jangan impor file ini lagi.",
   "error.import.transferSharedSkillExists":
     "Server ini sudah memiliki keahlian bersama dengan nama yang sama tetapi file berbeda.",
   "error.import.transferServerPreferencesSkipped": {

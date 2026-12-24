@@ -434,6 +434,8 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "提示的回答與目前有效的問題不匹配。",
   "error.backend.uiBlockAnswerInvalid": "該回答不適用於助手的這個區塊。",
   "error.backend.uiBlockActionNotAllowed": "只有伺服器所有者或管理員可以選擇此操作。",
+  "error.backend.dailyLifeNotAlone": "現在其他人可以閱讀此聊天。請在只有你能閱讀的聊天中再次向助手提出請求。",
+  "error.backend.permissionNotYours": "只有批准此操作的人才能在此回答。",
   "error.backend.approvalInactive": "該批准已不再有效。",
   "error.backend.approvalOwnerOnly": "只有伺服器所有者可以批准此操作。",
   "error.backend.feedbackNeedsPhone":

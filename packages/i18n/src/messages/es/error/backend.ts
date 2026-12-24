@@ -509,6 +509,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "Solo se puede orientar con mensajes en cola.",
   "error.backend.promptInactive": "Esta pregunta ya no está activa.",
   "error.backend.promptAnswerMismatch": "Una respuesta no coincide con ninguna pregunta activa.",
+  "error.backend.dailyLifeNotAlone":
+    "Ahora otras personas pueden leer este chat. Vuelve a preguntar al agente en un chat que solo tú puedas leer.",
+  "error.backend.permissionNotYours": "Solo puede responder aquí la persona que aprobó esta acción.",
   "error.backend.approvalInactive": "Esta aprobación ya no está activa.",
   "error.backend.feedbackNeedsPhone":
     "Solo la app de OpenBot del teléfono puede enviar este informe, porque añade la versión y el registro de soporte del teléfono. Abre este chat en el teléfono. Si ves este mensaje allí, actualiza la app del teléfono.",

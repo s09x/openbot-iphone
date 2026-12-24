@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "静的サイトのフォルダーを選択",
   "dialog.chooseAgentFolder": "{agent} のフォルダーを選択",
   "dialog.chooseChannelFolder": "{channel} のフォルダーを選択",
+  "dialog.chooseComputerFolder": "このコンピューターでエージェントに使わせるフォルダーを選択",
   "dialog.chooseAgentExclusion": "{agent} に変更させないフォルダを選択",
   "dialog.chooseSkill": "スキルのフォルダーまたは ZIP を選択",
   "dialog.filter.skillPackages": "スキルパッケージ",

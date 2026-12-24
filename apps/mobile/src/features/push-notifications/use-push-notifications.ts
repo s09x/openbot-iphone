@@ -28,6 +28,7 @@ import {
 } from "@/features/settings/model/push-notifications";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
 import type { MobileServer } from "@/features/workspace/model/workspace-types";
+import { ownBuild } from "@/shared/lib/own-build";
 import { isAndroid } from "@/shared/lib/platform";
 import { usePushEnvironment } from "@/shared/lib/push-environment";
 import { currentLocale, useText } from "@/shared/lib/text";
@@ -153,7 +154,7 @@ export function usePushNotifications({
   useEffect(() => {
     const push = native;
     if (preference.ready && !preference.enabled) logPush("info", "off in the app settings");
-    if (!push || !enabled || !foreground) return;
+    if (ownBuild || !push || !enabled || !foreground) return;
     let current = true;
     let again: ReturnType<typeof setTimeout> | null = null;
     const readToken = async () => {
@@ -181,10 +182,10 @@ export function usePushNotifications({
     };
   }, [enabled, foreground, preference.ready, preference.enabled]);
 
-  useEffect(() => native?.onDeviceToken(setToken), []);
+  useEffect(() => (ownBuild ? undefined : native?.onDeviceToken(setToken)), []);
 
   useEffect(() => {
-    if (!native || !secret || !serversReady) return;
+    if (ownBuild || !native || !secret || !serversReady) return;
     try {
       native.writeKeys(
         servers.map(({ id, name }) => {

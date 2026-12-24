@@ -1,6 +1,7 @@
 import ActivityKit
 import AVFAudio
 import Foundation
+internal import OpenBotAppGroup
 import UIKit
 import os
 
@@ -24,10 +25,7 @@ enum ShortcutVoiceActivity {
   private static let launchTime: TimeInterval = 25
 
   private static var widgetsFolder: URL? {
-    guard let group = Bundle.main.object(forInfoDictionaryKey: "ExpoWidgetsAppGroupIdentifier") as? String,
-      let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
-    else { return nil }
-    return container.appendingPathComponent("ExpoWidgets", isDirectory: true)
+    AppGroup.container?.appendingPathComponent("ExpoWidgets", isDirectory: true)
   }
 
   private struct SavedAvatar {

@@ -1,20 +1,28 @@
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { Directory, File, Paths } from "expo-file-system";
+import { type NativeModule, requireOptionalNativeModule } from "expo";
+import { Directory, File } from "expo-file-system";
 
-const APP_GROUP = "group.run.openbot.mobile";
+declare class AppGroupModule extends NativeModule {
+  readonly container: string | null;
+  readonly reachesExtensions: boolean;
+  readonly signatureExpires: number | null;
+}
+
+const native = requireOptionalNativeModule<AppGroupModule>("OpenBotAppGroup");
+const container = native?.container ?? null;
+
+export const reachesExtensions = native?.reachesExtensions ?? false;
+export const signatureExpires = native?.signatureExpires ?? null;
 
 export function appGroupFile(name: string): File | null {
-  const container = Paths.appleSharedContainers[APP_GROUP];
   return container ? new File(container, name) : null;
 }
 
 export function appGroupDirectory(name: string): Directory | null {
-  const container = Paths.appleSharedContainers[APP_GROUP];
   return container ? new Directory(container, name) : null;
 }
 
-export function lockAppGroupFile(name: string): boolean {
-  const file = appGroupFile(name);
+export function lockSharedFile(file: File | null): boolean {
   if (!file?.exists) return false;
   const value = JSON.parse(file.textSync());
   if (!isDynamicRecord(value) || value.locked === true) return false;

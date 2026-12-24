@@ -78,6 +78,13 @@ export const messages = {
     one: "无法保存 {count} 位成员的选择。",
     other: "无法保存 {count} 位成员的选择。",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "文件中没有 {count} 个已要求忘记的密码，因此该服务器不会隐藏它。请更改此密码。",
+    other: "文件中没有 {count} 个已要求忘记的密码，因此该服务器不会隐藏它们。请更改这些密码。",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot 无法读取一个已要求忘记的密码，因此无法将其排除在文件之外。请重启 OpenBot 后重试。",
+  "error.import.transferLearnedLater": "学到的内容尚未完整。OpenBot 会自行补上其余部分，因此请勿再次导入该文件。",
   "error.import.transferSharedSkillExists": "该服务器上已有同名但文件不同的共享技能。",
   "error.import.transferServerPreferencesSkipped": {
     one: "文件中有 {count} 项服务器偏好在此处无效，因此不会导入。",

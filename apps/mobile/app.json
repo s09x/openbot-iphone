@@ -19,13 +19,19 @@
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
-        "UIBackgroundModes": ["fetch", "audio"],
-        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
-        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
+        "UIBackgroundModes": ["fetch", "audio", "location", "processing"],
+        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh", "run.openbot.mobile.daily-life"],
+        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent. With Health switched on in Daily life, it also sends the values of the types that you choose to your server.",
+        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it.",
+        "NSCalendarsFullAccessUsageDescription": "Allow OpenBot to send your calendars to your server and to change entries, for the agents that you give access.",
+        "NSRemindersFullAccessUsageDescription": "Allow OpenBot to send your reminders to your server and to change them, for the agents that you give access.",
+        "NSContactsUsageDescription": "Allow OpenBot to send your contacts to your server, for the agents that you give access.",
+        "NSAlarmKitUsageDescription": "Allow OpenBot to set alarms that ring also in silent mode, when an agent that you give access sets one."
       },
       "entitlements": {
-        "com.apple.developer.healthkit": true
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.background-delivery": true,
+        "com.apple.developer.usernotifications.time-sensitive": true
       },
       "icon": "./assets/icons/app-icon.icon"
     },
@@ -132,11 +138,11 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
-          "locationAlwaysAndWhenInUsePermission": false,
+          "locationWhenInUsePermission": "Allow OpenBot to send your location to an agent when you tap Share once, or to your server when you switch on Location in Daily life.",
+          "locationAlwaysAndWhenInUsePermission": "Allow OpenBot to send your location to your server all day, also while the phone is locked, for the agents that you give access.",
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
-          "motionUsagePermission": false,
+          "motionUsagePermission": "Allow OpenBot to send to your server whether you walk, drive or rest, for the agents that you give access.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
@@ -397,6 +403,7 @@
         }
       ],
       "./plugins/with-shortcuts",
+      "./plugins/with-daily-life",
       "./plugins/with-watch-targets",
       "./plugins/with-car-play",
       "./plugins/with-xcode-warning-fixes"

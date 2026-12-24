@@ -1,3 +1,4 @@
+import type { DailyEventRoutine } from "@openbot/contracts/daily-life";
 import type { RoutineSchedule } from "@openbot/contracts/ipc";
 import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
 import {
@@ -12,11 +13,14 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useCSSVariable } from "uniwind";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
+import { changeEventRoutine } from "@/features/daily-life/model/save-event-routine";
+import { useDailyLifeState } from "@/features/daily-life/model/use-daily-life";
+import { eventRoutineSummary } from "@/features/daily-life/model/use-event-routines";
 import { SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { type MobileAgent, useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";
 import { haptics } from "@/shared/lib/haptics";
 import { type MobileText, useText } from "@/shared/lib/text";
-import { AlarmClock, CircleCheck, Webhook } from "@/shared/ui/icons";
+import { AlarmClock, CircleCheck, type OpenBotIcon, Webhook, Zap } from "@/shared/ui/icons";
 import { isWebhookRoutine, type RoutineRecord, saveRoutineActive } from "./agent-record-editor";
 import { RoutineActiveSwitch } from "./routine-active-switch";
 import { routineEndText, routineEndTimePassed } from "./routine-end-time";
@@ -26,22 +30,26 @@ import { TRIGGER_TEXT } from "./routine-trigger-picker";
 export function AgentRoutines({
   agent,
   routines,
+  eventRoutines,
   queryKey,
 }: {
   agent: MobileAgent;
   routines: RoutineRecord[];
+  eventRoutines: DailyEventRoutine[];
   queryKey: QueryKey;
 }) {
-  const { t, errorMessage } = useText();
+  const text = useText();
+  const { t, errorMessage } = text;
+  const places = useDailyLifeState(agent.serverId, eventRoutines.length > 0).state?.places ?? [];
   const workspace = useMobileWorkspaceActions();
   const queryClient = useQueryClient();
   const [pending, setPending] = useState<ReadonlyMap<string, boolean>>(new Map());
 
-  function setActive(routine: RoutineRecord, active: boolean) {
-    if (pending.has(routine.id)) return;
+  function setActive({ id }: { id: string }, active: boolean, save: () => Promise<unknown>) {
+    if (pending.has(id)) return;
     void haptics.selection();
-    setPending((current) => new Map(current).set(routine.id, active));
-    saveRoutineActive(workspace, { kind: "agent", id: agent.id }, agent.serverId, routine, active)
+    setPending((current) => new Map(current).set(id, active));
+    save()
       .then(() => {
         void haptics.notification("success");
         return queryClient.invalidateQueries({ queryKey });
@@ -57,31 +65,49 @@ export function AgentRoutines({
       .finally(() =>
         setPending((current) => {
           const next = new Map(current);
-          next.delete(routine.id);
+          next.delete(id);
           return next;
         }),
       );
   }
 
+  const cardOf = (routine: { id: string; active: boolean }, save: (active: boolean) => Promise<unknown>) => ({
+    active: pending.get(routine.id) ?? routine.active,
+    busy: pending.has(routine.id),
+    onActiveChange: (active: boolean) => setActive(routine, active, () => save(active)),
+    onPress: () =>
+      router.push({
+        pathname: "/agent-info/[agentId]/routine",
+        params: { agentId: agent.id, serverId: agent.serverId, recordId: routine.id },
+      }),
+  });
+
   return (
     <>
       {routines.map((routine) => (
-        <RoutineCard
+        <RoutineRecordCard
           key={routine.id}
           routine={routine}
-          active={pending.get(routine.id) ?? routine.active}
-          busy={pending.has(routine.id)}
-          onActiveChange={(active) => setActive(routine, active)}
-          onPress={() =>
-            router.push({
-              pathname: "/agent-info/[agentId]/routine",
-              params: { agentId: agent.id, serverId: agent.serverId, recordId: routine.id },
-            })
-          }
+          {...cardOf(routine, (active) =>
+            saveRoutineActive(workspace, { kind: "agent", id: agent.id }, agent.serverId, routine, active),
+          )}
+        />
+      ))}
+      {eventRoutines.map((routine) => (
+        <RoutineCard
+          key={routine.id}
+          name={routine.name}
+          summary={eventRoutineSummary(
+            routine,
+            (placeId) => places.find(({ id }) => id === placeId)?.name ?? null,
+            text,
+          )}
+          icon={Zap}
+          {...cardOf(routine, (active) => changeEventRoutine(workspace, agent, routine, { active }))}
         />
       ))}
       <SettingsSection>
-        {!routines.length ? (
+        {!routines.length && !eventRoutines.length ? (
           <SettingsRow>
             <Typography.Paragraph className="text-grouped-secondary">
               {t("mobile.agent.info.noRoutines")}
@@ -103,33 +129,58 @@ export function AgentRoutines({
   );
 }
 
-function RoutineCard({
+function RoutineRecordCard({
   routine,
-  active,
-  busy,
-  onActiveChange,
-  onPress,
-}: {
-  routine: RoutineRecord;
-  active: boolean;
-  busy: boolean;
-  onActiveChange: (active: boolean) => void;
-  onPress: () => void;
-}) {
+  ...card
+}: Pick<RoutineCardProps, "active" | "busy" | "onActiveChange" | "onPress"> & { routine: RoutineRecord }) {
   const text = useText();
-  const [success, muted] = useCSSVariable(["--openbot-success-text", "--openbot-text-grouped-secondary"]);
   const completed = routineCompleted(routine);
   const endPassed = routineEndTimePassed(routine);
-  const Icon = completed ? CircleCheck : isWebhookRoutine(routine) ? Webhook : AlarmClock;
   const summary = [routineSummary(routine, completed, text), routineEndText(routine, text)]
     .filter((part) => part !== null)
     .join(" · ");
+  return (
+    <RoutineCard
+      {...card}
+      name={routine.name}
+      summary={summary}
+      icon={completed ? CircleCheck : isWebhookRoutine(routine) ? Webhook : AlarmClock}
+      hint={endPassed ? text.t("mobile.agent.record.endTime.resumeHint") : undefined}
+      locked={completed || endPassed}
+    />
+  );
+}
+
+interface RoutineCardProps {
+  name: string;
+  summary: string;
+  icon: OpenBotIcon;
+  hint?: string;
+  active: boolean;
+  busy: boolean;
+  locked?: boolean;
+  onActiveChange: (active: boolean) => void;
+  onPress: () => void;
+}
+
+function RoutineCard({
+  name,
+  summary,
+  icon: Icon,
+  hint,
+  active,
+  busy,
+  locked = false,
+  onActiveChange,
+  onPress,
+}: RoutineCardProps) {
+  const [success, muted] = useCSSVariable(["--openbot-success-text", "--openbot-text-grouped-secondary"]);
   return (
     <SettingsSection>
       <View className="flex-row items-center gap-3 pr-4">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${routine.name}, ${summary}`}
+          accessibilityLabel={`${name}, ${summary}`}
           className="min-h-12 min-w-0 flex-1 flex-row items-center gap-3 py-3 pl-4"
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
           onPress={() => {
@@ -139,23 +190,18 @@ function RoutineCard({
         >
           <Icon size={20} color={String(active ? success : muted)} />
           <View className="min-w-0 flex-1 gap-1">
-            <Typography.Paragraph numberOfLines={1}>{routine.name}</Typography.Paragraph>
+            <Typography.Paragraph numberOfLines={1}>{name}</Typography.Paragraph>
             <Typography.Paragraph type="body-xs" numberOfLines={2} className="text-grouped-secondary">
               {summary}
             </Typography.Paragraph>
-            {endPassed ? (
+            {hint ? (
               <Typography.Paragraph type="body-xs" numberOfLines={2} className="text-grouped-secondary">
-                {text.t("mobile.agent.record.endTime.resumeHint")}
+                {hint}
               </Typography.Paragraph>
             ) : null}
           </View>
         </Pressable>
-        <RoutineActiveSwitch
-          label={routine.name}
-          value={active}
-          disabled={busy || completed || endPassed}
-          onValueChange={onActiveChange}
-        />
+        <RoutineActiveSwitch label={name} value={active} disabled={busy || locked} onValueChange={onActiveChange} />
       </View>
     </SettingsSection>
   );

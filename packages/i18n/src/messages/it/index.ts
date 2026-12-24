@@ -12,11 +12,13 @@ import { messages as channel } from "./channel";
 import { messages as chart } from "./chart";
 import { messages as chat } from "./chat";
 import { messages as composer } from "./composer";
+import { messages as computerReporter } from "./computerReporter";
 import { messages as computerUse } from "./computerUse";
 import { messages as connector } from "./connector";
 import { messages as conversation } from "./conversation";
 import { messages as crm } from "./crm";
 import { messages as customProvider } from "./customProvider";
+import { messages as dailyLife } from "./dailyLife";
 import { messages as dashboard } from "./dashboard";
 import { messages as dialog } from "./dialog";
 import { messages as email } from "./email";
@@ -105,12 +107,14 @@ export const it = {
   ...importAgent,
   ...files,
   ...island,
+  ...computerReporter,
   ...computerUse,
   ...connector,
   ...vault,
   ...uiBlock,
   ...sitePage,
   ...crm,
+  ...dailyLife,
   ...dashboard,
   ...email,
   ...wrapped,

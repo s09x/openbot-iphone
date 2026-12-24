@@ -510,6 +510,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "Solo i messaggi in coda possono essere indirizzati.",
   "error.backend.promptInactive": "Il prompt non è più attivo.",
   "error.backend.promptAnswerMismatch": "La risposta a un prompt non corrisponde a una domanda attiva.",
+  "error.backend.dailyLifeNotAlone":
+    "Ora altre persone possono leggere questa chat. Chiedi di nuovo all’agente in una chat che puoi leggere solo tu.",
+  "error.backend.permissionNotYours": "Può rispondere qui solo la persona che ha approvato questa azione.",
   "error.backend.approvalInactive": "L’approvazione non è più attiva.",
   "error.backend.feedbackNeedsPhone":
     "Solo l'app OpenBot del telefono può inviare questa segnalazione, perché aggiunge la versione e il log di assistenza del telefono. Apri questa chat sul telefono. Se vedi questo messaggio lì, aggiorna l'app del telefono.",

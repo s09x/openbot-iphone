@@ -81,6 +81,15 @@ export const messages = {
     one: "No se pudieron guardar las opciones de {count} miembro.",
     other: "No se pudieron guardar las opciones de {count} miembros.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "{count} contraseña olvidada no está en el archivo, así que este servidor no la oculta. Cambia esta contraseña.",
+    other:
+      "{count} contraseñas olvidadas no están en el archivo, así que este servidor no las oculta. Cambia estas contraseñas.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot no puede leer una contraseña olvidada, así que no puede dejarla fuera del archivo. Reinicia OpenBot e inténtalo de nuevo.",
+  "error.import.transferLearnedLater":
+    "Lo aprendido aún no está completo. OpenBot añade el resto por sí solo, así que no vuelvas a importar el archivo.",
   "error.import.transferSharedSkillExists":
     "Ya hay en este servidor una habilidad compartida con este nombre y otros archivos.",
   "error.import.transferServerPreferencesSkipped": {

@@ -9,6 +9,7 @@ import { messages as mobileBrowser } from "./mobile/browser";
 import { messages as mobileCar } from "./mobile/car";
 import { messages as mobileChannel } from "./mobile/channel";
 import { messages as mobileChat } from "./mobile/chat";
+import { messages as mobileDailyLife } from "./mobile/dailyLife";
 import { messages as mobileEmail } from "./mobile/email";
 import { messages as mobileEmailAccounts } from "./mobile/emailAccounts";
 import { messages as mobileEmailCompose } from "./mobile/emailCompose";
@@ -47,6 +48,7 @@ export const zhHantMobile = {
   ...mobileOnboarding,
   ...mobileWorkspace,
   ...mobileWorkflow,
+  ...mobileDailyLife,
   ...mobileEmail,
   ...mobileEmailCompose,
   ...mobileEmailAccounts,

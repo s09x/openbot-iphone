@@ -75,6 +75,7 @@ import type {
   ConversationFileSearchPage,
   ConversationSearchPage,
   ConversationSnapshot,
+  CorrectLearnedRecordInput,
   CreateRoutineInput,
   CreateWorkflowInput,
   DashboardAction,
@@ -120,6 +121,9 @@ import type {
   InstallSkillInput,
   InstanceTransferPreview,
   InstanceTransferSummary,
+  LearnedRecordDetails,
+  LearnedRecordEntry,
+  LearnedRecordTarget,
   LibraryFolderAction,
   LibraryFoldersSnapshot,
   MachineMetrics,
@@ -176,6 +180,8 @@ import type {
   SetAgentSessionSettingInput,
   SetBrowserProfileProxyInput,
   SetEnabledSkillInput,
+  SetLearnedRecordQuietInput,
+  SetLearnedRecordStateInput,
   SetMcpAccessInput,
   SetMessagePinnedInput,
   SetMessagingEnabledInput,
@@ -270,6 +276,7 @@ import type { CompactRoutineCalendar } from "@openbot/contracts/team-protocol/ro
 import type { RoutineCheckScriptEntry } from "@openbot/contracts/team-protocol/routine-check-scripts-v1";
 import type { RoutineEndTimeEntry } from "@openbot/contracts/team-protocol/routine-end-times-v1";
 import type { RemoteConnectionFailure, RemoteRecoveryStatus, RemoteTeamDirectoryClient } from "@openbot/team-client";
+import type { DailyLifeCalls } from "@openbot/team-client/daily-life-requests";
 import type { PlanLimits } from "@openbot/team-client/plan-limits";
 import type { RemoteDownloadWatch, RemoteFileUpload, RemoteLargeDownload } from "@openbot/team-client/remote-peer";
 import type {
@@ -278,6 +285,7 @@ import type {
   MessagingConnectorPage,
 } from "@openbot/team-client/team-admin-requests";
 import type { AgentExportParts, AgentThreadUnread, TransferFileParts } from "@openbot/team-client/team-api-requests";
+import type { Effect } from "effect";
 import type { NewAgentInput } from "@/features/agents/model/agent-initial-message";
 import type { MobileBrowserTab } from "@/features/browser/model/browser-tabs";
 import type { BrowserViewBridgeEvent, RemoteBrowserViewSession } from "@/features/browser/model/browser-view-bridge";
@@ -772,6 +780,12 @@ export interface MobileWorkspaceContextValue {
   loadArchivedAgentMemories: (agentId: string, serverId: string) => Promise<ArchivedAgentMemory[]>;
   archiveAgentMemory: (input: AgentMemoryArchiveInput, serverId: string) => Promise<void>;
   restoreAgentMemory: (input: AgentMemoryArchiveInput, serverId: string) => Promise<void>;
+  loadLearnedRecords: (agentId: string, serverId: string) => Promise<LearnedRecordEntry[] | null>;
+  loadLearnedRecord: (input: LearnedRecordTarget, serverId: string) => Promise<LearnedRecordDetails>;
+  correctLearnedRecord: (input: CorrectLearnedRecordInput, serverId: string) => Promise<void>;
+  setLearnedRecordState: (input: SetLearnedRecordStateInput, serverId: string) => Promise<void>;
+  setLearnedRecordQuiet: (input: SetLearnedRecordQuietInput, serverId: string) => Promise<void>;
+  forgetLearnedRecord: (input: LearnedRecordTarget, serverId: string) => Promise<void>;
   loadAgentRoutines: (agentId: string, serverId: string) => Promise<Routine[]>;
   loadOnceAgentRoutines: (agentId: string, serverId: string) => Promise<Routine[]>;
   loadRoutineCalendar: (
@@ -799,6 +813,7 @@ export interface MobileWorkspaceContextValue {
   canUseDashboard: (serverId: string) => boolean;
   canRefreshDashboardCard: (serverId: string) => boolean;
   canUseCustomWidgets: (serverId: string) => boolean;
+  canUseDailyLife: (serverId: string) => boolean;
   canLoadRoutineCalendar: (serverId: string) => boolean;
   canUseEmail: (serverId: string) => boolean;
   canSuggestEmailReplies: (serverId: string) => boolean;
@@ -978,6 +993,10 @@ export interface MobileWorkspaceContextValue {
   followUpServer: (serverId: string, change: FollowUpInclusion | null) => Promise<FollowUpServerStatus>;
   proactiveAssistance: (serverId: string, change?: AssistanceChange) => Promise<AssistanceSnapshot>;
   followUps: (serverId: string, change?: FollowUpChange) => Promise<FollowUpSnapshot>;
+  dailyLife: <T>(
+    serverId: string,
+    run: (calls: DailyLifeCalls<{ readonly cause: unknown }>) => Effect.Effect<T, { readonly cause: unknown }>,
+  ) => Promise<T>;
   loadArchivedRoutineTask: (
     agentId: string,
     target: { routineId: string } | { taskId: string },
@@ -1139,6 +1158,7 @@ export type MobileWorkspaceCapabilityCheck =
   | "canUseDashboard"
   | "canRefreshDashboardCard"
   | "canUseCustomWidgets"
+  | "canUseDailyLife"
   | "canLoadRoutineCalendar"
   | "canControlComputer"
   | "canSetAgentNotificationLevel"

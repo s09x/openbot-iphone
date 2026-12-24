@@ -28,6 +28,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: geheugen {percent} gebruikt",
   "notification.machineAlert.cpu": "{server}: CPU {percent} bezet",
   "notification.machineAlert.body": "Het alarmniveau van {level} is overschreden. Zie Serverinstellingen > Opslag.",
+  "notification.barkOutside": "OpenBot heeft een nieuw bericht.",
   "notification.test": "Meldingen werken.",
   "notification.welcome": "OpenBot laat je hier weten wanneer een agent je nodig heeft.",
   "notification.toast.region": "Meldingen",

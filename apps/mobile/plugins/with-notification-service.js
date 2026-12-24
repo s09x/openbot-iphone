@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { withDangerousMod, withEntitlementsPlist, withInfoPlist, withXcodeProject } = require("expo/config-plugins");
+const { copyAppGroup } = require("./app-group-source");
 
 // Adds the Notification Service Extension that opens a sealed OpenBot notification before iOS shows
 // it (`notification-service/NotificationService.swift`). It reads the keys that the app writes into
@@ -9,6 +10,7 @@ const { withDangerousMod, withEntitlementsPlist, withInfoPlist, withXcodeProject
 // Notifications entitlement and declares `INSendMessageIntent`.
 
 const SOURCE = "NotificationService.swift";
+const APP_GROUP = "NotificationAppGroup.swift";
 const SEND_MESSAGE_INTENT = "INSendMessageIntent";
 
 /**
@@ -16,7 +18,7 @@ const SEND_MESSAGE_INTENT = "INSendMessageIntent";
  */
 
 /** @param {NotificationServiceProps} props */
-function infoPlist({ targetName, groupIdentifier }) {
+function infoPlist({ targetName }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -53,8 +55,6 @@ function infoPlist({ targetName, groupIdentifier }) {
       </array>
     </dict>
   </dict>
-  <key>OpenBotAppGroup</key>
-  <string>${groupIdentifier}</string>
 </dict>
 </plist>
 `;
@@ -83,6 +83,7 @@ const withNotificationServiceFiles = (config, props) =>
       const directory = path.join(mod.modRequest.platformProjectRoot, props.targetName);
       fs.mkdirSync(directory, { recursive: true });
       fs.copyFileSync(path.join(__dirname, "notification-service", SOURCE), path.join(directory, SOURCE));
+      copyAppGroup(directory, APP_GROUP);
       fs.writeFileSync(path.join(directory, `${props.targetName}-Info.plist`), infoPlist(props));
       fs.writeFileSync(path.join(directory, `${props.targetName}.entitlements`), entitlements(props.groupIdentifier));
       return mod;
@@ -102,7 +103,7 @@ const withNotificationServiceTarget = (config, { targetName, bundleIdentifier })
     objects.PBXContainerItemProxy ??= {};
 
     const group = project.addPbxGroup(
-      [SOURCE, `${targetName}-Info.plist`, `${targetName}.entitlements`],
+      [SOURCE, APP_GROUP, `${targetName}-Info.plist`, `${targetName}.entitlements`],
       targetName,
       targetName,
     );
@@ -114,7 +115,7 @@ const withNotificationServiceTarget = (config, { targetName, bundleIdentifier })
 
     // An app extension target is embedded into the app by a copy phase of the app target.
     const target = project.addTarget(targetName, "app_extension", targetName, bundleIdentifier);
-    project.addBuildPhase([SOURCE], "PBXSourcesBuildPhase", "Sources", target.uuid);
+    project.addBuildPhase([SOURCE, APP_GROUP], "PBXSourcesBuildPhase", "Sources", target.uuid);
     project.addBuildPhase([], "PBXResourcesBuildPhase", "Resources", target.uuid);
     project.addBuildPhase([], "PBXFrameworksBuildPhase", "Frameworks", target.uuid);
 

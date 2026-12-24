@@ -29,6 +29,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU {percent} ocupada",
   "notification.machineAlert.body":
     "Passou do nível de alerta de {level}. Veja Configurações do servidor > Armazenamento.",
+  "notification.barkOutside": "O OpenBot tem uma nova mensagem.",
   "notification.test": "As notificações estão ativas.",
   "notification.welcome": "O OpenBot avisa você aqui quando um agente precisar de você.",
   "notification.toast.region": "Notificações",

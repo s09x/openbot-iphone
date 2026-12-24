@@ -1,10 +1,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { withDangerousMod, withXcodeProject } = require("expo/config-plugins");
+const { copyAppGroup } = require("./app-group-source");
 
 const TARGET = "ExpoWidgetsTarget";
 const SOURCE = path.join(__dirname, "widget-intents", "OpenBotWidgetIntentButtons.swift");
 const FILE = path.basename(SOURCE);
+const APP_GROUP = "WidgetAppGroup.swift";
 
 /** @type {import('expo/config-plugins').ConfigPlugin} */
 const withWidgetIntentFile = (config) =>
@@ -14,19 +16,20 @@ const withWidgetIntentFile = (config) =>
       const directory = path.join(mod.modRequest.platformProjectRoot, TARGET);
       if (!fs.existsSync(directory)) throw new Error(`The widget intents need the ${TARGET} folder of expo-widgets.`);
       fs.copyFileSync(SOURCE, path.join(directory, FILE));
+      copyAppGroup(directory, APP_GROUP);
       return mod;
     },
   ]);
 
-function moveToGroup(project, groupKey) {
+function moveToGroup(project, groupKey, file) {
   const objects = project.hash.project.objects;
-  const fileKey = Object.keys(objects.PBXFileReference).find((key) => objects.PBXFileReference[key].path === FILE);
+  const fileKey = Object.keys(objects.PBXFileReference).find((key) => objects.PBXFileReference[key].path === file);
   if (!fileKey) return;
   for (const [key, group] of Object.entries(objects.PBXGroup)) {
     if (!Array.isArray(group.children)) continue;
     const listed = group.children.some((child) => child.value === fileKey);
     if (key !== groupKey && listed) group.children = group.children.filter((child) => child.value !== fileKey);
-    if (key === groupKey && !listed) group.children.push({ value: fileKey, comment: FILE });
+    if (key === groupKey && !listed) group.children.push({ value: fileKey, comment: file });
   }
 }
 
@@ -37,8 +40,10 @@ const withWidgetIntentProject = (config) =>
     const targetUuid = project.findTargetKey(TARGET);
     const groupKey = project.findPBXGroupKey({ name: TARGET, path: TARGET });
     if (!targetUuid || !groupKey) throw new Error(`The widget intents need the ${TARGET} target of expo-widgets.`);
-    if (!project.hasFile(FILE)) project.addSourceFile(FILE, { target: targetUuid }, groupKey);
-    else moveToGroup(project, groupKey);
+    for (const file of [FILE, APP_GROUP]) {
+      if (!project.hasFile(file)) project.addSourceFile(file, { target: targetUuid }, groupKey);
+      else moveToGroup(project, groupKey, file);
+    }
     return mod;
   });
 

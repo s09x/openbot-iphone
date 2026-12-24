@@ -17,7 +17,7 @@ import {
   uiConfirmAnswersWithPreview,
   uiConfirmPreviewEditable,
 } from "@openbot/contracts/ui-blocks";
-import { localizeGmailSendCard } from "@openbot/i18n/source";
+import { localizeHostCard } from "@openbot/i18n/source";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -285,7 +285,7 @@ export function ConfirmBody({
 }) {
   const { theme } = useUniwind();
   const { locale } = useText();
-  const spec = localizeGmailSendCard(sentSpec, locale);
+  const spec = localizeHostCard(sentSpec, locale);
   const fields = spec.fields ?? [];
   return (
     <View className="gap-2">
@@ -382,7 +382,7 @@ export function ChatConfirmPrompt({
   canEditPreview?: boolean;
 }) {
   const { t, locale } = useText();
-  const shownActions = localizeGmailSendCard(spec, locale).actions;
+  const shownActions = localizeHostCard(spec, locale).actions;
   const card = useChatCardSurface();
   const muted = useThemeColor("muted");
   const { disabled, submit } = controller;

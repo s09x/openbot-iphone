@@ -1,0 +1,71 @@
+name: iPhone app
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 150
+    env:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+      EXPO_PUBLIC_APP_ENV: production
+      EXPO_PUBLIC_OPENBOT_OWN_BUILD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+      - run: xcodebuild -version && pod --version
+      - run: bun install --frozen-lockfile
+      - name: Generate the Xcode project
+        working-directory: apps/mobile
+        run: bunx expo prebuild --platform ios --no-install
+      - name: Install the pods
+        working-directory: apps/mobile/ios
+        run: pod install
+      - name: Build without a signature
+        working-directory: apps/mobile/ios
+        run: |
+          xcodebuild build -workspace OpenBot.xcworkspace -scheme OpenBot -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO ENABLE_DEBUG_DYLIB=NO COMPILER_INDEX_STORE_ENABLE=NO > "$RUNNER_TEMP/build.log" 2>&1 || {
+            grep -nE "error:|failed with a nonzero exit code" "$RUNNER_TEMP/build.log" | sort -u -t: -k2 | head -80
+            sed -n '/The following build commands failed/,$p' "$RUNNER_TEMP/build.log"
+            exit 1
+          }
+          tail -3 "$RUNNER_TEMP/build.log"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: failure()
+        with:
+          name: build-log
+          path: ${{ runner.temp }}/build.log
+          retention-days: 3
+      - name: Pack
+        run: |
+          mkdir Payload
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/OpenBot.app" Payload/
+          find Payload/OpenBot.app -maxdepth 2 \( -name "*.appex" -o -name "*.app" \) | sort
+          zip -qry OpenBot.ipa Payload
+          ls -l OpenBot.ipa
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              gh release upload "$GITHUB_REF_NAME" OpenBot.ipa --clobber --repo "$GITHUB_REPOSITORY" && exit 0
+            else
+              gh release create "$GITHUB_REF_NAME" OpenBot.ipa --verify-tag --title "OpenBot $GITHUB_REF_NAME" --notes-from-tag --repo "$GITHUB_REPOSITORY" && exit 0
+            fi
+            sleep 60
+          done
+          exit 1

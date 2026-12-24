@@ -514,6 +514,9 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Een antwoord op de prompt past niet bij een actieve vraag.",
   "error.backend.uiBlockAnswerInvalid": "Dit antwoord past niet bij het blok van de agent.",
   "error.backend.uiBlockActionNotAllowed": "Alleen de eigenaar van de server of een beheerder kan deze actie kiezen.",
+  "error.backend.dailyLifeNotAlone":
+    "Andere mensen kunnen deze chat nu lezen. Vraag het de agent opnieuw in een chat die alleen jij kunt lezen.",
+  "error.backend.permissionNotYours": "Alleen de persoon die deze actie heeft goedgekeurd, kan hier antwoorden.",
   "error.backend.approvalInactive": "Deze goedkeuring is niet meer actief.",
   "error.backend.approvalOwnerOnly": "Alleen de eigenaar van de server kan deze actie goedkeuren.",
   "error.backend.feedbackNeedsPhone":

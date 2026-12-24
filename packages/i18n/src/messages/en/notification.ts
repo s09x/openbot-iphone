@@ -27,6 +27,7 @@ export const messages = defineMessages("notification", {
   "notification.machineAlert.memory": "{server}: memory {percent} used",
   "notification.machineAlert.cpu": "{server}: CPU {percent} busy",
   "notification.machineAlert.body": "It passed the alert level of {level}. See Server settings > Storage.",
+  "notification.barkOutside": "OpenBot has a new message.",
   "notification.test": "Notifications are working.",
   "notification.welcome": "OpenBot will tell you here when an agent needs you.",
   "notification.toast.region": "Notifications",

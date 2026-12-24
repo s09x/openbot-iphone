@@ -93,6 +93,15 @@ export const messages = {
     one: "De keuzes van {count} lid konden niet worden opgeslagen.",
     other: "De keuzes van {count} leden konden niet worden opgeslagen.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "{count} vergeten wachtwoord staat niet in het bestand, dus deze server verbergt het niet. Wijzig dit wachtwoord.",
+    other:
+      "{count} vergeten wachtwoorden staan niet in het bestand, dus deze server verbergt ze niet. Wijzig deze wachtwoorden.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot kan een vergeten wachtwoord niet lezen en kan het dus niet uit het bestand houden. Start OpenBot opnieuw en probeer het nog eens.",
+  "error.import.transferLearnedLater":
+    "Wat is geleerd, is nog niet compleet. OpenBot voegt de rest zelf toe, dus importeer het bestand niet opnieuw.",
   "error.import.transferSharedSkillExists":
     "Er staat al een gedeelde vaardigheid met deze naam en andere bestanden op deze server.",
   "error.import.transferServerPreferencesSkipped": {

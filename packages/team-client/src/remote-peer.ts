@@ -389,6 +389,8 @@ export interface RemoteDownloadProgress {
   total: number;
 }
 
+export type SessionEndCause = "closed" | "refused";
+
 export interface RemoteTeamPeerActions {
   onHostStreamData?: (data: string | ArrayBuffer) => void;
   onUploadProgress?: (progress: RemoteUploadProgress) => Promise<void>;
@@ -400,7 +402,7 @@ export interface RemoteTeamPeerActions {
     clientPublicKey: string,
     existingSessionId: string | null,
   ) => Promise<RemoteTeamBootstrapPayload>;
-  endSession: (sessionId: string) => Promise<void>;
+  endSession: (sessionId: string, cause: SessionEndCause) => Promise<void>;
   onConnectionUpdate: (update: RemoteTeamConnectionUpdate) => Promise<void>;
   onDiagnostic?: (diagnostic: RemoteTeamDiagnostic) => Promise<void>;
   onNetworkRestored?: () => Promise<void>;
@@ -416,6 +418,12 @@ export interface RemoteTeamPeerActions {
 interface ActionsRef {
   current: RemoteTeamPeerActions;
 }
+
+function sessionEnd(actions: ActionsRef, cause: SessionEndCause): (sessionId: string) => Promise<void> {
+  const { endSession } = actions.current;
+  return (sessionId) => endSession(sessionId, cause);
+}
+
 type ChannelKind = "rpc" | "events" | "files" | "desktop";
 
 interface PeerResponse {
@@ -769,8 +777,8 @@ export function createRemoteTeamPeer(
     },
     dispose: async () => {
       active = false;
-      await runPeerEffect(closePeer(actions.current.endSession));
-      await runPeerEffect(releaseRetainedSession(actions.current.endSession));
+      await runPeerEffect(closePeer(sessionEnd(actions, "closed")));
+      await runPeerEffect(releaseRetainedSession(sessionEnd(actions, "closed")));
       await Promise.allSettled([...running]);
       await runPeerEffect(Scope.close(workScope, Exit.void));
       await runtime.dispose();
@@ -815,7 +823,7 @@ export function createRemoteTeamPeer(
           );
         if (state.authenticated && (away >= peerLostAfterMs(state) || state.connection?.connectionState === "failed")) {
           resumed("replace connection");
-          void runPeerEffect(closePeer(actions.current.endSession, true));
+          void runPeerEffect(closePeer(sessionEnd(actions, "closed"), true));
         } else if (state.relay?.open && state.authenticated) {
           resumed("check WebSocket");
           probePath(state, "resume");
@@ -1037,14 +1045,14 @@ export function createRemoteTeamPeer(
       );
       if (state.closed || peer !== state) {
         if (Result.isSuccess(result) && result.success.sessionId !== state.sessionId)
-          yield* notify(peerCall(() => actions.current.endSession(result.success.sessionId)));
+          yield* notify(peerCall(() => actions.current.endSession(result.success.sessionId, "closed")));
         return;
       }
       let moved = false;
       if (Result.isSuccess(result)) {
         const bootstrap = result.success;
         if (bootstrap.sessionId !== state.sessionId)
-          yield* notify(peerCall(() => actions.current.endSession(bootstrap.sessionId)));
+          yield* notify(peerCall(() => actions.current.endSession(bootstrap.sessionId, "closed")));
         else {
           moved = bootstrap.signalUrl !== state.signalUrl;
           state.ticket = bootstrap.ticket;
@@ -1130,7 +1138,7 @@ export function createRemoteTeamPeer(
           ) {
             return { commandId: command.id, ok: true, kept: keepsReads(peer) };
           }
-          yield* Effect.forkIn(closePeer(actions.current.endSession), workScope, {
+          yield* Effect.forkIn(closePeer(sessionEnd(actions, "closed")), workScope, {
             startImmediately: true,
             uninterruptible: true,
           });
@@ -1139,8 +1147,8 @@ export function createRemoteTeamPeer(
           return { commandId: command.id, ok: true };
         }
         if (command.type === "disconnect") {
-          yield* closePeer(actions.current.endSession);
-          yield* releaseRetainedSession(actions.current.endSession);
+          yield* closePeer(sessionEnd(actions, "closed"));
+          yield* releaseRetainedSession(sessionEnd(actions, "closed"));
           return { commandId: command.id, ok: true };
         }
         let reported = -1;
@@ -1221,7 +1229,7 @@ export function createRemoteTeamPeer(
         const saved = retainedSession?.hostId === hostId ? retainedSession : null;
         const existingSessionId = saved?.sessionId ?? null;
         if (!prepareEarly) openingSocket = prepare();
-        yield* Effect.forkIn(releaseRetainedSession(actions.current.endSession, hostId), workScope, {
+        yield* Effect.forkIn(releaseRetainedSession(sessionEnd(actions, "closed"), hostId), workScope, {
           startImmediately: true,
           uninterruptible: true,
         });
@@ -1238,7 +1246,9 @@ export function createRemoteTeamPeer(
         ),
       );
       if (currentGeneration !== generation || !active) {
-        yield* peerCall(() => actions.current.endSession(bootstrap.sessionId)).pipe(Effect.catch(() => Effect.void));
+        yield* peerCall(() => actions.current.endSession(bootstrap.sessionId, "closed")).pipe(
+          Effect.catch(() => Effect.void),
+        );
         return yield* new RemotePeerError({ message: sourceText("error.remote.connectionReplaced") });
       }
       const preparedSocket = openingSocket;
@@ -2071,7 +2081,7 @@ export function createRemoteTeamPeer(
         io.bootstrap(state.hostId, state.clientPublicKey, state.sessionId),
       );
       if (bootstrap.sessionId !== state.sessionId) {
-        yield* notify(peerCall(() => actions.current.endSession(bootstrap.sessionId)));
+        yield* notify(peerCall(() => actions.current.endSession(bootstrap.sessionId, "closed")));
         return;
       }
       state.ticket = bootstrap.ticket;
@@ -3096,7 +3106,11 @@ export function createRemoteTeamPeer(
     diagnose(state, "failed", failureDetail(failure, code));
     rejectConnection(state, failure);
     void runPeerEffect(connectionOffline(state, failure, actions, code));
-    void runPeerEffect(closePeer(actions.current.endSession, keepsSessionAfter(state, failure, code)));
+    void runPeerEffect(closePeer(sessionEnd(actions, endCause(failure)), keepsSessionAfter(state, failure, code)));
+  }
+
+  function endCause(failure: RemotePeerError): SessionEndCause {
+    return failure.reference === TICKET_REFUSED_REFERENCE ? "refused" : "closed";
   }
 
   function keepsSessionAfter(
@@ -3123,7 +3137,7 @@ export function createRemoteTeamPeer(
       rejectConnection(state, failure);
       yield* notify(connectionOffline(state, failure, actions, code));
       yield* Effect.forkIn(
-        closePeer(actions.current.endSession, keepsSessionAfter(state, failure, code)).pipe(Effect.ignore),
+        closePeer(sessionEnd(actions, endCause(failure)), keepsSessionAfter(state, failure, code)).pipe(Effect.ignore),
         workScope,
         {
           startImmediately: true,

@@ -268,7 +268,7 @@ export function RoutineScheduleFields({
   );
 }
 
-function RoutineDayChips({
+export function RoutineDayChips({
   days,
   disabled,
   onChange,

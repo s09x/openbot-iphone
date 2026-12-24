@@ -20,6 +20,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: 메모리 사용량 {percent}",
   "notification.machineAlert.cpu": "{server}: CPU 사용량 {percent}",
   "notification.machineAlert.body": "알림 기준치({level})를 넘었어요. 서버 설정 > 저장 공간을 확인해 보세요.",
+  "notification.barkOutside": "OpenBot에 새 메시지가 있어요.",
   "notification.test": "알림이 정상적으로 작동해요.",
   "notification.welcome": "에이전트가 도움을 필요로 하면 OpenBot이 여기서 알려드려요.",
   "notification.toast.region": "알림",

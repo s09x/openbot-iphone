@@ -1,5 +1,6 @@
 const { existsSync } = require("node:fs");
 const { join } = require("node:path");
+const { withoutOpenBotServices } = require("./own-build.config");
 
 // Android notifications come through Firebase Cloud Messaging, which needs the Firebase file of the
 // app. The file is optional, so the app builds before the Firebase project exists, and such a build
@@ -8,7 +9,9 @@ const { join } = require("node:path");
 const GOOGLE_SERVICES_FILE = "./google-services.json";
 
 /** @param {{ config: import('expo/config').ExpoConfig }} context */
-module.exports = ({ config }) =>
-  existsSync(join(__dirname, GOOGLE_SERVICES_FILE))
+module.exports = ({ config }) => {
+  if (process.env.EXPO_PUBLIC_OPENBOT_OWN_BUILD === "1") return withoutOpenBotServices(config);
+  return existsSync(join(__dirname, GOOGLE_SERVICES_FILE))
     ? { ...config, android: { ...config.android, googleServicesFile: GOOGLE_SERVICES_FILE } }
     : config;
+};

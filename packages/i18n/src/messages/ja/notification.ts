@@ -23,6 +23,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU 使用率 {percent}",
   "notification.machineAlert.body":
     "アラートのしきい値 {level} を超えました。「サーバーの設定」→「ストレージ」を確認してください。",
+  "notification.barkOutside": "OpenBot に新しいメッセージがあります。",
   "notification.test": "通知は正常に動作しています。",
   "notification.welcome": "エージェントが対応を必要とするときは、ここでお知らせします。",
   "notification.toast.region": "通知",

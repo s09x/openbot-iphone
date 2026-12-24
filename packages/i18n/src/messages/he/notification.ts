@@ -30,6 +30,7 @@ export const messages = {
   "notification.machineAlert.memory": "{server}: הזיכרון בשימוש של {percent}",
   "notification.machineAlert.cpu": "{server}: ה-CPU עמוס ב-{percent}",
   "notification.machineAlert.body": "הערך עבר את סף ההתראה של {level}. אפשר לראות בהגדרות השרת > אחסון.",
+  "notification.barkOutside": "יש ב-OpenBot הודעה חדשה.",
   "notification.test": "ההתראות פועלות.",
   "notification.welcome": "OpenBot יודיע לך כאן כשסוכן יזדקק לך.",
   "notification.toast.region": "התראות",

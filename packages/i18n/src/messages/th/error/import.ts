@@ -78,6 +78,12 @@ export const messages = {
   "error.import.transferMemberPreferencesSkipped": {
     other: "บันทึกตัวเลือกของสมาชิก {count} คนไม่สำเร็จ",
   },
+  "error.import.transferForgottenPasswords": {
+    other: "รหัสผ่านที่สั่งให้ลืม {count} รายการไม่อยู่ในไฟล์ เซิร์ฟเวอร์นี้จึงไม่ซ่อนให้ โปรดเปลี่ยนรหัสผ่านเหล่านี้",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot อ่านรหัสผ่านที่สั่งให้ลืมไม่ได้ จึงกันออกจากไฟล์ไม่ได้ รีสตาร์ท OpenBot แล้วลองอีกครั้ง",
+  "error.import.transferLearnedLater": "สิ่งที่เรียนรู้ยังไม่ครบ OpenBot จะเพิ่มส่วนที่เหลือเอง จึงไม่ต้องนำเข้าไฟล์อีกครั้ง",
   "error.import.transferSharedSkillExists": "เซิร์ฟเวอร์นี้มีสกิลที่แชร์ชื่อนี้ซึ่งมีไฟล์ต่างกันอยู่แล้ว",
   "error.import.transferServerPreferencesSkipped": {
     other: "การตั้งค่าเซิร์ฟเวอร์ {count} รายการในไฟล์ใช้ไม่ได้ที่นี่ จึงไม่ได้นำเข้า",

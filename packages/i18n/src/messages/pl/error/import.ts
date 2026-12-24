@@ -81,6 +81,16 @@ export const messages = {
     many: "Nie udało się zapisać wyborów {count} członków.",
     other: "Nie udało się zapisać wyborów {count} członków.",
   },
+  "error.import.transferForgottenPasswords": {
+    one: "{count} zapomnianego hasła nie ma w pliku, więc ten serwer go nie ukrywa. Zmień to hasło.",
+    few: "{count} zapomnianych haseł nie ma w pliku, więc ten serwer ich nie ukrywa. Zmień te hasła.",
+    many: "{count} zapomnianych haseł nie ma w pliku, więc ten serwer ich nie ukrywa. Zmień te hasła.",
+    other: "{count} zapomnianego hasła nie ma w pliku, więc ten serwer ich nie ukrywa. Zmień te hasła.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "OpenBot nie może odczytać zapomnianego hasła, więc nie może pominąć go w pliku. Uruchom OpenBot ponownie i spróbuj jeszcze raz.",
+  "error.import.transferLearnedLater":
+    "To, czego się nauczono, nie jest jeszcze kompletne. OpenBot sam doda resztę, więc nie importuj pliku ponownie.",
   "error.import.transferSharedSkillExists":
     "Na tym serwerze jest już wspólna umiejętność o tej nazwie i innych plikach.",
   "error.import.transferServerPreferencesSkipped": {

@@ -13,6 +13,7 @@ import type {
   BillingStorageRequest,
 } from "./billing";
 import type { BillingDetails, BillingDetailsRequest } from "./billing-details";
+import type { ComputerReporterChange, ComputerReporterFolder, ComputerReporterState } from "./computer-reporter";
 import type { CreditMediaCatalog } from "./credit-media";
 import type {
   CreditActivity,
@@ -23,6 +24,20 @@ import type {
   CreditTransferRequest,
 } from "./credits";
 import type { CustomServerCheckoutRequest, CustomServerCheckoutResult } from "./custom-server-plans";
+import type {
+  DailyAccessGrant,
+  DailyActivity,
+  DailyBarkInput,
+  DailyBarkKey,
+  DailyEventRoutine,
+  DailyEventRoutineSave,
+  DailyFiring,
+  DailyLifeSettingsChange,
+  DailyLifeState,
+  DailyPlaceInput,
+  DailyRoutineFilter,
+  DailyTarget,
+} from "./daily-life";
 import type { EmailLink } from "./email-links";
 import type {
   ExtensionSignInAnswer,
@@ -514,6 +529,14 @@ import type {
   InstanceTransferSummary,
   InstanceTransferUploadProgress,
 } from "./ipc-instance-transfer";
+import type {
+  CorrectLearnedRecordInput,
+  LearnedRecordDetails,
+  LearnedRecordEntry,
+  LearnedRecordTarget,
+  SetLearnedRecordQuietInput,
+  SetLearnedRecordStateInput,
+} from "./ipc-learned-records";
 import type { LibraryFolderAction, LibraryFoldersSnapshot } from "./ipc-library-folders";
 import type { LinkAccountStatus } from "./ipc-link-account";
 import type { MachineAlertSettings, MachineMetrics } from "./ipc-machine-resources";
@@ -1681,6 +1704,30 @@ export const IPC_ENDPOINTS = {
     disconnect: request<undefined, LinkAccountStatus>()("link-account:disconnect"),
     changed: event<LinkAccountStatus>()("link-account:changed"),
   },
+  dailyLife: {
+    read: scopedQuery<DailyLifeState | null>()("daily-life:read"),
+    unpair: scopedQuery<DailyLifeState>()("daily-life:unpair"),
+    changeSettings: scopedRequest<DailyLifeSettingsChange, DailyLifeState>()("daily-life:change-settings"),
+    setAccess: scopedRequest<DailyAccessGrant, DailyLifeState>()("daily-life:set-access"),
+    savePlace: scopedRequest<DailyPlaceInput, DailyLifeState>()("daily-life:save-place"),
+    removePlace: scopedRequest<DailyTarget, DailyLifeState>()("daily-life:remove-place"),
+    removeAlarm: scopedRequest<DailyTarget, DailyLifeState>()("daily-life:remove-alarm"),
+    listActivity: scopedQuery<DailyActivity[]>()("daily-life:list-activity"),
+    listRoutines: scopedRequest<DailyRoutineFilter, DailyEventRoutine[]>()("daily-life:list-routines"),
+    saveRoutine: scopedRequest<DailyEventRoutineSave, DailyTarget>()("daily-life:save-routine"),
+    removeRoutine: scopedRequest<DailyTarget, void>()("daily-life:remove-routine"),
+    listFirings: scopedRequest<DailyTarget, DailyFiring[]>()("daily-life:list-firings"),
+    saveBark: scopedRequest<DailyBarkInput, DailyLifeState>()("daily-life:save-bark"),
+    removeBark: scopedRequest<DailyTarget, DailyLifeState>()("daily-life:remove-bark"),
+    testBark: scopedRequest<DailyTarget, void>()("daily-life:test-bark"),
+    readBarkKey: scopedRequest<DailyTarget, DailyBarkKey>()("daily-life:read-bark-key"),
+  },
+  computerReporter: {
+    read: request<undefined, ComputerReporterState>()("computer-reporter:read"),
+    change: request<ComputerReporterChange, ComputerReporterState>()("computer-reporter:change"),
+    addFolder: request<undefined, ComputerReporterState>()("computer-reporter:add-folder"),
+    removeFolder: request<ComputerReporterFolder, ComputerReporterState>()("computer-reporter:remove-folder"),
+  },
   nearWallet: {
     status: scopedQuery<NearWalletStatus>()("near-wallet:status"),
     create: scopedRequest<NearWalletCreateInput, NearWalletStatus>()("near-wallet:create"),
@@ -2050,6 +2097,14 @@ export const IPC_ENDPOINTS = {
     listArchivedMemories: scopedRequest<string, ArchivedAgentMemory[]>()("agent:list-archived-memories"),
     archiveMemory: scopedRequest<AgentMemoryArchiveInput, void>()("agent:archive-memory"),
     restoreMemory: scopedRequest<AgentMemoryArchiveInput, void>()("agent:restore-memory"),
+  },
+  learnedRecords: {
+    listLearnedRecords: scopedRequest<string, LearnedRecordEntry[] | null>()("agent:list-learned-records"),
+    readLearnedRecord: scopedRequest<LearnedRecordTarget, LearnedRecordDetails>()("agent:read-learned-record"),
+    correctLearnedRecord: scopedRequest<CorrectLearnedRecordInput, void>()("agent:correct-learned-record"),
+    setLearnedRecordState: scopedRequest<SetLearnedRecordStateInput, void>()("agent:set-learned-record-state"),
+    setLearnedRecordQuiet: scopedRequest<SetLearnedRecordQuietInput, void>()("agent:set-learned-record-quiet"),
+    forgetLearnedRecord: scopedRequest<LearnedRecordTarget, void>()("agent:forget-learned-record"),
   },
   sharedTables: {
     listTables: scopedQuery<SharedTable[]>()("shared:list-tables"),
@@ -2606,6 +2661,8 @@ export const IPC_GROUP_PATHS = {
   bitwardenConnector: "bitwardenConnector",
   passwordManagers: "passwordManagers",
   linkAccount: "linkAccount",
+  dailyLife: "dailyLife",
+  computerReporter: "computerReporter",
   nearWallet: "nearWallet",
   vault: "vault",
   hostedSites: "hostedSites",
@@ -2627,6 +2684,7 @@ export const IPC_GROUP_PATHS = {
   notifications: "notifications",
   agent: "agent",
   agentMemories: "agent",
+  learnedRecords: "agent",
   sharedTables: "agent",
   agentRoutines: "agent",
   channelMemories: "agent",

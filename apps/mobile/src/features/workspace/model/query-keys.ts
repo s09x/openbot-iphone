@@ -14,6 +14,8 @@ type AgentRecordPart =
   | "memories"
   | "archived-memories"
   | "memory-selection"
+  | "learned-records"
+  | "learned-record"
   | "routines"
   | "storage"
   | "admin"
@@ -72,6 +74,10 @@ export const queryKeys = {
     ...queryKeys.agentInfo(scope, serverId, agentId),
     part,
   ],
+  learnedRecord: (scope: QueryScope, serverId: string, agentId: string, recordId: string) => [
+    ...queryKeys.agentRecord(scope, serverId, agentId, "learned-record"),
+    recordId,
+  ],
   agentSkills: (scope: QueryScope, serverId: string, agentId: string, manage: boolean) => [
     ...queryKeys.agentInfo(scope, serverId, agentId),
     "skills",
@@ -86,6 +92,14 @@ export const queryKeys = {
   agentEventRoutines: (scope: QueryScope, serverId: string, agentId: string) => [
     ...queryKeys.agentRecord(scope, serverId, agentId, "routines"),
     "events",
+  ],
+  agentDailyRoutines: (scope: QueryScope, serverId: string, agentId: string) => [
+    ...queryKeys.agentRecord(scope, serverId, agentId, "routines"),
+    "daily",
+  ],
+  dailyRoutineFirings: (scope: QueryScope, serverId: string, agentId: string, routineId: string) => [
+    ...queryKeys.agentDailyRoutines(scope, serverId, agentId),
+    routineId,
   ],
   agentOnceRoutines: (scope: QueryScope, serverId: string, agentId: string) => [
     ...queryKeys.agentRecord(scope, serverId, agentId, "routines"),
@@ -300,6 +314,8 @@ export const queryKeys = {
   serverTasks: (scope: QueryScope, serverId: string) => ["server-tasks", ...scope, serverId],
   assistance: (scope: QueryScope, serverId: string) => ["proactive-assistance", ...scope, serverId],
   followUps: (scope: QueryScope, serverId: string) => ["follow-ups", ...scope, serverId],
+  dailyLife: (scope: QueryScope, serverId: string) => ["daily-life", ...scope, serverId],
+  dailyActivity: (scope: QueryScope, serverId: string) => [...queryKeys.dailyLife(scope, serverId), "activity"],
   followUpServer: (scope: QueryScope, serverId: string) => ["follow-ups-server", ...scope, serverId],
   followUpsReady: (scope: QueryScope, serverId: string) => ["follow-ups-ready", ...scope, serverId],
   attentionQueue: (scope: QueryScope, serverId: string) => ["attention-queue", ...scope, serverId],

@@ -486,6 +486,9 @@ export const messages = {
   "error.backend.steerQueuedOnly": "Yalnızca sıradaki mesajlar yönlendirilebilir.",
   "error.backend.promptInactive": "Bu istem artık geçerli değil.",
   "error.backend.promptAnswerMismatch": "İstem yanıtlarından biri etkin hiçbir soruyla örtüşmüyor.",
+  "error.backend.dailyLifeNotAlone":
+    "Bu sohbeti artık başka kişiler de okuyabiliyor. Ajana yalnızca sizin okuyabildiğiniz bir sohbette yeniden sorun.",
+  "error.backend.permissionNotYours": "Burada yalnızca bu işlemi onaylayan kişi yanıt verebilir.",
   "error.backend.approvalInactive": "Bu onay artık geçerli değil.",
   "error.backend.feedbackNeedsPhone":
     "Bu raporu yalnızca OpenBot telefon uygulaması gönderebilir, çünkü telefonun sürümünü ve destek günlüğünü ekler. Bu sohbeti telefonda açın. Bu mesajı orada görürseniz telefon uygulamasını güncelleyin.",

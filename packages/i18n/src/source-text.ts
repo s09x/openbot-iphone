@@ -89,7 +89,7 @@ function isGmailSendCard(spec: UiConfirmBlock): boolean {
   );
 }
 
-export function localizeGmailSendCard(spec: UiConfirmBlock, locale: TranslatedLocale): UiConfirmBlock {
+function localizeGmailSendCard(spec: UiConfirmBlock, locale: TranslatedLocale): UiConfirmBlock {
   if (locale === "en" || !isGmailSendCard(spec)) return spec;
   const translate = sourceTranslateFor(locale);
   const label = (text: string, key: GmailSendLabelKey | undefined) => (key ? translate(key) : text);
@@ -101,4 +101,27 @@ export function localizeGmailSendCard(spec: UiConfirmBlock, locale: TranslatedLo
       : {}),
     actions: spec.actions.map((action) => ({ ...action, label: label(action.label, gmailSendActionKey(action)) })),
   };
+}
+
+const PERMISSION_TITLE = sourceText("status.agent.permission.title");
+const PERMISSION_ACTION_LABEL = sourceText("status.agent.permission.action");
+
+function localizePermissionCard(spec: UiConfirmBlock, locale: TranslatedLocale): UiConfirmBlock {
+  const localize = (text: string) => localizeSourceText(text, locale);
+  const field = (shown: UiConfirmField): UiConfirmField =>
+    "value" in shown && shown.label === PERMISSION_ACTION_LABEL
+      ? { label: localize(shown.label), value: localize(shown.value) }
+      : { ...shown, label: localize(shown.label) };
+  return {
+    ...spec,
+    title: localize(spec.title),
+    ...(spec.fields ? { fields: spec.fields.map(field) } : {}),
+    ...(spec.preview === undefined ? {} : { preview: localize(spec.preview) }),
+    actions: spec.actions.map((action) => ({ ...action, label: localize(action.label) })),
+  };
+}
+
+export function localizeHostCard(spec: UiConfirmBlock, locale: TranslatedLocale): UiConfirmBlock {
+  if (locale === "en") return spec;
+  return spec.title === PERMISSION_TITLE ? localizePermissionCard(spec, locale) : localizeGmailSendCard(spec, locale);
 }

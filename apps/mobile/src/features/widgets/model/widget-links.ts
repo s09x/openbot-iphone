@@ -1,15 +1,8 @@
-import { pendingNavigation } from "@/shared/lib/pending-navigation";
-
-const WIDGET_URL = "openbot://widget";
+import { MOBILE_APP_PATHS, MOBILE_APP_LINK as WIDGET_URL } from "@openbot/contracts/mobile-app-links";
+import { pendingNavigation } from "../../../shared/lib/pending-navigation";
 
 export function widgetHomeUrl(): string {
   return WIDGET_URL;
-}
-
-export function widgetChatUrl(serverId: string, agentId: string, threadId?: string): string {
-  const params = new URLSearchParams({ server: serverId, agent: agentId });
-  if (threadId) params.set("thread", threadId);
-  return `${WIDGET_URL}/chat?${params.toString()}`;
 }
 
 export function widgetCustomWidgetsUrl(): string {
@@ -60,6 +53,8 @@ export type WidgetTarget =
   | { type: "chat"; serverId: string; agentId: string; threadId?: string }
   | { type: "compose"; serverId: string; agentId: string; action: WidgetComposeAction }
   | { type: "routines"; serverId: string }
+  | { type: "workflow"; serverId: string; workflowId: string }
+  | { type: "followUps"; serverId: string }
   | { type: "shortcutSettings" }
   | { type: "customWidgets" }
   | { type: "refreshWidget"; serverId: string; widgetId: string };
@@ -75,9 +70,14 @@ function widgetTarget(path: string): WidgetTarget | null {
     const widgetId = url.searchParams.get("widget");
     return widgetId ? { type: "refreshWidget", serverId, widgetId } : null;
   }
+  if (url.pathname === MOBILE_APP_PATHS.followUps) return { type: "followUps", serverId };
+  if (url.pathname === MOBILE_APP_PATHS.workflow) {
+    const workflowId = url.searchParams.get("workflow");
+    return workflowId ? { type: "workflow", serverId, workflowId } : null;
+  }
   const agentId = url.searchParams.get("agent");
   if (!agentId) return null;
-  if (url.pathname === "/chat") {
+  if (url.pathname === MOBILE_APP_PATHS.chat) {
     const threadId = url.searchParams.get("thread");
     return threadId ? { type: "chat", serverId, agentId, threadId } : { type: "chat", serverId, agentId };
   }

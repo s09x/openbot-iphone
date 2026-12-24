@@ -521,6 +521,9 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Salah satu jawaban tidak sesuai dengan pertanyaan yang aktif.",
   "error.backend.uiBlockAnswerInvalid": "Jawaban ini tidak sesuai dengan blok agen.",
   "error.backend.uiBlockActionNotAllowed": "Hanya pemilik server atau admin yang dapat memilih tindakan ini.",
+  "error.backend.dailyLifeNotAlone":
+    "Orang lain sekarang dapat membaca obrolan ini. Minta lagi kepada agen di obrolan yang hanya dapat Anda baca.",
+  "error.backend.permissionNotYours": "Hanya orang yang menyetujui tindakan ini yang dapat menjawab di sini.",
   "error.backend.approvalInactive": "Permintaan persetujuan ini sudah tidak aktif.",
   "error.backend.approvalOwnerOnly": "Hanya pemilik server yang dapat menyetujui tindakan ini.",
   "error.backend.feedbackNeedsPhone":

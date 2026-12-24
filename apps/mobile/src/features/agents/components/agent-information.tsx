@@ -1,4 +1,4 @@
-import { analyticsRange, canAdministerServer } from "@openbot/contracts/ipc";
+import { analyticsRange, canAdministerServer, learnedRecordId } from "@openbot/contracts/ipc";
 import type { MobileTextKey } from "@openbot/i18n/mobile";
 import { withRoutineEndTimes } from "@openbot/team-client/team-api-requests";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -9,6 +9,9 @@ import { View } from "react-native";
 import { agentSkillsQuery } from "@/features/agents/model/agent-skills-query";
 import { mobileAnalytics } from "@/features/analytics/mobile-analytics";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
+import { EventRoutineEditor } from "@/features/daily-life/components/event-routine-editor";
+import { NewAgentRoutine } from "@/features/daily-life/components/new-agent-routine";
+import { useDailyRoutines } from "@/features/daily-life/model/use-event-routines";
 import { SettingsNote, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import {
   type MobileAgent,
@@ -19,6 +22,7 @@ import { queryKeys } from "@/features/workspace/model/query-keys";
 import { LoadFailedView, RetryLine } from "@/shared/components/states/state-views";
 import { useText } from "@/shared/lib/text";
 import { AgentFiles } from "./agent-files";
+import { LearnedRecordSections, LearnedRecordView } from "./agent-learned-records";
 import { ArchivedMemoryView, MemoryEditor, RoutineEditor } from "./agent-record-editor";
 import { AgentRoutines } from "./agent-routines";
 import { AgentSkills, CreateSkillAction } from "./agent-skills";
@@ -28,7 +32,7 @@ import { UsageRangePicker } from "./usage-range-picker";
 import { routineQueryOptions, useEventRoutines } from "./use-event-routines";
 
 type ListKind = "usage" | "memories" | "archived-memories" | "routines" | "skills" | "files";
-type RecordKind = "memory" | "archived-memory" | "routine";
+type RecordKind = "memory" | "learned-record" | "archived-memory" | "routine";
 
 const LIST_SECTION_TEXT = {
   usage: {
@@ -82,6 +86,10 @@ const RECORD_SECTION_TEXT = {
     loading: "mobile.agent.info.memory.loading",
     failed: "mobile.agent.info.memory.failed",
   },
+  "learned-record": {
+    loading: "mobile.agent.info.memory.loading",
+    failed: "mobile.agent.info.memory.failed",
+  },
   "archived-memory": {
     loading: "mobile.agent.info.memory.loading",
     failed: "mobile.agent.info.archivedMemories.failed",
@@ -105,6 +113,7 @@ export function AgentInformation({
     | "archived-memories"
     | "routines"
     | "memory"
+    | "learned-record"
     | "archived-memory"
     | "routine"
     | "skills"
@@ -135,9 +144,27 @@ export function AgentInformation({
     queryKey: queryKeys.agentRecord(queryScope, agent.serverId, agent.id, "memories"),
     queryFn: () => workspace.loadAgentMemories(agent.id, agent.serverId),
   });
+  const learned = useQuery({
+    ...options,
+    enabled: available && (section === "memories" || section === "archived-memories"),
+    queryKey: queryKeys.agentRecord(queryScope, agent.serverId, agent.id, "learned-records"),
+    queryFn: () => workspace.loadLearnedRecords(agent.id, agent.serverId),
+  });
+  const learnedRecord = useQuery({
+    ...options,
+    enabled: available && section === "learned-record" && Boolean(recordId),
+    queryKey: queryKeys.learnedRecord(queryScope, agent.serverId, agent.id, recordId ?? ""),
+    queryFn: () => workspace.loadLearnedRecord({ agentId: agent.id, recordId: recordId ?? "" }, agent.serverId),
+  });
+  const learnedRecords = learned.data ?? null;
+  const isListed = ({ id }: { id: string }) => learnedRecords === null || learnedRecordId(id) === null;
+  const listedMemories = (memories.data ?? []).filter(isListed);
+  const readsSelection =
+    section === "memory" ||
+    (section === "memories" && (learned.data === null || (learnedRecords !== null && listedMemories.length > 0)));
   const memorySelection = useQuery({
     ...options,
-    enabled: available && (section === "memories" || section === "memory"),
+    enabled: available && readsSelection,
     queryKey: queryKeys.agentRecord(queryScope, agent.serverId, agent.id, "memory-selection"),
     queryFn: () => workspace.loadAgentMemorySelection(agent.id, agent.serverId),
   });
@@ -151,23 +178,28 @@ export function AgentInformation({
     queryKey: queryKeys.agentRecord(queryScope, agent.serverId, agent.id, "archived-memories"),
     queryFn: () => workspace.loadArchivedAgentMemories(agent.id, agent.serverId),
   });
+  const listedArchive = (archivedMemories.data ?? []).filter(isListed);
   const archivedMemory = archivedMemories.data?.find((item) => item.id === recordId);
   const archivedLoad = {
-    pending: archivedMemories.isPending,
-    failed: archivedMemories.isError,
-    error: archivedMemories.error,
-    retrying: archivedMemories.isFetching,
-    retry: () => void archivedMemories.refetch(),
+    pending: archivedMemories.isPending || learned.isLoading,
+    failed: archivedMemories.isError || learned.isError,
+    error: archivedMemories.error ?? learned.error,
+    retrying: archivedMemories.isFetching || learned.isFetching,
+    retry: () => {
+      void archivedMemories.refetch();
+      void learned.refetch();
+    },
   };
   const selectionById = new Map(memorySelection.data?.selections.map((entry) => [entry.memoryId, entry]));
   const memoryLoad = {
-    pending: memories.isPending || memorySelection.isPending,
-    failed: memories.isError || memorySelection.isError,
-    error: memories.error ?? memorySelection.error,
-    retrying: memories.isFetching || memorySelection.isFetching,
+    pending: memories.isPending || (readsSelection && memorySelection.isPending) || learned.isLoading,
+    failed: memories.isError || memorySelection.isError || learned.isError,
+    error: memories.error ?? memorySelection.error ?? learned.error,
+    retrying: memories.isFetching || memorySelection.isFetching || learned.isFetching,
     retry: () => {
       void memories.refetch();
-      void memorySelection.refetch();
+      if (section === "memories") void learned.refetch();
+      if (readsSelection) void memorySelection.refetch();
     },
   };
   const showsRoutines = available && (section === "routines" || section === "routine");
@@ -208,7 +240,18 @@ export function AgentInformation({
     queryFn: () => workspace.loadRoutineEndTimes(agent.id, agent.serverId),
   });
   const endTimeEntries = endTimesSupported ? (endTimes.data ?? []) : [];
-  const allRoutines = withRoutineEndTimes([...(routines.data ?? []), ...webhookRoutines], endTimeEntries);
+  const daily = useDailyRoutines(agent, showsRoutines);
+  const isScheduled = ({ id }: { id: string }) => !daily.routines.some((routine) => routine.id === id);
+  const allRoutines = withRoutineEndTimes(
+    [...(routines.data ?? []).filter(isScheduled), ...webhookRoutines],
+    endTimeEntries,
+  );
+  const dailyRoutine = daily.routines.find((routine) => routine.id === recordId);
+  const isDailyMissing =
+    section === "routine" &&
+    daily.enabled &&
+    recordId !== undefined &&
+    ![...(routines.data ?? []), ...(eventRoutines.data ?? [])].some((item) => item.id === recordId);
   const shownRoutines = [
     ...allRoutines,
     ...withRoutineEndTimes(onceRoutinesEnabled ? (onceRoutines.data ?? []) : [], endTimeEntries),
@@ -217,14 +260,19 @@ export function AgentInformation({
     pending:
       routines.isPending ||
       (eventsEnabled && eventRoutines.isPending) ||
+      (isDailyMissing && daily.query.isPending) ||
       (onceRoutinesEnabled && onceRoutines.isPending),
     failed:
-      routines.isError || (eventsEnabled && eventRoutines.isError) || (onceRoutinesEnabled && onceRoutines.isError),
-    error: routines.error ?? eventRoutines.error ?? onceRoutines.error,
-    retrying: routines.isFetching || eventRoutines.isFetching || onceRoutines.isFetching,
+      routines.isError ||
+      (eventsEnabled && eventRoutines.isError) ||
+      (isDailyMissing && daily.query.isError) ||
+      (onceRoutinesEnabled && onceRoutines.isError),
+    error: routines.error ?? eventRoutines.error ?? daily.query.error ?? onceRoutines.error,
+    retrying: routines.isFetching || eventRoutines.isFetching || daily.query.isFetching || onceRoutines.isFetching,
     retry: () => {
       void routines.refetch();
       if (eventsEnabled) void eventRoutines.refetch();
+      if (daily.enabled) void daily.query.refetch();
       if (onceRoutinesEnabled) void onceRoutines.refetch();
     },
   };
@@ -280,7 +328,10 @@ export function AgentInformation({
           </InformationSection>
         </View>
       ) : null}
-      {section === "memories" && memorySelection.data ? (
+      {section === "memories" && learnedRecords && available ? (
+        <LearnedRecordSections agent={agent} records={learnedRecords} />
+      ) : null}
+      {section === "memories" && memorySelection.data && learned.data === null ? (
         <SettingsNote>
           {t("mobile.agent.info.memory.inclusion.explanation")}{" "}
           {t("mobile.agent.info.memory.inclusion.capacity", {
@@ -291,7 +342,7 @@ export function AgentInformation({
       ) : null}
       {section === "memories" ? (
         <InformationSection kind="memories" list available={available} {...memoryLoad}>
-          {memories.data?.map((memory) => (
+          {listedMemories.map((memory) => (
             <SettingsRow
               key={memory.id}
               supportingText={
@@ -313,7 +364,7 @@ export function AgentInformation({
               <Typography.Paragraph numberOfLines={2}>{memory.text}</Typography.Paragraph>
             </SettingsRow>
           ))}
-          {!memories.data?.length ? (
+          {listedMemories.length === 0 && !learnedRecords?.length ? (
             <SettingsRow>
               <Typography.Paragraph className="text-grouped-secondary">
                 {t("mobile.agent.info.noMemories")}
@@ -332,10 +383,10 @@ export function AgentInformation({
           </SettingsRow>
         </InformationSection>
       ) : null}
-      {section === "memories" && canArchive && available ? (
+      {section === "memories" && canArchive && available && (!learnedRecords || listedArchive.length > 0) ? (
         <SettingsSection footer={t("mobile.agent.info.memory.archiveFooter")}>
           <SettingsRow
-            value={archivedMemories.data ? format.number(archivedMemories.data.length) : undefined}
+            value={archivedMemories.data ? format.number(listedArchive.length) : undefined}
             onPress={() =>
               router.push({
                 pathname: "/agent-info/[agentId]/archived-memories",
@@ -349,7 +400,7 @@ export function AgentInformation({
       ) : null}
       {section === "archived-memories" ? (
         <InformationSection kind="archived-memories" list available={available} {...archivedLoad}>
-          {archivedMemories.data?.map((memory) => (
+          {listedArchive.map((memory) => (
             <SettingsRow
               key={memory.id}
               supportingText={t("mobile.agent.info.memory.archivedAt", {
@@ -365,7 +416,7 @@ export function AgentInformation({
               <Typography.Paragraph numberOfLines={2}>{memory.text}</Typography.Paragraph>
             </SettingsRow>
           ))}
-          {!archivedMemories.data?.length ? (
+          {listedArchive.length === 0 ? (
             <SettingsRow>
               <Typography.Paragraph className="text-grouped-secondary">
                 {t("mobile.agent.info.noArchivedMemories")}
@@ -376,9 +427,17 @@ export function AgentInformation({
       ) : null}
       {section === "routines" ? (
         <InformationSection kind="routines" list available={available} {...routineLoad}>
+          {daily.query.isError ? (
+            <RetryLine
+              message={t("mobile.dailyLife.loadFailed")}
+              retrying={daily.query.isFetching}
+              onRetry={() => void daily.query.refetch()}
+            />
+          ) : null}
           <AgentRoutines
             agent={agent}
             routines={allRoutines}
+            eventRoutines={daily.routines}
             queryKey={queryKeys.agentRecord(queryScope, agent.serverId, agent.id, "routines")}
           />
         </InformationSection>
@@ -460,6 +519,24 @@ export function AgentInformation({
           </RecordSection>
         )
       ) : null}
+      {section === "learned-record" ? (
+        <RecordSection
+          kind="learned-record"
+          available={available}
+          pending={learnedRecord.isPending}
+          failed={learnedRecord.isError}
+          retrying={learnedRecord.isFetching}
+          retry={() => void learnedRecord.refetch()}
+        >
+          {learnedRecord.data ? (
+            <LearnedRecordView
+              agent={agent}
+              details={learnedRecord.data}
+              available={available && !learnedRecord.isError}
+            />
+          ) : null}
+        </RecordSection>
+      ) : null}
       {section === "archived-memory" ? (
         <RecordSection kind="archived-memory" available={available} {...archivedLoad}>
           {archivedMemory ? (
@@ -478,10 +555,17 @@ export function AgentInformation({
       ) : null}
       {section === "routine" ? (
         !recordId ? (
-          <RoutineEditor agent={agent} available={available} />
+          <NewAgentRoutine agent={agent} available={available} />
         ) : (
           <RecordSection kind="routine" available={available} {...routineLoad}>
-            {shownRoutines.some((item) => item.id === recordId) ? (
+            {dailyRoutine ? (
+              <EventRoutineEditor
+                key={recordId}
+                agent={agent}
+                available={available && !daily.query.isError}
+                routine={dailyRoutine}
+              />
+            ) : shownRoutines.some((item) => item.id === recordId) ? (
               <RoutineEditor
                 key={recordId}
                 agent={agent}

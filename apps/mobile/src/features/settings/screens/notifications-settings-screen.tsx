@@ -169,7 +169,7 @@ export function NotificationsSettingsScreen() {
           <Typography.Paragraph>{t("mobile.settings.notifications.sound")}</Typography.Paragraph>
         </SettingsRow>
       </SettingsSection>
-      {isAndroid && !agentLiveActivity() ? null : (
+      {!agentLiveActivity() ? null : (
         <SettingsSection
           title={t(isAndroid ? "mobile.settings.liveUpdates.title" : "mobile.settings.liveActivities.title")}
           failure={liveActivitiesFailure.failure}

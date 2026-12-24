@@ -79,6 +79,14 @@ export const messages = {
   "error.import.transferMemberPreferencesSkipped": {
     other: "{count} 人のメンバーの選択を保存できませんでした。",
   },
+  "error.import.transferForgottenPasswords": {
+    other:
+      "忘れるよう指示されたパスワード {count} 件がファイルにないため、このサーバーでは隠されません。これらのパスワードを変更してください。",
+  },
+  "error.import.transferPasswordUnreadable":
+    "忘れるよう指示されたパスワードを読み取れないため、ファイルから除外できません。OpenBot を再起動して、もう一度お試しください。",
+  "error.import.transferLearnedLater":
+    "学習した内容はまだ揃っていません。残りは OpenBot が自動で追加するため、ファイルを再度インポートしないでください。",
   "error.import.transferSharedSkillExists":
     "同じ名前で異なるファイルを持つ共有スキルが、このサーバーにすでにあります。",
   "error.import.transferServerPreferencesSkipped": {

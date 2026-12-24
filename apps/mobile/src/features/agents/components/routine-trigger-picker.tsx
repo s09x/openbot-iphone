@@ -11,9 +11,9 @@ import { useCSSVariable } from "uniwind";
 import { SettingsRow } from "@/features/settings/components/settings-content";
 import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
-import { AlarmClock, Check, ChevronsDownUp, ChevronsUpDown, Webhook } from "@/shared/ui/icons";
+import { AlarmClock, Check, ChevronsDownUp, ChevronsUpDown, Webhook, Zap } from "@/shared/ui/icons";
 
-export type RoutineTriggerChoice = RoutineDraftKind | "webhook";
+export type RoutineTriggerChoice = RoutineDraftKind | "webhook" | "event";
 
 export const TRIGGER_TEXT = {
   once: { title: "mobile.agent.record.repeat.once", description: "mobile.agent.trigger.onceDescription" },
@@ -23,11 +23,12 @@ export const TRIGGER_TEXT = {
   monthly: { title: "mobile.agent.record.repeat.monthly", description: "mobile.agent.trigger.monthlyDescription" },
   yearly: { title: "mobile.agent.record.repeat.yearly", description: "mobile.agent.trigger.yearlyDescription" },
   custom: { title: "mobile.agent.trigger.custom", description: "mobile.agent.trigger.customDescription" },
+  event: { title: "mobile.dailyLife.trigger.title", description: "mobile.dailyLife.trigger.description" },
   webhook: { title: "mobile.agent.record.trigger.webhook", description: "mobile.agent.trigger.webhookDescription" },
 } as const satisfies Record<RoutineTriggerChoice, { title: MobileTextKey; description: MobileTextKey }>;
 
 function TriggerIcon({ choice, color }: { choice: RoutineTriggerChoice; color: string }) {
-  const Icon = choice === "webhook" ? Webhook : AlarmClock;
+  const Icon = choice === "webhook" ? Webhook : choice === "event" ? Zap : AlarmClock;
   return <Icon size={20} color={color} />;
 }
 
@@ -48,12 +49,14 @@ export function GroupLabel({ children }: { children: string }) {
 export function RoutineTriggerPicker({
   value,
   webhook,
+  event = false,
   once = false,
   disabled,
   onSelect,
 }: {
   value: RoutineTriggerChoice;
   webhook: boolean;
+  event?: boolean;
   once?: boolean;
   disabled: boolean;
   onSelect: (choice: RoutineTriggerChoice) => void;
@@ -103,6 +106,7 @@ export function RoutineTriggerPicker({
           <Divider />
           <GroupLabel>{t("mobile.agent.record.schedule")}</GroupLabel>
           {(once ? ROUTINE_DRAFT_KIND_VALUES : ROUTINE_SAVED_DRAFT_KIND_VALUES).map(option)}
+          {event ? option("event") : null}
           {webhook ? (
             <>
               <Divider />

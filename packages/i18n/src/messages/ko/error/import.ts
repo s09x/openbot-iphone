@@ -84,6 +84,13 @@ export const messages = {
   "error.import.transferMemberPreferencesSkipped": {
     other: "멤버 {count}명의 선택을 저장할 수 없었어요.",
   },
+  "error.import.transferForgottenPasswords": {
+    other: "잊도록 한 비밀번호 {count}개가 파일에 없어서 이 서버에서 숨기지 않아요. 해당 비밀번호를 변경하세요.",
+  },
+  "error.import.transferPasswordUnreadable":
+    "잊도록 한 비밀번호를 읽을 수 없어서 파일에서 뺄 수 없어요. OpenBot을 다시 시작한 후 다시 시도하세요.",
+  "error.import.transferLearnedLater":
+    "학습한 내용이 아직 완전하지 않아요. 나머지는 OpenBot이 알아서 추가하니 파일을 다시 가져오지 마세요.",
   "error.import.transferSharedSkillExists": "이름이 같고 파일이 다른 공유 스킬이 이 서버에 이미 있어요.",
   "error.import.transferServerPreferencesSkipped": {
     other: "파일의 서버 환경설정 {count}개가 여기서 유효하지 않아 가져오지 않아요.",

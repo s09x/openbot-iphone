@@ -452,6 +452,8 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "คำตอบไม่ตรงกับคำถามที่ใช้งานอยู่",
   "error.backend.uiBlockAnswerInvalid": "คำตอบนี้ไม่ตรงกับบล็อกของเอเจนต์",
   "error.backend.uiBlockActionNotAllowed": "เฉพาะเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลเท่านั้นที่เลือกการดำเนินการนี้ได้",
+  "error.backend.dailyLifeNotAlone": "ตอนนี้ผู้อื่นอ่านแชทนี้ได้ ขอเอเจนต์อีกครั้งในแชทที่มีเพียงคุณอ่านได้",
+  "error.backend.permissionNotYours": "เฉพาะผู้ที่อนุมัติการทำงานนี้เท่านั้นที่ตอบที่นี่ได้",
   "error.backend.approvalInactive": "การอนุมัตินี้ไม่ได้ใช้งานอยู่แล้ว",
   "error.backend.approvalOwnerOnly": "เฉพาะเจ้าของเซิร์ฟเวอร์เท่านั้นที่อนุมัติการดำเนินการนี้ได้",
   "error.backend.feedbackNeedsPhone":

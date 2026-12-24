@@ -418,3 +418,52 @@ index 690d0695c726dd4f260ba3aeb4edb82b9a72cd39..d3fa4e5813687e788229417cf0f5fa93
  };
  
  /**
+diff --git a/ios/Widgets/TimelineProvider.swift b/ios/Widgets/TimelineProvider.swift
+index f339d98..2227f2b 100644
+--- a/ios/Widgets/TimelineProvider.swift
++++ b/ios/Widgets/TimelineProvider.swift
+@@ -8,9 +8,7 @@ public struct WidgetsTimelineProvider: TimelineProvider {
+   public func getSnapshot(
+     in context: Context, completion: @escaping @Sendable (WidgetsTimelineEntry) -> Void
+   ) {
+-    let groupIdentifier =
+-      Bundle.main.object(forInfoDictionaryKey: "ExpoWidgetsAppGroupIdentifier") as? String
+-    guard let groupIdentifier else {
++    guard let groupIdentifier = WidgetsStorage.appGroupIdentifier else {
+       completion(WidgetsTimelineEntry(date: Date(), name: name, props: WidgetsLayoutRegistry.initialProps(for: name), entryIndex: nil))
+       return
+     }
+@@ -23,10 +21,9 @@ public struct WidgetsTimelineProvider: TimelineProvider {
+     in context: Context,
+     completion: @escaping @Sendable (Timeline<WidgetsTimelineEntry>) -> Void
+   ) {
+-    let groupIdentifier =
+-      Bundle.main.object(forInfoDictionaryKey: "ExpoWidgetsAppGroupIdentifier") as? String
+-    guard let groupIdentifier else {
+-      fatalError("Could not get the app group identifier from Info.plist")
++    guard let groupIdentifier = WidgetsStorage.appGroupIdentifier else {
++      completion(Timeline(entries: [placeholder(in: context)], policy: .never))
++      return
+     }
+ 
+     let entries = parseTimeline(identifier: groupIdentifier, name: name, family: context.family)
+diff --git a/ios/WidgetsStorage.swift b/ios/WidgetsStorage.swift
+index 86f9d6c..4e1f5f2 100644
+--- a/ios/WidgetsStorage.swift
++++ b/ios/WidgetsStorage.swift
+@@ -1,6 +1,13 @@
++import Foundation
++
+ public enum WidgetsStorage {
+-  public static var appGroupIdentifier: String? = Bundle.main.object(forInfoDictionaryKey: "ExpoWidgetsAppGroupIdentifier") as? String
+-  static let defaults = UserDefaults(suiteName: appGroupIdentifier)
++  public static var appGroupIdentifier: String? = {
++    if let signed = NSClassFromString("OpenBotAppGroup") as? NSObject.Type {
++      return signed.perform(NSSelectorFromString("identifier"))?.takeUnretainedValue() as? String
++    }
++    return Bundle.main.object(forInfoDictionaryKey: "ExpoWidgetsAppGroupIdentifier") as? String
++  }()
++  static let defaults = appGroupIdentifier.flatMap { UserDefaults(suiteName: $0) }
+ 
+   static func set(_ value: [String: Any], forKey key: String) {
+     guard let defaults else { return }

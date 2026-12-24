@@ -1,11 +1,12 @@
 import { requireOptionalNativeModule } from "expo";
+import { reachesExtensions } from "@/shared/lib/app-group";
 import type { WidgetKit, WidgetKitLoader } from "./widget-kit.types";
 
 let loaded: WidgetKit | null | undefined;
 
 export const widgetKit: WidgetKitLoader = () => {
   if (loaded !== undefined) return loaded;
-  if (!requireOptionalNativeModule("ExpoWidgets")) {
+  if (!reachesExtensions || !requireOptionalNativeModule("ExpoWidgets")) {
     loaded = null;
     return loaded;
   }

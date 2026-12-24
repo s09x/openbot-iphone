@@ -12,19 +12,11 @@ import UIKit
 ///
 /// `plugins/with-share-target.js` puts this file in place of expo-sharing's controller of the same name.
 class ShareIntoViewController: UIViewController {
-  // Only these two crash the extension, because only a wrong config plugin causes them.
   private var hostAppScheme: String {
     guard let scheme = Bundle.main.object(forInfoDictionaryKey: "MainTargetUrlScheme") as? String else {
       fatalError("The share extension has no MainTargetUrlScheme in Info.plist.")
     }
     return scheme
-  }
-
-  private var appGroupId: String {
-    guard let group = Bundle.main.object(forInfoDictionaryKey: "AppGroupId") as? String else {
-      fatalError("The share extension has no AppGroupId in Info.plist.")
-    }
-    return group
   }
 
   private var started = false
@@ -47,8 +39,8 @@ class ShareIntoViewController: UIViewController {
   }
 
   private func start() async {
+    guard let appGroupId = AppGroup.identifier else { return complete() }
     let items = extensionContext?.inputItems as? [NSExtensionItem] ?? []
-    let appGroupId = appGroupId
     payloads = await Task.detached(priority: .userInitiated) {
       await ShareInput.payloads(items, appGroupId: appGroupId)
     }.value
@@ -77,7 +69,7 @@ class ShareIntoViewController: UIViewController {
     model.onOpenApp = { [weak self] in self?.openApp() }
     model.onSend = { [weak self, weak model] choice in
       guard let self, let model else { return }
-      Task { await self.send(choice, model: model, directory: directory, session: session) }
+      Task { await self.send(choice, model: model, directory: directory, session: session, appGroupId: appGroupId) }
     }
     show(ShareView(model: model))
   }
@@ -95,7 +87,8 @@ class ShareIntoViewController: UIViewController {
     _ choice: ShareDirectory.Choice,
     model: ShareModel,
     directory: ShareDirectory,
-    session: ShareSession
+    session: ShareSession,
+    appGroupId: String
   ) async {
     guard sender == nil, let content, let server = directory.servers.first(where: { $0.id == choice.serverId }) else {
       return
@@ -179,7 +172,10 @@ class ShareIntoViewController: UIViewController {
     // The app puts the text payloads in the message field in this order, so the user's words go first.
     let message = model?.message.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     let typed = message.isEmpty ? [] : [SharePayload(type: .text, value: message, mimeType: "text/plain", metadata: nil)]
-    guard let defaults = UserDefaults(suiteName: appGroupId), let encoded = try? JSONEncoder().encode(typed + payloads) else {
+    guard let appGroupId = AppGroup.identifier,
+      let defaults = UserDefaults(suiteName: appGroupId),
+      let encoded = try? JSONEncoder().encode(typed + payloads)
+    else {
       return complete()
     }
     defaults.set(encoded, forKey: SHARE_INTO_DEFAULTS_KEY)

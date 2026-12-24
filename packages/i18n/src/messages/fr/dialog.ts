@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Choisir un dossier de site statique",
   "dialog.chooseAgentFolder": "Choisir un dossier pour {agent}",
   "dialog.chooseChannelFolder": "Choisir un dossier pour {channel}",
+  "dialog.chooseComputerFolder": "Choisissez un dossier que les agents peuvent utiliser sur cet ordinateur",
   "dialog.chooseAgentExclusion": "Choisir un dossier que {agent} ne doit pas modifier",
   "dialog.chooseSkill": "Choisir un dossier ou un fichier ZIP de compétence",
   "dialog.filter.skillPackages": "Paquets de compétences",
