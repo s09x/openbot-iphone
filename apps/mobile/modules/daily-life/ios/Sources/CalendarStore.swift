@@ -1,6 +1,23 @@
 import EventKit
 import Foundation
 
+extension EKEventStore {
+  func permission(for kind: EKEntityType) -> DailyPermission {
+    guard #available(iOS 17.0, *) else { return .unsupported }
+    switch Self.authorizationStatus(for: kind) {
+    case .notDetermined: return calendars(for: kind).isEmpty ? .notAsked : .allowed
+    case .denied, .restricted: return .denied
+    case .writeOnly: return .limited
+    default: return .allowed
+    }
+  }
+
+  func requestAccess(for kind: EKEntityType) async {
+    guard #available(iOS 17.0, *), permission(for: kind) != .allowed else { return }
+    _ = kind == .event ? try? await requestFullAccessToEvents() : try? await requestFullAccessToReminders()
+  }
+}
+
 actor CalendarStore {
   private static let daysBack = 365
   private static let daysAhead = 400
@@ -15,20 +32,9 @@ actor CalendarStore {
     ledger = CopyLedger(store: recorder.store, queue: recorder.queue)
   }
 
-  func permission(_ kind: EKEntityType) -> DailyPermission {
-    guard #available(iOS 17.0, *) else { return .unsupported }
-    switch EKEventStore.authorizationStatus(for: kind) {
-    case .notDetermined: return events.calendars(for: kind).isEmpty ? .notAsked : .allowed
-    case .denied, .restricted: return .denied
-    case .writeOnly: return .limited
-    default: return .allowed
-    }
-  }
+  func permission(_ kind: EKEntityType) -> DailyPermission { events.permission(for: kind) }
 
-  func requestAccess(_ kind: EKEntityType) async {
-    guard #available(iOS 17.0, *) else { return }
-    _ = kind == .event ? try? await events.requestFullAccessToEvents() : try? await events.requestFullAccessToReminders()
-  }
+  func requestAccess(_ kind: EKEntityType) async { await events.requestAccess(for: kind) }
 
   func copyCalendar(chosen: [String]?, complete: Bool) throws {
     let all = events.calendars(for: .event)

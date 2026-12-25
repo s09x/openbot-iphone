@@ -9,6 +9,23 @@ struct PhoneTexts: Codable {
 }
 
 @MainActor
+enum MessagesPermission {
+  static func state() async -> DailyPermission {
+    switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
+    case .notDetermined: return .notAsked
+    case .denied: return .denied
+    case .provisional: return .limited
+    default: return .allowed
+    }
+  }
+
+  static func request() async -> DailyPermission {
+    _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+    return await state()
+  }
+}
+
+@MainActor
 final class MessagesSource: PhoneSource {
   private nonisolated static let prefix = "daily-life:"
   private static let question = "daily-life-question"
@@ -27,19 +44,9 @@ final class MessagesSource: PhoneSource {
     self.texts = texts
   }
 
-  func permission() async -> DailyPermission {
-    switch await center.notificationSettings().authorizationStatus {
-    case .notDetermined: return .notAsked
-    case .denied: return .denied
-    case .provisional: return .limited
-    default: return .allowed
-    }
-  }
+  func permission() async -> DailyPermission { await MessagesPermission.state() }
 
-  func requestPermission(_: HealthAccess) async -> DailyPermission {
-    _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
-    return await permission()
-  }
+  func requestPermission(_: HealthAccess) async -> DailyPermission { await MessagesPermission.request() }
 
   func start(_: PhoneSettings) {
     guard !running else { return }

@@ -55,6 +55,23 @@ enum ContactCopy {
 }
 
 @MainActor
+enum ContactsPermission {
+  static var state: DailyPermission {
+    let status = CNContactStore.authorizationStatus(for: .contacts)
+    if #available(iOS 18.0, *), status == .limited { return .limited }
+    switch status {
+    case .notDetermined: return .notAsked
+    case .authorized: return .allowed
+    default: return .denied
+    }
+  }
+
+  static func request(with contacts: CNContactStore = CNContactStore()) async {
+    _ = try? await contacts.requestAccess(for: .contacts)
+  }
+}
+
+@MainActor
 final class ContactsSource: PhoneSource {
   let source = DailySource.contacts
   private let recorder: Recorder
@@ -68,15 +85,15 @@ final class ContactsSource: PhoneSource {
     ledger = CopyLedger(store: recorder.store, queue: recorder.queue)
   }
 
-  func permission() async -> DailyPermission { Self.permission() }
+  func permission() async -> DailyPermission { ContactsPermission.state }
 
   func requestPermission(_: HealthAccess) async -> DailyPermission {
-    _ = try? await contacts.requestAccess(for: .contacts)
-    return Self.permission()
+    await ContactsPermission.request(with: contacts)
+    return ContactsPermission.state
   }
 
   func start(_: PhoneSettings) {
-    guard Self.permission().usable, observer == nil else { return }
+    guard ContactsPermission.state.usable, observer == nil else { return }
     observer = NotificationCenter.default.addObserver(forName: .CNContactStoreDidChange, object: nil, queue: .main) {
       [weak self] _ in MainActor.assumeIsolated { self?.changed() }
     }
@@ -121,15 +138,5 @@ final class ContactsSource: PhoneSource {
         DailyLifeLog.failed("copy the contacts", error)
       }
     }.value
-  }
-
-  private static func permission() -> DailyPermission {
-    let status = CNContactStore.authorizationStatus(for: .contacts)
-    if #available(iOS 18.0, *), status == .limited { return .limited }
-    switch status {
-    case .notDetermined: return .notAsked
-    case .authorized: return .allowed
-    default: return .denied
-    }
   }
 }

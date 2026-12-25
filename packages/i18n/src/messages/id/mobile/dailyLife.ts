@@ -9,6 +9,7 @@ export const messages = {
   "mobile.dailyLife.server": "Server",
   "mobile.dailyLife.certificate": "Sertifikat app ini berlaku hingga {date}.",
   "mobile.dailyLife.gone": "Entri ini sudah tidak ada.",
+  "mobile.dailyLife.noServer": "Keseharian memerlukan versi baru OpenBot di server Anda.",
   "mobile.dailyLife.phone.title": "iPhone ini",
   "mobile.dailyLife.phone.connect": "Hubungkan ke {name}",
   "mobile.dailyLife.phone.connectTitle": "Hubungkan iPhone ini ke {name}?",
@@ -50,6 +51,18 @@ export const messages = {
     "Belum diatur. Tanpa alamat ini, iPhone tidak dapat mengirim data. Admin server ini dapat mengaturnya.",
   "mobile.dailyLife.address.placeholder": "https://openbot.example.com",
   "mobile.dailyLife.address.empty": "Kosongkan untuk menghapus alamat.",
+  "mobile.dailyLife.permissions.title": "Yang diizinkan iPhone",
+  "mobile.dailyLife.permissions.about":
+    "Agen hanya dapat memakai ini jika iPhone mengizinkannya. Memberi izin tidak mengaktifkan dan tidak mengirim apa pun.",
+  "mobile.dailyLife.permissions.allowAll": "Izinkan semua",
+  "mobile.dailyLife.permissions.later": "Nanti",
+  "mobile.dailyLife.permissions.always": "Selalu dan tepat",
+  "mobile.dailyLife.permissions.whileUsing": "Hanya saat Anda memakai aplikasi. Pilih Selalu di pengaturan iPhone.",
+  "mobile.dailyLife.permissions.healthAsked":
+    "Sudah ditanyakan. iPhone tidak memberi tahu aplikasi apa yang Anda izinkan.",
+  "mobile.dailyLife.permissions.change": "Ketuk satu entri untuk mengubahnya di pengaturan iPhone.",
+  "mobile.dailyLife.permissions.unanswered": "iPhone tidak menanyakan: {sources}",
+
   "mobile.dailyLife.sources.title": "Yang dilaporkan iPhone",
   "mobile.dailyLife.sources.lastValue": "Nilai terakhir {when}",
   "mobile.dailyLife.sources.noValue": "Belum ada nilai",

@@ -1,5 +1,27 @@
 import CoreMotion
-import UIKit
+import Foundation
+
+@MainActor
+enum MotionPermission {
+  static var state: DailyPermission {
+    guard CMMotionActivityManager.isActivityAvailable() else { return .unsupported }
+    switch CMMotionActivityManager.authorizationStatus() {
+    case .notDetermined: return .notAsked
+    case .authorized: return .allowed
+    default: return .denied
+    }
+  }
+
+  static func request() async -> DailyPermission {
+    guard state == .notAsked else { return state }
+    let activities = CMMotionActivityManager()
+    let now = Date()
+    await withCheckedContinuation { done in
+      activities.queryActivityStarting(from: now.addingTimeInterval(-60), to: now, to: .main) { _, _ in done.resume() }
+    }
+    return withExtendedLifetime(activities) { state }
+  }
+}
 
 @MainActor
 final class MotionSource: PhoneSource {
@@ -16,20 +38,9 @@ final class MotionSource: PhoneSource {
     self.recorder = recorder
   }
 
-  func permission() async -> DailyPermission {
-    guard CMMotionActivityManager.isActivityAvailable() else { return .unsupported }
-    switch CMMotionActivityManager.authorizationStatus() {
-    case .notDetermined: return .notAsked
-    case .authorized: return .allowed
-    default: return .denied
-    }
-  }
+  func permission() async -> DailyPermission { MotionPermission.state }
 
-  func requestPermission(_: HealthAccess) async -> DailyPermission {
-    guard await permission() == .notAsked else { return await permission() }
-    _ = await history(from: Date().addingTimeInterval(-60))
-    return await permission()
-  }
+  func requestPermission(_: HealthAccess) async -> DailyPermission { await MotionPermission.request() }
 
   func start(_: PhoneSettings) {
     guard !running, CMMotionActivityManager.authorizationStatus() == .authorized else { return }

@@ -9,6 +9,7 @@ export const messages = {
   "mobile.dailyLife.server": "サーバー",
   "mobile.dailyLife.certificate": "このアプリの証明書は{date}まで有効です。",
   "mobile.dailyLife.gone": "この項目はもう存在しません。",
+  "mobile.dailyLife.noServer": "「日常生活」を使うには、サーバーに新しいバージョンの OpenBot が必要です。",
   "mobile.dailyLife.phone.title": "この iPhone",
   "mobile.dailyLife.phone.connect": "{name} に接続",
   "mobile.dailyLife.phone.connectTitle": "この iPhone を {name} に接続しますか？",
@@ -52,6 +53,18 @@ export const messages = {
     "未設定です。設定しないと iPhone はデータを送信できません。このサーバーの管理者が設定できます。",
   "mobile.dailyLife.address.placeholder": "https://openbot.example.com",
   "mobile.dailyLife.address.empty": "アドレスを削除するには、空のままにしてください。",
+  "mobile.dailyLife.permissions.title": "iPhone が許可している内容",
+  "mobile.dailyLife.permissions.about":
+    "エージェントは、iPhone で許可されたものだけを使えます。許可しても、何もオンにならず、何も送信されません。",
+  "mobile.dailyLife.permissions.allowAll": "すべて許可",
+  "mobile.dailyLife.permissions.later": "後で",
+  "mobile.dailyLife.permissions.always": "常に許可・正確な位置",
+  "mobile.dailyLife.permissions.whileUsing":
+    "アプリの使用中のみ許可されています。iPhone の設定で「常に」を選んでください。",
+  "mobile.dailyLife.permissions.healthAsked": "確認済みです。何を許可したかは、iPhone からアプリに伝えられません。",
+  "mobile.dailyLife.permissions.change": "項目をタップすると、iPhone の設定で変更できます。",
+  "mobile.dailyLife.permissions.unanswered": "iPhone で確認されなかった項目: {sources}",
+
   "mobile.dailyLife.sources.title": "iPhone が報告する内容",
   "mobile.dailyLife.sources.lastValue": "最新の値: {when}",
   "mobile.dailyLife.sources.noValue": "まだ値がありません",

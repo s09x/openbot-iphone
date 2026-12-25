@@ -1,3 +1,4 @@
+const VERSION = "1.4.100";
 const LEFT_OUT = ["./plugins/with-update-channel", "./plugins/with-wear-app", "./plugins/with-watch-targets"];
 const EXTENSIONS = ["./plugins/with-widget-intents", "expo-widgets", "./plugins/with-notification-service"];
 const hasExtensions = process.env.OPENBOT_OWN_BUILD_EXTENSIONS === "1";
@@ -20,6 +21,7 @@ function ownPlugin(plugin) {
 /** @param {import('expo/config').ExpoConfig} config */
 module.exports.withoutOpenBotServices = ({ runtimeVersion: _runtimeVersion, ...config }) => ({
   ...config,
+  version: VERSION,
   ios: { ...config.ios, infoPlist: { ...config.ios?.infoPlist, OpenBotPrivateStorage: !hasExtensions } },
   updates: { enabled: false },
   plugins: config.plugins?.flatMap(ownPlugin),

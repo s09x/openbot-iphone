@@ -853,10 +853,12 @@ App Store. Set it for `expo prebuild` and for the build. Without it, the app is 
 | Part | In an own build |
 | --- | --- |
 | Native project (`own-build.config.js`) | No over-the-air updates, no Watch app and complication, no CarPlay, no Android Auto and no Wear OS app. |
+| Version (`own-build.config.js`) | An own number that is higher than the one of the store app, so the two can be told apart. |
 | Extensions | No widgets, no Live Activities, no share sheet and no notification extension. |
 | Store version (`src/shared/lib/mobile-features.ts`) | No version list, store hint or minimum version. The browser, billing and cloud servers are on. |
 | Rating question | Off. |
-| Push of OpenBot | The app does not ask for notifications at the start, gives no push token to a server and writes no notification keys. |
+| Permissions of iOS | After the sign-in a sheet asks once for everything that Daily life can use (`src/features/daily-life/allow-phone-opener.tsx`). |
+| Push of OpenBot | The app gives no push token to a server and writes no notification keys. |
 
 The extensions need an App Group, and other apps with the same certificate can read that group. So the app keeps the data of the
 extensions, which the shortcuts also use, in its private storage (`modules/app-group`). `OPENBOT_OWN_BUILD_EXTENSIONS=1` at

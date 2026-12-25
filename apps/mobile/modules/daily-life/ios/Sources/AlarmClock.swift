@@ -58,6 +58,16 @@ enum AlarmSystem {
     return NoAlarmClock()
   }()
 
+  static var permission: DailyPermission {
+    if #available(iOS 26.1, *) { return AlarmClock.permission }
+    return .unsupported
+  }
+
+  static func requestPermission() async -> DailyPermission {
+    if #available(iOS 26.1, *) { _ = try? await AlarmManager.shared.requestAuthorization() }
+    return permission
+  }
+
   static func removeAll() throws -> [AlarmData] {
     try current.ringTimes().compactMap { id, at in
       try current.remove(id)
@@ -77,15 +87,9 @@ final class AlarmSource: PhoneSource {
     book = AlarmBook(recorder: recorder, system: AlarmSystem.current)
   }
 
-  func permission() async -> DailyPermission {
-    if #available(iOS 26.1, *) { return AlarmClock.permission }
-    return .unsupported
-  }
+  func permission() async -> DailyPermission { AlarmSystem.permission }
 
-  func requestPermission(_: HealthAccess) async -> DailyPermission {
-    if #available(iOS 26.1, *) { _ = try? await AlarmManager.shared.requestAuthorization() }
-    return await permission()
-  }
+  func requestPermission(_: HealthAccess) async -> DailyPermission { await AlarmSystem.requestPermission() }
 
   func start(_: PhoneSettings) {
     guard watching == nil, #available(iOS 26.1, *), AlarmClock.permission == .allowed else { return }

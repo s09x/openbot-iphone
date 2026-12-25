@@ -9,6 +9,7 @@ export const messages = {
   "mobile.dailyLife.server": "Serveur",
   "mobile.dailyLife.certificate": "Le certificat de cette app est valable jusqu’au {date}.",
   "mobile.dailyLife.gone": "Cette entrée n’existe plus.",
+  "mobile.dailyLife.noServer": "Quotidien a besoin de la nouvelle version d’OpenBot sur votre serveur.",
   "mobile.dailyLife.phone.title": "Cet iPhone",
   "mobile.dailyLife.phone.connect": "Connecter à {name}",
   "mobile.dailyLife.phone.connectTitle": "Connecter cet iPhone à {name} ?",
@@ -52,6 +53,18 @@ export const messages = {
     "Non définie. Sans elle, l’iPhone ne peut pas envoyer de données. Un admin de ce serveur peut la définir.",
   "mobile.dailyLife.address.placeholder": "https://openbot.example.com",
   "mobile.dailyLife.address.empty": "Laissez vide pour retirer l’adresse.",
+  "mobile.dailyLife.permissions.title": "Ce que l’iPhone autorise",
+  "mobile.dailyLife.permissions.about":
+    "Les agents ne peuvent utiliser ces éléments que si l’iPhone l’autorise. Autoriser n’active rien et n’envoie rien.",
+  "mobile.dailyLife.permissions.allowAll": "Tout autoriser",
+  "mobile.dailyLife.permissions.later": "Plus tard",
+  "mobile.dailyLife.permissions.always": "Toujours et exacte",
+  "mobile.dailyLife.permissions.whileUsing":
+    "Seulement quand vous utilisez l’app. Choisissez « Toujours » dans les réglages de l’iPhone.",
+  "mobile.dailyLife.permissions.healthAsked": "Demandé. L’iPhone n’indique pas à l’app ce que vous avez autorisé.",
+  "mobile.dailyLife.permissions.change": "Touchez un élément pour le modifier dans les réglages de l’iPhone.",
+  "mobile.dailyLife.permissions.unanswered": "L’iPhone n’a pas demandé pour : {sources}",
+
   "mobile.dailyLife.sources.title": "Ce que l’iPhone transmet",
   "mobile.dailyLife.sources.lastValue": "Dernière valeur {when}",
   "mobile.dailyLife.sources.noValue": "Pas encore de valeur",

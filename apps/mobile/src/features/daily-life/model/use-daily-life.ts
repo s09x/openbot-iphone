@@ -1,4 +1,5 @@
 import type { DailyLifeState } from "@openbot/contracts/daily-life";
+import type { MobileTextKey } from "@openbot/i18n/mobile";
 import type { DailyLifeCalls } from "@openbot/team-client/daily-life-requests";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Effect } from "effect";
@@ -11,6 +12,7 @@ import {
 } from "@/features/workspace/context/mobile-workspace-context";
 import { queryKeys } from "@/features/workspace/model/query-keys";
 import { serverRowState } from "@/features/workspace/model/server-row-state";
+import { showsOnline } from "@/features/workspace/model/server-status";
 import { haptics } from "@/shared/lib/haptics";
 import { useSaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
@@ -36,6 +38,15 @@ export function useDailyLifeServers(): DailyLifeServer[] {
       }),
     (before, after) => JSON.stringify(before) === JSON.stringify(after),
   );
+}
+
+export function useMissingServerText(): MobileTextKey {
+  return useMobileWorkspaceSelector(({ servers, knownServerChecks }) => {
+    const isUnknown =
+      servers.length > 0 && servers.every((server) => !showsOnline(server) && !knownServerChecks(server.id));
+    if (!isUnknown) return "mobile.dailyLife.noServer";
+    return servers.some(({ state }) => state === "connecting") ? "common.connecting" : "mobile.dailyLife.offline";
+  });
 }
 
 export function useDailyAccount(): string {

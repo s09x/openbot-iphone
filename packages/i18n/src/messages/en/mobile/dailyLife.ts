@@ -8,6 +8,7 @@ export const messages = defineMessages("mobile.dailyLife", {
   "mobile.dailyLife.server": "Server",
   "mobile.dailyLife.certificate": "The certificate of this app is valid until {date}.",
   "mobile.dailyLife.gone": "This entry does not exist anymore.",
+  "mobile.dailyLife.noServer": "Daily life needs the new version of OpenBot on your server.",
 
   "mobile.dailyLife.phone.title": "This iPhone",
   "mobile.dailyLife.phone.connect": "Connect to {name}",
@@ -51,6 +52,17 @@ export const messages = defineMessages("mobile.dailyLife", {
     "Not set. Without it the iPhone cannot send data. An admin of this server can set it.",
   "mobile.dailyLife.address.placeholder": "https://openbot.example.com",
   "mobile.dailyLife.address.empty": "Leave empty to remove the address.",
+
+  "mobile.dailyLife.permissions.title": "What the iPhone allows",
+  "mobile.dailyLife.permissions.about":
+    "Agents can use this only if the iPhone allows it. Allowing turns nothing on and sends nothing.",
+  "mobile.dailyLife.permissions.allowAll": "Allow all",
+  "mobile.dailyLife.permissions.later": "Later",
+  "mobile.dailyLife.permissions.always": "Always and precise",
+  "mobile.dailyLife.permissions.whileUsing": "Only while you use the app. Choose Always in the iPhone settings.",
+  "mobile.dailyLife.permissions.healthAsked": "Asked. The iPhone does not tell the app what you allowed.",
+  "mobile.dailyLife.permissions.change": "Tap an entry to change it in the iPhone settings.",
+  "mobile.dailyLife.permissions.unanswered": "The iPhone did not ask about: {sources}",
 
   "mobile.dailyLife.sources.title": "What the iPhone reports",
   "mobile.dailyLife.sources.lastValue": "Last value {when}",

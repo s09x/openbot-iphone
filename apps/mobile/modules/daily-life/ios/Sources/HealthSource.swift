@@ -1,12 +1,12 @@
 import Foundation
 import HealthKit
-import OpenBotHealth
 import UIKit
 
 @MainActor
 final class HealthSource: PhoneSource {
   let source = DailySource.health
   private let store = HKHealthStore()
+  private let access: HealthPermission
   private let recorder: Recorder
   private let copy: HealthCopy
   private var observers: [String: HKObserverQuery] = [:]
@@ -17,46 +17,19 @@ final class HealthSource: PhoneSource {
   init(recorder: Recorder) {
     self.recorder = recorder
     copy = HealthCopy(store: store, recorder: recorder)
+    access = HealthPermission(store: store)
+    if recorder.store.fact(.askedForMedications) == true { HealthPermission.askedForMedications = true }
   }
 
-  func permission() async -> DailyPermission {
-    guard HKHealthStore.isHealthDataAvailable() else { return .unsupported }
-    let chosen = types.isEmpty ? ["steps"] : types
-    let asked = await asked(among: chosen)
-    return asked.isEmpty ? .notAsked : asked.count == chosen.count ? .allowed : .limited
+  func permission() async -> DailyPermission { await access.state(of: types) }
+
+  func requestPermission(_ health: HealthAccess) async -> DailyPermission {
+    await access.request(health)
+    return await permission()
   }
 
   func hasAsked(for names: [String]) async -> Bool {
-    await asked(among: names).count == names.count
-  }
-
-  private func asked(among names: [String]) async -> [String] {
-    var asked: [String] = []
-    for name in names {
-      guard let type = Self.askedTogether(name) else {
-        if recorder.store.fact(.askedForMedications) == true { asked.append(name) }
-        continue
-      }
-      let status = try? await store.statusForAuthorizationRequest(toShare: [], read: [type])
-      if status == .unnecessary { asked.append(name) }
-    }
-    return asked
-  }
-
-  func requestPermission(_ health: HealthAccess) async -> DailyPermission {
-    guard HKHealthStore.isHealthDataAvailable() else { return .unsupported }
-    var read: Set<HKObjectType> = Set(health.read.compactMap(Self.askedTogether))
-    if health.read.contains(HealthSamples.workouts) { read.formUnion(HealthCatalog.readTypes([HealthSamples.workouts])) }
-    do {
-      try await store.requestAuthorization(toShare: HealthCatalog.shareTypes(health.write), read: read)
-      if #available(iOS 26.0, *), health.read.contains(HealthSamples.medications) {
-        try await store.requestPerObjectReadAuthorization(for: .userAnnotatedMedicationType(), predicate: nil)
-        try recorder.store.set(.askedForMedications, true)
-      }
-    } catch {
-      DailyLifeLog.failed("ask for Health", error)
-    }
-    return await permission()
+    await access.asked(among: names).count == names.count
   }
 
   func start(_ settings: PhoneSettings) {
@@ -73,7 +46,7 @@ final class HealthSource: PhoneSource {
       ) { [weak self] _ in MainActor.assumeIsolated { self?.collectWaiting() } }
     }
     Task {
-      for name in await asked(among: types) where types.contains(name) && observers[name] == nil { watch(name) }
+      for name in await access.asked(among: types) where types.contains(name) && observers[name] == nil { watch(name) }
     }
   }
 
@@ -159,9 +132,5 @@ final class HealthSource: PhoneSource {
     let names = waitingForUnlock
     waitingForUnlock = []
     for name in names { Task { await collect(name) } }
-  }
-
-  private static func askedTogether(_ name: String) -> HKSampleType? {
-    name == HealthSamples.medications ? nil : HealthSamples.type(name)
   }
 }

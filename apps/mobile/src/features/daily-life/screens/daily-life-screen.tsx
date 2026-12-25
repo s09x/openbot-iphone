@@ -19,16 +19,19 @@ import {
   DailyEndedSection,
   DailyOtherPhoneSection,
 } from "../components/daily-connection-section";
-import { DailyNoteRow, DailyPickerRow } from "../components/daily-rows";
+import { DailyActionRow, DailyNoteRow, DailyPickerRow } from "../components/daily-rows";
 import { DailySourcesSection } from "../components/daily-sources-section";
+import { PhonePermissionsSection } from "../components/phone-permissions-section";
 import { type DailyLifeStatus, usePairing, usePhoneStatus } from "../model/phone-status";
 import {
   type DailyLifeServer,
   useCachedDailyLife,
   useDailyLifeServers,
   useDailyLifeState,
+  useMissingServerText,
 } from "../model/use-daily-life";
 import { isThisPhone } from "../model/use-phone-connection";
+import { usePhonePermissions } from "../model/use-phone-permissions";
 
 export function DailyLifeScreen() {
   const { t, format } = useText();
@@ -50,7 +53,10 @@ export function DailyLifeScreen() {
       ) : null}
       {server ? (
         <ServerDailyLife key={server.id} server={server} servers={servers} status={status} onChoose={setChosen} />
-      ) : null}
+      ) : (
+        <MissingServer />
+      )}
+      {status?.supported ? <PhonePermissions /> : null}
       {status && connectedId !== null ? <OwnAlarms serverId={connectedId} status={status} /> : null}
       {ownBuild && signatureExpires !== null ? (
         <SettingsNote>
@@ -60,6 +66,38 @@ export function DailyLifeScreen() {
         </SettingsNote>
       ) : null}
     </SettingsContent>
+  );
+}
+
+function MissingServer() {
+  const { t } = useText();
+  const key = useMissingServerText();
+  return (
+    <SettingsSection>
+      <DailyNoteRow>{t(key)}</DailyNoteRow>
+    </SettingsSection>
+  );
+}
+
+function PhonePermissions() {
+  const { t } = useText();
+  const { status, asking, unanswered, canAsk, allowAll } = usePhonePermissions();
+  if (!status) return null;
+  return (
+    <PhonePermissionsSection
+      title={t("mobile.dailyLife.permissions.title")}
+      about={canAsk ? t("mobile.dailyLife.permissions.about") : undefined}
+      status={status}
+      unanswered={unanswered}
+    >
+      {canAsk ? (
+        <DailyActionRow
+          label={t("mobile.dailyLife.permissions.allowAll")}
+          disabled={asking}
+          onPress={() => void allowAll()}
+        />
+      ) : null}
+    </PhonePermissionsSection>
   );
 }
 

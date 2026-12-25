@@ -22,6 +22,7 @@ import {
   requestComposerFocus,
   requestComposerText,
 } from "@/features/chat/model/composer-requests";
+import { AllowPhoneOpener } from "@/features/daily-life/allow-phone-opener";
 import { DailyLifeSync } from "@/features/daily-life/daily-life-sync";
 import { setLiveActivityNavigator } from "@/features/live-activity/model/live-activity-link";
 import { HomeOnboardingProvider, useHomeOnboarding } from "@/features/onboarding/context/home-onboarding-context";
@@ -486,6 +487,7 @@ function AuthenticatedStack() {
       <ShortcutVoiceCallStarter openChat={openFromOutside} />
       {isAndroid ? <AssistantLauncher openChat={openFromOutside} /> : null}
       <ExtensionSignInOpener />
+      <AllowPhoneOpener />
       <Stack
         screenOptions={(props) => ({
           ...(isDrawerPage(drawerRoutePath(props.route.name), props.route.params)
@@ -637,6 +639,7 @@ function AuthenticatedStack() {
         <Stack.Screen name="queued-messages" options={formSheet([0.85])} />
         <Stack.Screen name="channel-waits" options={formSheet([0.85])} />
         <Stack.Screen name="vault-request" options={formSheet([0.85])} />
+        <Stack.Screen name="allow-iphone" options={formSheet([0.85])} />
         <Stack.Screen name="extension-sign-in" options={formSheet([0.85])} />
         <Stack.Screen name="turn-thinking" options={formSheet([0.85])} />
         <Stack.Screen name="subagent" options={formSheet([0.85])} />

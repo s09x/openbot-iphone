@@ -128,8 +128,6 @@ final class PairedLife: RoutineWorld {
     return permissions
   }
 
-  var hasApproximateLocation: Bool { location.isApproximate }
-
   private func networkChanged(_ isOnline: Bool) {
     if isOnline, !self.isOnline { rhythm.now() }
     self.isOnline = isOnline

@@ -120,6 +120,10 @@ enum StatusRecord {
           "lastValueAt": status.lastValues[source].map(Instant.text),
         ]
       },
+      "systemPermissions": status.systemPermissions.map {
+        ["source": $0.source.rawValue, "permission": $0.permission.rawValue]
+      },
+      "alwaysLocation": status.alwaysLocation.rawValue,
       "approximateLocation": status.approximateLocation,
       "backgroundRefreshOff": status.backgroundRefreshOff,
       "alarms": status.alarms.map(alarm),

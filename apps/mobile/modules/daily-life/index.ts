@@ -14,6 +14,11 @@ export interface DailyLifeSourceStatus {
   lastValueAt: string | null;
 }
 
+export interface DailyLifeSystemPermission {
+  source: DailySource;
+  permission: DailyPermission;
+}
+
 export type PhoneAlarmStatus = Omit<DailyAlarm, "onPhone">;
 
 export interface DailyLifeEnded {
@@ -32,6 +37,8 @@ export interface DailyLifeStatus {
   failure: "noAddress" | "offline" | "clock" | "refused" | "server" | null;
   waitingEvents: number;
   sources: DailyLifeSourceStatus[];
+  systemPermissions: DailyLifeSystemPermission[];
+  alwaysLocation: DailyPermission;
   approximateLocation: boolean;
   backgroundRefreshOff: boolean;
   alarms: PhoneAlarmStatus[];
@@ -75,6 +82,8 @@ const NOTHING: DailyLifeStatus = {
   failure: null,
   waitingEvents: 0,
   sources: [],
+  systemPermissions: [],
+  alwaysLocation: "unsupported",
   approximateLocation: false,
   backgroundRefreshOff: false,
   alarms: [],

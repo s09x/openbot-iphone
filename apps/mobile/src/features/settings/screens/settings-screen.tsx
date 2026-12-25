@@ -4,7 +4,6 @@ import { Typography } from "heroui-native";
 import { useCallback } from "react";
 import { mobileUserName } from "@/features/auth/api/mobile-user-name";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
-import { usePhoneStatus } from "@/features/daily-life/model/phone-status";
 import { useDailyLifeServers } from "@/features/daily-life/model/use-daily-life";
 import { useFollowUpServers } from "@/features/servers/model/use-follow-ups";
 import { CreditStar } from "@/features/settings/components/credit-star";
@@ -41,13 +40,13 @@ import {
   Vibrate,
   WandSparkles,
 } from "@/shared/ui/icons";
+import { dailyLife } from "../../../../modules/daily-life";
 
 const CREDITS_FRESH_MS = 30_000;
 
 export function SettingsScreen() {
   const followUps = useFollowUpServers().length > 0;
-  const dailyLife = useDailyLifeServers().length > 0;
-  const phone = usePhoneStatus();
+  const dailyLifeServers = useDailyLifeServers().length > 0;
   const { session } = useMobileSession();
   const text = useText();
   const { t, format } = text;
@@ -155,7 +154,7 @@ export function SettingsScreen() {
             <Typography.Paragraph>{t("followUps.title")}</Typography.Paragraph>
           </SettingsRow>
         ) : null}
-        {dailyLife || phone?.serverId || phone?.ended ? (
+        {dailyLifeServers || dailyLife.supported ? (
           <SettingsRow leading={<RowIcon icon={House} />} onPress={() => router.push("/settings/daily-life")}>
             <Typography.Paragraph>{t("daily.title")}</Typography.Paragraph>
           </SettingsRow>

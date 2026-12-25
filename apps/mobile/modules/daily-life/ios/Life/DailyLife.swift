@@ -10,6 +10,8 @@ struct DailyLifeStatus {
   let settings: PhoneSettings?
   let permissions: [SourcePermission]
   let lastValues: [DailySource: Date]
+  let systemPermissions: [SourcePermission]
+  let alwaysLocation: DailyPermission
   let approximateLocation: Bool
   let backgroundRefreshOff: Bool
   let alarms: [AlarmData]
@@ -28,6 +30,7 @@ public final class DailyLife {
   private let endedNote: EndedNote
   private let pace: RefreshPace
   private let transport = PhoneTransport()
+  private lazy var permissions = PhonePermissions()
   private var life: PairedLife?
   private var launchedByLocation = false
   private var waitingForUnlock: NSObjectProtocol?
@@ -110,7 +113,10 @@ public final class DailyLife {
   }
 
   func requestPermission(_ source: DailySource, _ health: HealthAccess) async -> DailyPermission {
-    await life?.requestPermission(source, health) ?? .notAsked
+    if let life { return await life.requestPermission(source, health) }
+    let permission = await permissions.request(source, health)
+    onChange?()
+    return permission
   }
 
   func removeAlarm(_ id: String) async throws {
@@ -167,15 +173,17 @@ public final class DailyLife {
 
   func status() async -> DailyLifeStatus {
     let store = life?.store
-    let permissions = await life?.permissions() ?? []
+    let sourcePermissions = await life?.permissions() ?? []
+    let systemPermissions = await permissions.states()
     let values = DailySource.allCases.compactMap { source in
       store?.fact(.lastValue(source), as: Date.self).map { (source, $0) }
     }
     return DailyLifeStatus(
       pairing: store?.pairing, lastContactAt: store?.fact(.lastContactAt), failure: store?.fact(.failure),
       waitingEvents: store.flatMap { try? EventQueue(store: $0).count() } ?? 0, settings: store?.settings,
-      permissions: permissions, lastValues: Dictionary(uniqueKeysWithValues: values),
-      approximateLocation: life?.hasApproximateLocation ?? false,
+      permissions: sourcePermissions, lastValues: Dictionary(uniqueKeysWithValues: values),
+      systemPermissions: systemPermissions, alwaysLocation: permissions.always,
+      approximateLocation: permissions.isApproximate,
       backgroundRefreshOff: UIApplication.shared.backgroundRefreshStatus != .available,
       alarms: await (try? life?.alarms.book.alarms()) ?? [], ended: endedNote.read())
   }

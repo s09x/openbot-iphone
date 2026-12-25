@@ -1,5 +1,5 @@
 import CoreLocation
-import UIKit
+import Foundation
 
 @MainActor
 final class LocationSource: NSObject, PhoneSource, @preconcurrency CLLocationManagerDelegate {
@@ -21,12 +21,12 @@ final class LocationSource: NSObject, PhoneSource, @preconcurrency CLLocationMan
   private let pace: RefreshPace
   private let see: (Sighting) -> Void
   private let movesNow: () -> Bool?
+  private let access = LocationPermission()
   private let manager = CLLocationManager()
   private var running = false
   private var relaunched: Bool
   private var latest: Fix?
   private var waiting: [UUID: Waiting] = [:]
-  private var authorizationChanged: (() -> Void)?
 
   init(
     recorder: Recorder, pace: RefreshPace, launchedByLocation: Bool, movesNow: @escaping () -> Bool?,
@@ -41,32 +41,11 @@ final class LocationSource: NSObject, PhoneSource, @preconcurrency CLLocationMan
     manager.delegate = self
   }
 
-  var isApproximate: Bool { manager.accuracyAuthorization == .reducedAccuracy }
   var runsAllDay: Bool { running && manager.authorizationStatus == .authorizedAlways }
 
-  func permission() async -> DailyPermission {
-    switch manager.authorizationStatus {
-    case .notDetermined: return .notAsked
-    case .authorizedAlways:
-      return isApproximate || UIApplication.shared.backgroundRefreshStatus != .available ? .limited : .allowed
-    case .authorizedWhenInUse: return .limited
-    default: return .denied
-    }
-  }
+  func permission() async -> DailyPermission { access.state }
 
-  func requestPermission(_: HealthAccess) async -> DailyPermission {
-    if manager.authorizationStatus == .notDetermined {
-      await withCheckedContinuation { done in
-        authorizationChanged = { done.resume() }
-        manager.requestWhenInUseAuthorization()
-      }
-    }
-    if manager.authorizationStatus == .authorizedWhenInUse {
-      manager.requestAlwaysAuthorization()
-      await SystemPrompt.finished()
-    }
-    return await permission()
-  }
+  func requestPermission(_: HealthAccess) async -> DailyPermission { await access.request() }
 
   func start(_: PhoneSettings) {
     guard manager.authorizationStatus == .authorizedAlways || manager.authorizationStatus == .authorizedWhenInUse
@@ -147,8 +126,6 @@ final class LocationSource: NSObject, PhoneSource, @preconcurrency CLLocationMan
 
   func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
     guard manager.authorizationStatus != .notDetermined else { return }
-    authorizationChanged?()
-    authorizationChanged = nil
     NotificationCenter.default.post(name: DailyLife.permissionsChanged, object: nil)
   }
 

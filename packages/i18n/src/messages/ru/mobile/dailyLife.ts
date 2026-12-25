@@ -9,6 +9,7 @@ export const messages = {
   "mobile.dailyLife.server": "Сервер",
   "mobile.dailyLife.certificate": "Сертификат этого приложения действителен до {date}.",
   "mobile.dailyLife.gone": "Этой записи больше нет.",
+  "mobile.dailyLife.noServer": "Для «Повседневной жизни» на вашем сервере нужна новая версия OpenBot.",
   "mobile.dailyLife.phone.title": "Этот iPhone",
   "mobile.dailyLife.phone.connect": "Подключить к {name}",
   "mobile.dailyLife.phone.connectTitle": "Подключить этот iPhone к {name}?",
@@ -55,6 +56,18 @@ export const messages = {
     "Не указан. Без него iPhone не может отправлять данные. Его может указать администратор этого сервера.",
   "mobile.dailyLife.address.placeholder": "https://openbot.example.com",
   "mobile.dailyLife.address.empty": "Оставьте пустым, чтобы удалить адрес.",
+  "mobile.dailyLife.permissions.title": "Что разрешает iPhone",
+  "mobile.dailyLife.permissions.about":
+    "Агенты могут использовать это, только если iPhone разрешает. Разрешение ничего не включает и ничего не отправляет.",
+  "mobile.dailyLife.permissions.allowAll": "Разрешить всё",
+  "mobile.dailyLife.permissions.later": "Позже",
+  "mobile.dailyLife.permissions.always": "Всегда и точно",
+  "mobile.dailyLife.permissions.whileUsing":
+    "Только пока вы пользуетесь приложением. Выберите «Всегда» в Настройках iPhone.",
+  "mobile.dailyLife.permissions.healthAsked": "Запрос показан. iPhone не сообщает приложению, что вы разрешили.",
+  "mobile.dailyLife.permissions.change": "Нажмите на пункт, чтобы изменить его в Настройках iPhone.",
+  "mobile.dailyLife.permissions.unanswered": "iPhone не спросил про: {sources}",
+
   "mobile.dailyLife.sources.title": "Что сообщает iPhone",
   "mobile.dailyLife.sources.lastValue": "Последнее значение: {when}",
   "mobile.dailyLife.sources.noValue": "Значений ещё нет",
