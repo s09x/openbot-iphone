@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "オフ",
   "daily.level.ask": "確認",
   "daily.level.on": "オン",
+  "daily.choice.all": "すべて",
+  "daily.choice.allHint": "後で追加したものも含みます",
   "daily.ability.place": "位置情報と場所を見る",
   "daily.ability.phone": "iPhone の状態を見る",
   "daily.ability.calendarRead": "カレンダーを読み取る",

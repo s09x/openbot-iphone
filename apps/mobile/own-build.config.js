@@ -1,4 +1,4 @@
-const VERSION = "1.4.100";
+const VERSION = "1.4.102";
 const LEFT_OUT = ["./plugins/with-update-channel", "./plugins/with-wear-app", "./plugins/with-watch-targets"];
 const EXTENSIONS = ["./plugins/with-widget-intents", "expo-widgets", "./plugins/with-notification-service"];
 const hasExtensions = process.env.OPENBOT_OWN_BUILD_EXTENSIONS === "1";

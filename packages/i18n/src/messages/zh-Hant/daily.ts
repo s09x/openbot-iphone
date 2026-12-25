@@ -23,6 +23,8 @@ export const messages = {
   "daily.level.off": "關閉",
   "daily.level.ask": "詢問",
   "daily.level.on": "開啟",
+  "daily.choice.all": "全部",
+  "daily.choice.allHint": "也包括以後新增的",
   "daily.ability.place": "檢視位置和地點",
   "daily.ability.phone": "檢視 iPhone 的狀態",
   "daily.ability.calendarRead": "讀取日曆",

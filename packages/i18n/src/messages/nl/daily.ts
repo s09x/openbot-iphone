@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "Uit",
   "daily.level.ask": "Vragen",
   "daily.level.on": "Aan",
+  "daily.choice.all": "Alle",
+  "daily.choice.allHint": "Ook die je later toevoegt",
   "daily.ability.place": "Locatie en plekken zien",
   "daily.ability.phone": "Status van de iPhone zien",
   "daily.ability.calendarRead": "Agenda’s lezen",

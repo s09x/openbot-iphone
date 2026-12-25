@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "Nonaktif",
   "daily.level.ask": "Tanya",
   "daily.level.on": "Aktif",
+  "daily.choice.all": "Semua",
+  "daily.choice.allHint": "Termasuk yang Anda tambahkan nanti",
   "daily.ability.place": "Melihat lokasi dan tempat",
   "daily.ability.phone": "Melihat status iPhone",
   "daily.ability.calendarRead": "Membaca kalender",

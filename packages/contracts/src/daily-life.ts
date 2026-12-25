@@ -207,12 +207,21 @@ export interface DailyLifeState {
   canChangeAddress: boolean;
   phone: DailyPhone | null;
   calendars: DailyCalendarChoice[];
+  allCalendars?: boolean;
+  allReminderLists?: boolean;
   healthTypes: string[];
   places: DailyPlace[];
   alarms: DailyAlarm[];
   access: DailyAccessGrant[];
   computers: DailyComputer[];
   bark: DailyBarkTarget[];
+}
+
+export function choosesEvery(state: DailyLifeState, kind: DailyCalendarChoice["kind"]): boolean {
+  const told = kind === "events" ? state.allCalendars : state.allReminderLists;
+  if (told !== undefined) return told;
+  const known = state.calendars.filter((calendar) => calendar.kind === kind);
+  return known.length > 0 && known.every(({ on }) => on);
 }
 
 export interface DailyLifeSettingsChange {

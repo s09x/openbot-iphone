@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "关闭",
   "daily.level.ask": "询问",
   "daily.level.on": "开启",
+  "daily.choice.all": "全部",
+  "daily.choice.allHint": "也包括以后添加的",
   "daily.ability.place": "查看位置和地点",
   "daily.ability.phone": "查看 iPhone 的状态",
   "daily.ability.calendarRead": "读取日历",

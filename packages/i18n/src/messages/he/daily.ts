@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "כבוי",
   "daily.level.ask": "לשאול",
   "daily.level.on": "פועל",
+  "daily.choice.all": "הכול",
+  "daily.choice.allHint": "גם מה שמוסיפים בהמשך",
   "daily.ability.place": "צפייה במיקום ובמקומות",
   "daily.ability.phone": "צפייה במצב ה-iPhone",
   "daily.ability.calendarRead": "קריאת יומנים",

@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "Wył.",
   "daily.level.ask": "Pytaj",
   "daily.level.on": "Wł.",
+  "daily.choice.all": "Wszystkie",
+  "daily.choice.allHint": "Także te, które dodasz później",
   "daily.ability.place": "Podgląd lokalizacji i miejsc",
   "daily.ability.phone": "Podgląd stanu iPhone’a",
   "daily.ability.calendarRead": "Odczyt kalendarzy",

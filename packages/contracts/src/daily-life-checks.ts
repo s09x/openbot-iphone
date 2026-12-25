@@ -379,6 +379,8 @@ export const isDailyLifeState: DailyCheck<DailyLifeState> = shape<DailyLifeState
     }),
     DAILY_LIMITS.calendars,
   ),
+  allCalendars: optional(isBoolean),
+  allReminderLists: optional(isBoolean),
   healthTypes: list(text(DAILY_LIMITS.word), DAILY_LIMITS.healthTypes),
   places: list(shape<DailyPlace>({ id: identifier, ...place }), DAILY_LIMITS.places),
   alarms: list(

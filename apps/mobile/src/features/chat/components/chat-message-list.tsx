@@ -11,7 +11,12 @@ import {
   type BrowserTakeoverRequest,
   type TurnRetryOffer,
 } from "@openbot/contracts/ipc";
-import { markdownInlinePlainText, markdownPlainText } from "@openbot/contracts/markdown-preview-text";
+import {
+  markdownInlinePlainText,
+  markdownPlainText,
+  markdownPreviewSource,
+  markdownPreviewText,
+} from "@openbot/contracts/markdown-preview-text";
 import { type MeetAction, meetLine } from "@openbot/team-client/meet-transcript";
 import * as Crypto from "expo-crypto";
 import { router, useIsFocused } from "expo-router";
@@ -2671,7 +2676,10 @@ export const ChatMessageList = memo(function ChatMessageList({
     );
     const latestStep =
       showThinking && !replying && latestThinking?.kind === "thinking" ? latestThinking.steps.at(-1) : undefined;
-    const thinkingDetail = latestStep && !latestStep.progress ? activityLine(latestStep.text) : null;
+    const thinkingDetail =
+      latestStep && !latestStep.progress
+        ? markdownPreviewText(markdownPreviewSource(latestStep.text, ACTIVITY_LINE_CHARACTERS))
+        : null;
     const silentLabel =
       silentProviderName && (activity?.agentId ?? target.id) === target.id
         ? t("mobile.chat.activity.waitingForProvider", { provider: silentProviderName })

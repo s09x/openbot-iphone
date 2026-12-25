@@ -1,4 +1,9 @@
-import { type DailyLifeSettingsChange, type DailyLifeState, dailyHealthTypes } from "@openbot/contracts/daily-life";
+import {
+  choosesEvery,
+  type DailyLifeSettingsChange,
+  type DailyLifeState,
+  dailyHealthTypes,
+} from "@openbot/contracts/daily-life";
 import { dailyHealthTypeText, type MobileTextKey } from "@openbot/i18n/mobile";
 import type { MobileText } from "@/shared/lib/text";
 import { dailyLife } from "../../../../modules/daily-life";
@@ -64,7 +69,13 @@ export function dailyChoices(
     }));
 }
 
-export function dailyChoiceChange(kind: DailyChoiceKind, ids: string[]): DailyLifeSettingsChange {
+export function everyChoice(kind: DailyChoiceKind, state: DailyLifeState): boolean | null {
+  if (kind === "health") return null;
+  return choosesEvery(state, kind === "calendars" ? "events" : "reminders");
+}
+
+export function dailyChoiceChange(kind: DailyChoiceKind, ids: string[], every: boolean): DailyLifeSettingsChange {
   if (kind === "health") return { healthTypes: ids };
-  return kind === "calendars" ? { calendars: ids } : { reminderLists: ids };
+  const chosen = every ? null : ids;
+  return kind === "calendars" ? { calendars: chosen } : { reminderLists: chosen };
 }

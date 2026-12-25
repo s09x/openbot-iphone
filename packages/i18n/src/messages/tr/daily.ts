@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "Kapalı",
   "daily.level.ask": "Sor",
   "daily.level.on": "Açık",
+  "daily.choice.all": "Tümü",
+  "daily.choice.allHint": "Sonradan eklediklerin de",
   "daily.ability.place": "Konumu ve yerleri görme",
   "daily.ability.phone": "iPhone'un durumunu görme",
   "daily.ability.calendarRead": "Takvimleri okuma",

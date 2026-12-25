@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "꺼짐",
   "daily.level.ask": "묻기",
   "daily.level.on": "켜짐",
+  "daily.choice.all": "모두",
+  "daily.choice.allHint": "나중에 추가하는 항목도 포함",
   "daily.ability.place": "위치와 장소 보기",
   "daily.ability.phone": "iPhone 상태 보기",
   "daily.ability.calendarRead": "캘린더 읽기",

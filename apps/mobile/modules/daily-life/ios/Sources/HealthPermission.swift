@@ -1,8 +1,10 @@
 import HealthKit
 import OpenBotHealth
+import UIKit
 
 @MainActor
 final class HealthPermission {
+  private static let openAfterAnAnswer: Set<String> = ["bloodPressureSystolic", "bloodPressureDiastolic"]
   private static let askedForMedicationsKey = "run.openbot.mobile.dailyLifeAskedForMedications"
 
   static var askedForMedications: Bool {
@@ -25,7 +27,8 @@ final class HealthPermission {
 
   func stateOfEverything() async -> DailyPermission {
     guard HKHealthStore.isHealthDataAvailable() else { return .unsupported }
-    let read = Set(HealthSamples.names.compactMap(Self.askedTogether))
+    let names = HealthSamples.names.filter { !Self.openAfterAnAnswer.contains($0) }
+    let read = Set(names.compactMap(Self.askedTogether))
     return await hasAsked(share: HealthCatalog.shareTypes(HealthSamples.names), read: read) ? .allowed : .notAsked
   }
 
@@ -48,11 +51,20 @@ final class HealthPermission {
     do {
       try await store.requestAuthorization(toShare: HealthCatalog.shareTypes(access.write), read: read)
       if #available(iOS 26.0, *), access.read.contains(HealthSamples.medications), !Self.askedForMedications {
+        await Self.untilNothingIsPresented()
         try await store.requestPerObjectReadAuthorization(for: .userAnnotatedMedicationType(), predicate: nil)
         Self.askedForMedications = true
       }
     } catch {
       DailyLifeLog.failed("ask for Health", error)
+    }
+  }
+
+  private static func untilNothingIsPresented() async {
+    for _ in 0..<50 {
+      let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+      if windows.allSatisfy({ $0.rootViewController?.presentedViewController == nil }) { return }
+      try? await Task.sleep(for: .milliseconds(100))
     }
   }
 

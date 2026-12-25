@@ -7,7 +7,7 @@ import { Typography } from "heroui-native";
 import { Linking } from "react-native";
 import { SettingsGroupRow, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { useText } from "@/shared/lib/text";
-import { DAILY_CHOOSE_TEXT, type DailyChoiceKind, dailyChoices } from "../model/daily-choices";
+import { DAILY_CHOOSE_TEXT, type DailyChoiceKind, dailyChoices, everyChoice } from "../model/daily-choices";
 import { dailyTimeText } from "../model/daily-time";
 import type { DailyLifeStatus } from "../model/phone-status";
 import { useDailyLifeChange } from "../model/use-daily-life";
@@ -173,13 +173,15 @@ function ChoiceRow({
   const { t } = text;
   const choices = dailyChoices(kind, state, isOwn, text);
   const chosen = choices.filter(({ on }) => on).length;
+  const summary = () => {
+    if (everyChoice(kind, state)) return t("daily.choice.all");
+    return chosen === 0
+      ? t("mobile.dailyLife.sources.noneChosen")
+      : t("mobile.dailyLife.sources.chosen", { chosen, total: choices.length });
+  };
   return (
     <SettingsRow
-      value={
-        chosen === 0
-          ? t("mobile.dailyLife.sources.noneChosen")
-          : t("mobile.dailyLife.sources.chosen", { chosen, total: choices.length })
-      }
+      value={summary()}
       onPress={() => router.push({ pathname: "/settings/daily-life-choice", params: { serverId, kind } })}
     >
       <Typography.Paragraph>{t(DAILY_CHOOSE_TEXT[kind])}</Typography.Paragraph>

@@ -22,6 +22,8 @@ export const messages = {
   "daily.level.off": "ปิด",
   "daily.level.ask": "ถาม",
   "daily.level.on": "เปิด",
+  "daily.choice.all": "ทั้งหมด",
+  "daily.choice.allHint": "รวมถึงรายการที่คุณเพิ่มภายหลัง",
   "daily.ability.place": "ดูตำแหน่งที่ตั้งและสถานที่",
   "daily.ability.phone": "ดูสถานะของ iPhone",
   "daily.ability.calendarRead": "อ่านปฏิทิน",

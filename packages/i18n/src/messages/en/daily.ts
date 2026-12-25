@@ -25,6 +25,9 @@ export const messages = defineMessages("daily", {
   "daily.level.ask": "Ask",
   "daily.level.on": "On",
 
+  "daily.choice.all": "All",
+  "daily.choice.allHint": "Also ones that you add later",
+
   "daily.ability.place": "See location and places",
   "daily.ability.phone": "See the state of the iPhone",
   "daily.ability.calendarRead": "Read calendars",

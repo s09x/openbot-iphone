@@ -9,6 +9,7 @@ import {
 } from "./signal-protocol/watch-relay";
 
 export const PHONE_EXCHANGE_PATH = "/phone/v1/exchange";
+export const PHONE_FACE_PATH = "/phone/v1/face/";
 export const PHONE_EXCHANGE_VERSION = 1;
 export const PHONE_EXCHANGE_BODY_LIMIT = 1024 * 1024;
 export const PHONE_EXCHANGES_PER_MINUTE = 120;

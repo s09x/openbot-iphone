@@ -9,9 +9,15 @@ import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import { useDiscardGuard } from "@/shared/lib/use-discard-guard";
 import { Check } from "@/shared/ui/icons";
-import { DailyNoteRow } from "../components/daily-rows";
+import { DailyNoteRow, DailySwitchRow } from "../components/daily-rows";
 import { DailyServerContent } from "../components/daily-server-content";
-import { DAILY_CHOICE_TEXT, type DailyChoiceKind, dailyChoiceChange, dailyChoices } from "../model/daily-choices";
+import {
+  DAILY_CHOICE_TEXT,
+  type DailyChoiceKind,
+  dailyChoiceChange,
+  dailyChoices,
+  everyChoice,
+} from "../model/daily-choices";
 import { usePhoneStatus } from "../model/phone-status";
 import { useDailyLifeChange } from "../model/use-daily-life";
 import { askPermission, isThisPhone } from "../model/use-phone-connection";
@@ -49,29 +55,45 @@ function ChoiceList({
   const saved = choices.filter(({ on }) => on).map(({ id }) => id);
   const [draft, setDraft] = useState<readonly string[] | null>(null);
   const chosen = draft ?? saved;
-  const dirty = chosen.length !== saved.length || chosen.some((id) => !saved.includes(id));
+  const savedEvery = everyChoice(kind, state);
+  const [everyDraft, setEveryDraft] = useState<boolean | null>(null);
+  const every = everyDraft ?? savedEvery ?? false;
+  const idsChanged = chosen.length !== saved.length || chosen.some((id) => !saved.includes(id));
+  const dirty = every !== (savedEvery ?? false) || (!every && idsChanged);
   useDiscardGuard(dirty || pending, { busy: () => pending });
   const save = () =>
     run(async () => {
-      const changed = await apply((calls) => calls.changeSettings(dailyChoiceChange(kind, [...chosen])));
+      const changed = await apply((calls) => calls.changeSettings(dailyChoiceChange(kind, [...chosen], every)));
       setDraft(null);
+      setEveryDraft(null);
       void haptics.notification("success");
       if (kind === "health" && isThisPhone(changed, status, serverId)) await askPermission("health", changed);
     });
   return (
     <SettingsContent>
       <SheetSaveAction dirty={dirty} canSave={online} pending={pending} onSave={() => void save()} />
+      {savedEvery === null ? null : (
+        <SettingsSection>
+          <DailySwitchRow
+            label={t("daily.choice.all")}
+            supportingText={t("daily.choice.allHint")}
+            value={every}
+            disabled={!online || pending}
+            onChange={setEveryDraft}
+          />
+        </SettingsSection>
+      )}
       <SettingsSection failure={failure}>
         {choices.length === 0 ? <DailyNoteRow>{t("mobile.dailyLife.choice.none")}</DailyNoteRow> : null}
         {choices.map(({ id, name, detail }) => {
-          const on = chosen.includes(id);
+          const on = every || chosen.includes(id);
           return (
             <SettingsRow
               key={id}
               multiple
               checked={on}
               disclosure={false}
-              disabled={!online || pending}
+              disabled={!online || pending || every}
               supportingText={detail ?? undefined}
               trailing={on ? <Check size={18} color={accent} /> : null}
               onPress={() => setDraft(on ? chosen.filter((other) => other !== id) : [...chosen, id])}
